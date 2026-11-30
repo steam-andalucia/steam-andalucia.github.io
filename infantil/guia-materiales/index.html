@@ -6,79 +6,85 @@
 <title>Guía de materiales de Infantil · STEAM 4.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
 <style>
-.seg{display:inline-flex;background:#e8e8ed;border-radius:980px;padding:3px;margin-top:40px;gap:2px;flex-wrap:wrap;justify-content:center}
-.seg button{font:500 14px var(--font);letter-spacing:-.01em;border:0;background:none;color:var(--ink);border-radius:980px;padding:8px 18px;cursor:pointer;min-height:36px}
-.seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.tile{all:unset;box-sizing:border-box;display:flex;flex-direction:column;background:#fff;border-radius:28px;padding:32px 30px 30px;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s}
-.tile:hover{transform:scale(1.015)}
-.tile:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.seg{display:inline-flex;gap:8px;flex-wrap:wrap}
+.seg button{font:700 15px var(--font);border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:9px 18px;cursor:pointer;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.tile{all:unset;box-sizing:border-box;display:flex;flex-direction:column;background:#fff;border-radius:28px;overflow:hidden;cursor:pointer;border:2px solid var(--line);transition:transform .2s,border-color .2s,opacity .3s}
+.tile:hover{transform:translateY(-4px);border-color:var(--navy)}
+.tile:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .tile.off{opacity:.25}
-.tile .ph{height:230px;display:flex;align-items:center;justify-content:center;margin-bottom:26px}
+.tile .ph{height:240px;display:flex;align-items:center;justify-content:center;padding:24px;position:relative}
 .tile .ph img{max-height:100%;object-fit:contain}
-.tile .k{font-size:14px;font-weight:600}
-.tile h3{font-size:26px;line-height:1.15;margin-top:4px}
-.tile p{color:var(--soft);margin:8px 0 0;font-size:16px}
-.tile .age{font-size:14px;color:var(--ink);margin-top:14px}
-.tile .more{color:var(--link);margin-top:auto;padding-top:18px;font-size:16px}
-.tile.big{grid-column:span 2;flex-direction:row;gap:28px;align-items:center}
-.tile.big .ph{flex:1 1 55%;height:300px;margin:0}
-.tile .txt{display:flex;flex-direction:column;flex:1}
-.tile .age,.tile .more{display:block}
-.tile.big .txt{flex:1 1 45%;min-height:100%}
-.ages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin-top:64px;text-align:left}
-.ages .n{font-size:96px;font-weight:700;line-height:1;letter-spacing:-.03em}
-.ages .n small{font-size:24px;font-weight:600;margin-left:6px;color:#a1a1a6}
-.ages h4{font-size:14px;color:#a1a1a6;font-weight:600;margin:22px 0 6px}
-.ages p{margin:0;color:#f5f5f7;font-size:17px}
-.ages button{all:unset;cursor:pointer;color:#2997ff}
-.ages button:hover{text-decoration:underline}
-.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;margin-top:56px}
-.keys h3{font-size:21px;line-height:1.2}
+.tile .ph{background:#fff;border-bottom:1px solid var(--line)}
+.tile .k{align-self:flex-start;border-radius:999px;padding:3px 12px;color:var(--navy)!important}
+.tile[data-fam=robots] .k{background:var(--cyan)}.tile[data-fam=esc] .k{background:var(--green)}.tile[data-fam=cuerpo] .k{background:var(--violet);color:#fff!important}.tile[data-fam=crear] .k{background:var(--mid)}
+.tile[data-fam=robots]{border-top:8px solid var(--cyan)}.tile[data-fam=esc]{border-top:8px solid var(--green)}.tile[data-fam=cuerpo]{border-top:8px solid var(--violet)}.tile[data-fam=crear]{border-top:8px solid var(--mid)}
+.badge{position:absolute;top:16px;left:16px;background:var(--navy);color:#fff;font-weight:800;font-size:14px;border-radius:10px;padding:4px 10px}
+.tile .txt{display:flex;flex-direction:column;flex:1;padding:24px 26px 26px}
+.tile .k{font-size:13px;font-weight:700}
+.tile h3{font-size:28px;line-height:1.05;margin-top:6px;font-weight:900}
+.tile p{color:var(--soft);margin:10px 0 0;font-size:16px}
+.tile .age{display:block;font-size:15px;font-weight:700;margin-top:14px}
+.tile .more{display:block;margin-top:auto;padding-top:18px}
+.tile.big{grid-column:span 2;flex-direction:row}
+.tile.big .ph{flex:1 1 55%;height:auto;min-height:320px}
+.tile.big .txt{flex:1 1 45%;justify-content:center}
+.ages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px;text-align:left}
+.ages>div{border-radius:28px;padding:32px;color:var(--navy);clip-path:polygon(0 0,100% 0,100% calc(100% - 40px),calc(100% - 40px) calc(100% - 40px),calc(100% - 40px) 100%,0 100%)}
+.ages>div:nth-child(1){background:var(--cyan)}.ages>div:nth-child(2){background:var(--green)}.ages>div:nth-child(3){background:var(--violet)}
+.ages .n{font-size:88px;font-weight:900;line-height:.9;color:var(--navy)!important}
+.ages .n small{font-size:24px;margin-left:6px}
+.ages h4{font-size:14px;font-weight:800;margin:20px 0 6px}
+.ages p{margin:0;font-size:17px}
+.ages button{all:unset;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:48px}
+.keys>div{background:var(--alt);border-radius:24px;padding:26px;border-left:6px solid var(--teal)}
+.keys h3{font-size:24px;line-height:1.1;font-weight:900}
 .keys p{color:var(--soft);margin:8px 0 0;font-size:16px}
-.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:48px}
-dialog{border:0;padding:0;border-radius:28px;width:min(1000px,94vw);max-height:92vh;overflow:auto;background:#fff;color:var(--ink);box-shadow:0 40px 120px rgba(0,0,0,.35)}
-dialog::backdrop{background:rgba(0,0,0,.48);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.dtop{background:var(--alt);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;padding:48px 48px 40px}
-.dtop .ph{height:300px;display:flex;align-items:center;justify-content:center}
-.dtop .ph img{max-height:100%;object-fit:contain;mix-blend-mode:multiply}
-.dtop .k{font-size:14px;font-weight:600}
-.dtop h2{font-size:clamp(32px,4vw,44px);line-height:1.08;margin-top:6px}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+dialog{border:0;padding:0;border-radius:32px;width:min(1000px,94vw);max-height:92vh;overflow:auto;background:#fff;color:#111}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;padding:44px}
+.dtop .ph{height:300px;display:flex;align-items:center;justify-content:center;border-radius:24px;padding:24px}
+.dtop .ph img{max-height:100%;object-fit:contain}
+.dtop .ph{border:1px solid var(--line)}
+.dtop .k{display:inline-block;border-radius:999px;padding:3px 12px;color:var(--navy)!important}
+.dtop .k{font-size:14px;font-weight:700}
+.dtop h2{font-size:clamp(34px,4vw,48px);line-height:1;font-weight:900;margin-top:6px}
 .dtop .brand{color:var(--soft);margin:8px 0 0;font-size:15px}
 .dtop .sum{font-size:21px;line-height:1.3;margin:18px 0 0;font-weight:600}
-.dtop .age{font-size:15px;margin-top:16px;color:var(--soft)}
-.dbody{padding:32px 48px 48px}
-.dbody .seg{margin:0 0 28px}
+.dtop .age{display:inline-block;margin-top:16px;background:var(--navy);color:#fff;border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px}
+.dbody{padding:0 44px 44px}
+.dbody .seg{margin:0 0 24px}
 .panel{font-size:17px}
 .panel p{margin:0 0 14px}
-.panel ul{margin:0;padding:0;list-style:none}
-.panel li{padding:14px 0;border-top:1px solid #e8e8ed}
-.panel li b{display:block;font-weight:600}
+.panel ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.panel li{background:var(--alt);border-left:4px solid var(--teal);border-radius:16px;padding:14px 18px}
+.panel li b{display:block;font-weight:800}
 .learn{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.learn span{font-size:14px;background:var(--alt);border-radius:980px;padding:6px 14px}
-.with{margin-top:28px;font-size:15px;color:var(--soft)}
-.with button{all:unset;cursor:pointer;color:var(--link);margin-left:14px}
-.with button:hover{text-decoration:underline}
-.x{position:sticky;float:right;top:16px;margin:16px 16px -52px 0;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.08);color:var(--ink);font:500 20px var(--font);cursor:pointer;z-index:2}
-.x:hover{background:rgba(0,0,0,.14)}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.big{grid-column:span 2}.tile.big:last-child{grid-column:auto;flex-direction:column}.tile.big:last-child .ph{height:230px;width:100%;margin-bottom:26px}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.grid,.res{grid-template-columns:1fr}.tile.big{grid-column:auto;flex-direction:column}.tile.big .ph{height:230px;width:100%}.ages,.keys{grid-template-columns:1fr;gap:32px}.dtop{grid-template-columns:1fr;padding:56px 24px 28px}.dtop .ph{height:200px}.dbody{padding:24px}}
+.learn span{font-size:14px;font-weight:700;background:#dffbf0;border-radius:999px;padding:6px 14px}
+.with{margin-top:24px;font-size:15px;font-weight:600}
+.with button{all:unset;cursor:pointer;font-weight:700;text-decoration:underline;margin-left:14px}
+.x{position:sticky;float:right;top:16px;margin:16px 16px -60px 0;width:44px;height:44px;border-radius:50%;border:0;background:var(--navy);color:#fff;font:700 22px var(--font);cursor:pointer;z-index:2}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.big{grid-column:span 2}.tile.big:last-child{grid-column:auto;flex-direction:column}.tile.big:last-child .ph{min-height:240px}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grid,.res{grid-template-columns:1fr}.tile.big{grid-column:auto;flex-direction:column}.tile.big .ph{min-height:240px}.ages,.keys{grid-template-columns:1fr}.dtop{grid-template-columns:1fr;padding:64px 24px 24px}.dtop .ph{height:200px}.dbody{padding:0 24px 24px}}
 </style>
 </head>
 <body>
 <nav class="gnav" aria-label="Principal"><div class="in">
-<a class="brand" href="../../">STEAM 4.0</a>
-<a href="../../infantil/" aria-current="page">Infantil</a>
-<a href="../../primaria/">Primaria</a>
-<a href="../../secundaria/" class="hide-s">Secundaria</a>
+<a class="brand" href="../../index.html"><img src="../../assets/logo-ctrl-alt-futuro.png" alt="Código Escuela 4.0 en Andalucía. CTRL + ALT + FUTURO"><span>Recursos STEAM 4.0</span></a>
+<a href="../../infantil/index.html" aria-current="page">Infantil</a>
+<a href="../../primaria/index.html">Primaria</a>
+<a href="../../secundaria/index.html" class="hide-s">Secundaria</a>
 </div></nav>
 <div class="lnav"><div class="in"><h2>Guía de materiales</h2><a href="#recorrido">Recorrido</a><a href="#recursos">Recursos</a><a class="btn-s" href="guia-dotacion-steam40-infantil.pdf">Descargar PDF</a></div></div>
 
 <main>
-<section class="sec hero center" style="padding-bottom:56px">
+<section class="sec hero">
 <div class="wrap">
 <p class="eyebrow" style="color:var(--robots)">Educación Infantil</p>
 <h1>Siete materiales.<br>Infinitas ideas.</h1>
@@ -89,19 +95,20 @@ dialog::backdrop{background:rgba(0,0,0,.48);backdrop-filter:blur(8px);-webkit-ba
 <button data-age="4" aria-pressed="false">4 años</button>
 <button data-age="5" aria-pressed="false">5 años</button>
 </div>
+<div class="trio"><img src="img/gatorbot.png" alt="Robot sigue-líneas"><img src="img/bases-eva.jpg" alt="Bases de goma EVA"><img src="img/talemap.jpg" alt="Tapete TaleMap"></div>
 </div>
 </section>
 
-<section class="sec alt" style="padding-top:56px">
+<section class="sec alt">
 <div class="wide"><div class="grid" id="grid"></div>
 <p class="center" style="color:var(--soft);font-size:14px;margin-top:28px">Cada material lleva su código oficial (L1P…) para localizarlo en el inventario del centro.</p>
 </div>
 </section>
 
-<section class="sec dark center" id="recorrido">
+<section class="sec" id="recorrido">
 <div class="wide">
 <h2 class="h2">Un recorrido por edades.</h2>
-<p class="sub" style="max-width:34ch">No hay que usarlo todo a la vez. De lo más sencillo a lo más complejo.</p>
+<p class="lead" style="margin-top:14px">No hay que usarlo todo a la vez. De lo más sencillo a lo más complejo.</p>
 <div class="ages" id="ages"></div>
 </div>
 </section>
@@ -130,7 +137,7 @@ dialog::backdrop{background:rgba(0,0,0,.48);backdrop-filter:blur(8px);-webkit-ba
 </section>
 </main>
 
-<footer><div class="in"><span>Proyecto STEAM 4.0 · Educación Infantil.</span><span>Datos técnicos según las fichas de los fabricantes. Las ideas de aula son propuestas pedagógicas.</span></div></footer>
+<footer><div class="in"><p class="fin">Programa financiado por el Ministerio de Educación y Formación Profesional.</p><span>Proyecto STEAM 4.0 · Educación Infantil.</span><span>Datos técnicos según las fichas de los fabricantes. Las ideas de aula son propuestas pedagógicas.</span></div></footer>
 
 <dialog id="dlg" aria-labelledby="d-title">
 <button class="x" id="close" aria-label="Cerrar">×</button>
@@ -215,7 +222,7 @@ const COL={robots:'var(--robots)',esc:'var(--esc)',cuerpo:'var(--cuerpo)',crear:
 const by=id=>M.find(m=>m.id===id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const grid=document.getElementById('grid');
-grid.innerHTML=M.map((m,i)=>{const big=i===0||i===M.length-1;return `<button class="tile${big?' big':''}" data-id="${m.id}" aria-haspopup="dialog"><div class="ph"><img src="${m.img}" alt="${esc(m.name)}" loading="lazy"></div><div class="txt"><span class="k" style="color:${COL[m.fam]}">${FAM[m.fam]} · ${m.code}</span><h3>${esc(m.name)}</h3><p>${esc(m.sum)}</p><span class="age">${esc(m.age)}</span><span class="more">Más información</span></div></button>`}).join('');
+grid.innerHTML=M.map((m,i)=>{const big=i===0||i===M.length-1;return `<button class="tile${big?' big':''}" data-id="${m.id}" data-fam="${m.fam}" aria-haspopup="dialog"><div class="ph"><span class="badge">${m.id==='plotter'?'Adulto':m.ages[0]+'+'}</span><img src="${m.img}" alt="${esc(m.name)}" loading="lazy"></div><div class="txt"><span class="k" style="color:${COL[m.fam]}">${FAM[m.fam]} · ${m.code}</span><h3>${esc(m.name)}</h3><p>${esc(m.sum)}</p><span class="age">${esc(m.age)}</span><span class="more">Más información</span></div></button>`}).join('');
 const ageCol=['var(--robots)','var(--esc)','var(--cuerpo)'];
 const lk=id=>`<button data-open="${id}">${esc(by(id).name)}</button>`;
 document.getElementById('ages').innerHTML=ROUTE.map((r,i)=>`<div><div class="n" style="color:${ageCol[i]}">${r.n}<small>años</small></div><h4>Para empezar</h4><p>${r.start.map(lk).join(' · ')}</p><h4>Para avanzar</h4><p>${r.next.map(lk).join(' · ')}</p></div>`).join('');
@@ -227,8 +234,8 @@ const sel=t=>tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);
 tabs.forEach(t=>t.addEventListener('click',()=>sel(t)));
 function open(id){
 const m=by(id);if(!m)return;
-const im=document.getElementById('d-img');im.src=m.img;im.alt=m.name;
-const k=document.getElementById('d-k');k.textContent=FAM[m.fam]+' · '+m.code;k.style.color=COL[m.fam];
+const im=document.getElementById('d-img');im.src=m.img;im.alt=m.name;im.parentNode.style.background='#fff';
+const k=document.getElementById('d-k');k.textContent=FAM[m.fam]+' · '+m.code;k.style.background={robots:'var(--cyan)',esc:'var(--green)',cuerpo:'var(--violet)',crear:'var(--mid)'}[m.fam];
 document.getElementById('d-title').textContent=m.name;
 document.getElementById('d-brand').textContent=m.brand;
 document.getElementById('d-sum').textContent=m.sum;

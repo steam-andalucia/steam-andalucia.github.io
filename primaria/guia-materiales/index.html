@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de materiales de Primaria · STEAM 4.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+.seg{display:inline-flex;gap:8px;flex-wrap:wrap}
+.seg button{font:700 15px var(--font);border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:9px 18px;cursor:pointer;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.tile{all:unset;box-sizing:border-box;display:flex;flex-direction:column;background:#fff;border-radius:28px;overflow:hidden;cursor:pointer;border:2px solid var(--line);transition:transform .2s,border-color .2s,opacity .3s}
+.tile:hover{transform:translateY(-4px);border-color:var(--navy)}
+.tile:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.tile.off{opacity:.25}
+.tile .ph{height:240px;display:flex;align-items:center;justify-content:center;padding:24px;position:relative}
+.tile .ph img{max-height:100%;object-fit:contain}
+.tile .ph{background:#fff;border-bottom:1px solid var(--line)}
+.tile .k{align-self:flex-start;border-radius:999px;padding:3px 12px;color:var(--navy)!important}
+.tile[data-fam=prog] .k{background:var(--cyan)}.tile[data-fam=robot] .k{background:var(--green)}.tile[data-fam=ia] .k{background:var(--violet)}.tile[data-fam=crear] .k{background:var(--mid)}
+.tile[data-fam=prog]{border-top:8px solid var(--cyan)}.tile[data-fam=robot]{border-top:8px solid var(--green)}.tile[data-fam=ia]{border-top:8px solid var(--violet)}.tile[data-fam=crear]{border-top:8px solid var(--mid)}
+.badge{position:absolute;top:16px;left:16px;background:var(--navy);color:#fff;font-weight:800;font-size:14px;border-radius:10px;padding:4px 10px}
+.tile .txt{display:flex;flex-direction:column;flex:1;padding:24px 26px 26px}
+.tile .k{font-size:13px;font-weight:700}
+.tile h3{font-size:28px;line-height:1.05;margin-top:6px;font-weight:900}
+.tile p{color:var(--soft);margin:10px 0 0;font-size:16px}
+.tile .age{display:block;font-size:15px;font-weight:700;margin-top:14px}
+.tile .more{display:block;margin-top:auto;padding-top:18px}
+.tile.big{grid-column:span 2;flex-direction:row}
+.tile.big .ph{flex:1 1 55%;height:auto;min-height:320px}
+.tile.big .txt{flex:1 1 45%;justify-content:center}
+.ages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px;text-align:left}
+.ages>div{border-radius:28px;padding:32px;color:var(--navy);clip-path:polygon(0 0,100% 0,100% calc(100% - 40px),calc(100% - 40px) calc(100% - 40px),calc(100% - 40px) 100%,0 100%)}
+.ages>div:nth-child(1){background:var(--cyan)}.ages>div:nth-child(2){background:var(--green)}.ages>div:nth-child(3){background:var(--violet)}
+.ages .n{font-size:88px;font-weight:900;line-height:.9;color:var(--navy)!important}
+.ages .n small{font-size:24px;margin-left:6px}
+.ages h4{font-size:14px;font-weight:800;margin:20px 0 6px}
+.ages p{margin:0;font-size:17px}
+.ages button{all:unset;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:48px}
+.keys>div{background:var(--alt);border-radius:24px;padding:26px;border-left:6px solid var(--teal)}
+.keys h3{font-size:24px;line-height:1.1;font-weight:900}
+.keys p{color:var(--soft);margin:8px 0 0;font-size:16px}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+dialog{border:0;padding:0;border-radius:32px;width:min(1000px,94vw);max-height:92vh;overflow:auto;background:#fff;color:#111}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;padding:44px}
+.dtop .ph{height:300px;display:flex;align-items:center;justify-content:center;border-radius:24px;padding:24px}
+.dtop .ph img{max-height:100%;object-fit:contain}
+.dtop .ph{border:1px solid var(--line)}
+.dtop .k{display:inline-block;border-radius:999px;padding:3px 12px;color:var(--navy)!important}
+.dtop .k{font-size:14px;font-weight:700}
+.dtop h2{font-size:clamp(34px,4vw,48px);line-height:1;font-weight:900;margin-top:6px}
+.dtop .brand{color:var(--soft);margin:8px 0 0;font-size:15px}
+.dtop .sum{font-size:21px;line-height:1.3;margin:18px 0 0;font-weight:600}
+.dtop .age{display:inline-block;margin-top:16px;background:var(--navy);color:#fff;border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px}
+.dbody{padding:0 44px 44px}
+.dbody .seg{margin:0 0 24px}
+.panel{font-size:17px}
+.panel p{margin:0 0 14px}
+.panel ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.panel li{background:var(--alt);border-left:4px solid var(--teal);border-radius:16px;padding:14px 18px}
+.panel li b{display:block;font-weight:800}
+.learn{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.learn span{font-size:14px;font-weight:700;background:#dffbf0;border-radius:999px;padding:6px 14px}
+.with{margin-top:24px;font-size:15px;font-weight:600}
+.with button{all:unset;cursor:pointer;font-weight:700;text-decoration:underline;margin-left:14px}
+.x{position:sticky;float:right;top:16px;margin:16px 16px -60px 0;width:44px;height:44px;border-radius:50%;border:0;background:var(--navy);color:#fff;font:700 22px var(--font);cursor:pointer;z-index:2}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.big{grid-column:span 2}.tile.big:not(:first-child){grid-column:auto;flex-direction:column}.tile.big:not(:first-child) .ph{min-height:240px}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grid,.res{grid-template-columns:1fr}.tile.big{grid-column:auto;flex-direction:column}.tile.big .ph{min-height:240px}.ages,.keys{grid-template-columns:1fr}.dtop{grid-template-columns:1fr;padding:64px 24px 24px}.dtop .ph{height:200px}.dbody{padding:0 24px 24px}}
+</style>
+</head>
+<body>
+<nav class="gnav" aria-label="Principal"><div class="in">
+<a class="brand" href="../../index.html"><img src="../../assets/logo-ctrl-alt-futuro.png" alt="Código Escuela 4.0 en Andalucía. CTRL + ALT + FUTURO"><span>Recursos STEAM 4.0</span></a>
+<a href="../../infantil/index.html">Infantil</a>
+<a href="../../primaria/index.html" aria-current="page">Primaria</a>
+<a href="../../secundaria/index.html" class="hide-s">Secundaria</a>
+</div></nav>
+<div class="lnav"><div class="in"><h2>Guía de materiales</h2><a href="#recorrido">Recorrido</a><a href="#recursos">Recursos</a><a class="btn-s" href="guia-dotacion-steam40-primaria.pdf">Descargar PDF</a></div></div>
+
+<main>
+<section class="sec hero">
+<div class="wrap">
+<p class="eyebrow">Educación Primaria</p>
+<h1>Nueve materiales.<br>Mil maneras de crear.</h1>
+<p class="sub">Primero pensamos qué queremos enseñar. Después elegimos el material que nos sirve.</p>
+<div class="seg" role="group" aria-label="Filtrar por lo que se trabaja">
+<button data-cat="all" aria-pressed="true">Todo</button>
+<button data-cat="prog" aria-pressed="false">Programación</button>
+<button data-cat="robot" aria-pressed="false">Robótica</button>
+<button data-cat="ia" aria-pressed="false">Inteligencia artificial</button>
+<button data-cat="sens" aria-pressed="false">Sensores y circuitos</button>
+<button data-cat="fab" aria-pressed="false">Fabricación</button>
+</div>
+<div class="trio"><img src="img/maqueen.png" alt="Robot Maqueen"><img src="img/microbit.jpg" alt="Kit micro:bit GO"><img src="img/arcade.jpg" alt="Consola Arcade"></div>
+</div>
+</section>
+
+<section class="sec alt">
+<div class="wide"><div class="grid" id="grid"></div>
+<p class="center" style="color:var(--soft);font-size:14px;margin-top:28px">Cada material lleva su código oficial (L2P…) y las unidades previstas por centro.</p>
+</div>
+</section>
+
+<section class="sec" id="recorrido">
+<div class="wide">
+<h2 class="h2">Un recorrido por ciclos.</h2>
+<p class="lead" style="margin-top:14px">Propuesta orientativa: de los circuitos sin pantalla a los proyectos con sensores, robots e IA.</p>
+<div class="ages" id="ages"></div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wide">
+<h2 class="h2">Claves para no perderse.</h2>
+<div class="keys">
+<div><h3>Primero, sin pantalla.</h3><p>Circuitos de papel y Makey Makey antes que las placas.</p></div>
+<div><h3>El error enseña.</h3><p>«¿Qué ha visto el robot ahí?» enseña más que dar la solución.</p></div>
+<div><h3>Combinad.</h3><p>Una carcasa impresa en 3D, una micro:bit y un robot que resuelve un problema real.</p></div>
+<div><h3>Roles que rotan.</h3><p>Que todas y todos programen, comprueben y expliquen.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec alt" id="recursos">
+<div class="wide">
+<h2 class="h2">Para seguir aprendiendo.</h2>
+<div class="res">
+<a class="card" href="https://www.juntadeandalucia.es/educacion/eaprendizaje/impulsocd/pct-codigo-escuela-4-0/actuacion-1-dotacion/kit-previsto-para-educacion-primaria/"><span class="k" style="color:var(--robots)">Código Escuela 4.0</span><h3>El kit de Primaria.</h3><p>La página oficial de la dotación.</p><span class="more">Visitar</span></a>
+<a class="card" href="https://www.juntadeandalucia.es/educacion/eaprendizaje/impulsocd/pct-codigo-escuela-4-0/actuacion-2-acompanamiento/buscador-codigo-escuela-4-0/"><span class="k" style="color:var(--esc)">Código Escuela 4.0</span><h3>Banco de situaciones de aprendizaje.</h3><p>Propuestas de Primaria listas para usar.</p><span class="more">Buscar</span></a>
+</div>
+<p style="color:var(--soft);font-size:16px;margin-top:28px">Y siempre: la guía que trae la caja de cada material y vuestra asesoría técnica de innovación del Proyecto STEAM 4.0.</p>
+</div>
+</section>
+</main>
+
+<footer><div class="in"><p class="fin">Programa financiado por el Ministerio de Educación y Formación Profesional.</p><span>Proyecto STEAM 4.0 · Educación Primaria.</span><span>Datos técnicos según las fichas de los fabricantes. Las ideas de aula son propuestas pedagógicas.</span></div></footer>
+
+<dialog id="dlg" aria-labelledby="d-title">
+<button class="x" id="close" aria-label="Cerrar">×</button>
+<div class="dtop">
+<div class="ph"><img id="d-img" alt=""></div>
+<div><span class="k" id="d-k"></span><h2 id="d-title"></h2><p class="brand" id="d-brand"></p><p class="sum" id="d-sum"></p><p class="age" id="d-age"></p></div>
+</div>
+<div class="dbody">
+<div class="seg" role="tablist" aria-label="Secciones">
+<button role="tab" id="tb-que" aria-controls="p-que" aria-pressed="true" aria-selected="true">Qué es</button>
+<button role="tab" id="tb-ideas" aria-controls="p-ideas" aria-pressed="false" aria-selected="false">Ideas para el aula</button>
+<button role="tab" id="tb-pasos" aria-controls="p-pasos" aria-pressed="false" aria-selected="false">Primeros pasos</button>
+</div>
+<div class="panel" role="tabpanel" id="p-que" aria-labelledby="tb-que"></div>
+<div class="panel" role="tabpanel" id="p-ideas" aria-labelledby="tb-ideas" hidden></div>
+<div class="panel" role="tabpanel" id="p-pasos" aria-labelledby="tb-pasos" hidden></div>
+<p class="with" id="d-with"></p>
+</div>
+</dialog>
+
+<script>
+{
+const FAM={prog:'Programación',robot:'Robótica y sensores',ia:'Inteligencia artificial',crear:'Crear y fabricar'};
+const CATS={prog:'Programación',robot:'Robótica',ia:'Inteligencia artificial',sens:'Sensores y circuitos',fab:'Fabricación'};
+const M=[
+{id:'microbit',units:15,code:'L2P05',fam:'prog',cats:['prog','ia','sens'],badge:'8+',name:'micro:bit',brand:'Kit micro:bit GO · placa micro:bit V2.2',img:'img/microbit.jpg',age:'Desde 8 años · 2 por placa',
+sum:'Un ordenador de bolsillo con luces, sensores y sonido que el alumnado programa con bloques.',
+que:['Placa micro:bit V2.2 (4,2 × 5,2 cm) en el kit micro:bit GO: placa, portapilas, 2 pilas AAA, cable USB y guía de inicio. Según la ficha, lleva una matriz de 25 LED (que también estima la luz), sensor de movimiento (acelerómetro y magnetómetro), temperatura, altavoz, micrófono y Bluetooth.','Se programa gratis con MakeCode, por bloques o con texto, y permite entrenar modelos de IA con datos de movimiento en CreateAI. Según el fabricante, también tiene dos botones, un logotipo táctil y radio para comunicarse entre placas.'],
+learn:['Eventos y bucles','Variables','Datos y sensores','IA: datos y sesgos','Trabajo en pareja'],
+ideas:[['Entrena a tu entrenador','Un modelo de IA cuenta saltos. Cuando falla con otra persona, descubren el sesgo y lo reentrenan con datos más variados.'],['Mapa de calor del cole','Varias placas en el patio miden temperatura y luz y envían los datos por radio para proponer zonas de sombra.'],['La orquesta invisible','Instrumentos que suenan al inclinar o tocar la placa; una placa directora marca el tempo por radio.']],
+pasos:['Entrad en makecode.microbit.org: funciona en el navegador, sin instalar nada.','Probad el programa primero en el simulador de la pantalla y después en la placa.','Al conectarla por USB aparece como una memoria: se descarga el programa y se copia en ella.','Por parejas, con roles que cambian: una persona programa y otra comprueba.','El programa se queda guardado aunque se quiten las pilas.'],
+with:['maqueen','arcade','agricultura','wonder']},
+{id:'makeymakey',units:15,code:'L2P04',fam:'prog',cats:['prog','sens'],badge:'8+',name:'Makey Makey',brand:'Makey Makey Classic · placa de creación interactiva',img:'img/makeymakey.jpg',age:'Desde 8 años',
+sum:'Convierte plátanos, plastilina o papel de aluminio en teclas del ordenador.',
+que:['Una placa que el ordenador reconoce como teclado y ratón: se conecta por USB y funciona sin instalar nada. Con las pinzas de cocodrilo, cualquier objeto que conduzca un poco (fruta, plastilina, aluminio o una persona) se convierte en una tecla.','La caja trae la placa, el cable USB, 7 pinzas de cocodrilo, 6 cables puente e instrucciones. Funciona en Windows, Mac, Chromebook y Linux, y combina muy bien con Scratch.'],
+learn:['Circuito cerrado','Conductores y aislantes','Programación en Scratch','Diseñar mandos'],
+ideas:[['Piano de verduras','Cada verdura es una tecla; con una pulsera de papel de aluminio conectada a tierra se toca con las dos manos.'],['Maqueta que habla','Una maqueta de un monumento con audios grabados por el alumnado que se escuchan al tocar cada parte.'],['Somos un cable','Una cadena humana se da la mano y la última persona toca la tecla: el cuerpo también conduce.']],
+pasos:['Conectad por USB: se enciende una luz roja. Cerrad las ventanas que aparezcan; no hace falta instalar nada.','Una mano siempre en TIERRA: sin tierra no hay circuito.','Probad primero con los dedos en ESPACIO: si se enciende la luz verde, funciona.','Si una tecla se queda pulsada, desconectad y volved a conectar, y comprobad que las pinzas no se tocan.','Papel, plástico y tela no conducen, salvo que estén humedecidos.'],
+with:['microbit','echidna','etextiles']},
+{id:'arcade',units:4,code:'L2P10',fam:'prog',cats:['prog'],badge:'8+',name:'Consola Arcade',brand:'ELECFREAKS micro:bit Retro Arcade',img:'img/arcade.jpg',age:'Desde 8 años · 2 por kit',
+sum:'Una consola con pantalla a color en la que el alumnado juega a los videojuegos que programa.',
+que:['Placa de expansión con forma de mando para la micro:bit V2: pantalla a color de 160 × 128 píxeles, 4 botones de dirección, botones A y B y botón de reinicio.','Los juegos se crean con MakeCode Arcade, el editor gratuito de Microsoft para hacer videojuegos con bloques, que tiene simulador en el navegador. Así se puede programar en pantalla y probar en el mando por turnos.'],
+learn:['Coordenadas','Variables y eventos','Pixel art y narrativa','Diseñar para otras personas'],
+ideas:[['Enemigos con cerebro','Diseñan las reglas de un enemigo («si el jugador está cerca, persíguelo; si no, patrulla») antes de programarlas.'],['Del mosaico romano al pixel art','Analizan mosaicos romanos de Andalucía como «píxeles de piedra» y diseñan personajes con esa estética.'],['Un juego con propósito','En equipos con roles crean un juego sobre un reto real: reciclaje, agua o biodiversidad del entorno.']],
+pasos:['Necesita una micro:bit V2 encajada en el mando.','El editor es MakeCode Arcade, no el de micro:bit.','Empezad modificando un juego hecho: personaje, velocidad o fondo.','Si no hay un mando por pareja, programad en el simulador y probad en el mando por turnos.','Mirad en la guía de la caja cómo se alimenta y cómo se carga el juego en el mando.'],
+with:['microbit']},
+{id:'maqueen',units:15,code:'L2P06',fam:'robot',cats:['robot','prog','sens'],badge:'8+',name:'Robot Maqueen',brand:'micro:Maqueen Plus V2 · batería 18650',img:'img/maqueen.png',age:'Desde 8 años · 2 por kit',
+sum:'Un coche robot con seis sensores de línea, sonar y luces que toma decisiones por sí solo.',
+que:['Robot-coche de 10,7 × 10 cm que usa una micro:bit como cerebro; en la dotación viene acompañado de un kit micro:bit GO. Lleva 6 sensores de seguimiento de línea, sensor de distancia por ultrasonidos, receptor de infrarrojos, 2 LED de colores, zumbador y dos motores.','Funciona con una batería recargable 18650 (unas 4 horas de carga, con indicador de 4 luces) y se puede ampliar con servos y otros módulos por sus puertos.'],
+learn:['Sensor, decisión y motor','Condicionales','Medida y velocidad','Pensamiento crítico sobre la IA'],
+ideas:[['Reparto autónomo en mi ciudad','Sobre un mapa-ciudad, el robot entrega pedidos siguiendo la línea y usa las luces para indicar su estado.'],['¿Cuánto tarda en frenar?','Programan la parada ante un obstáculo a distintas velocidades, miden la distancia real y la representan en una gráfica.'],['El coche que piensa','Diseñan las reglas de un coche autónomo y debaten: si falla, ¿quién es responsable?']],
+pasos:['Cargad la batería antes de la sesión (unas 4 horas).','Encajad la micro:bit y programad en MakeCode con la extensión del Maqueen.','Empezad con movimientos, luces y sonidos; después, seguir la línea y esquivar obstáculos.','Calibrad los sensores de línea sobre la superficie que vayáis a usar.','Cada robot de la dotación viene con su propia micro:bit (kit micro:bit GO).'],
+with:['microbit','impresora','wonder']},
+{id:'wonder',units:6,code:'L2P08',fam:'robot',cats:['robot','prog','fab'],badge:'11+',name:'Kit de construcción STEAM',brand:'ELECFREAKS micro:bit Wonder Building Kit 32 en 1',img:'img/wonder.jpg',age:'De 11 a 16 años · 5.º y 6.º',
+sum:'400 piezas de construcción, motores y sensores para montar máquinas que se mueven y reaccionan.',
+que:['Kit de construcción compatible con micro:bit: 400 piezas, placa de expansión Wukong con batería, 2 motores, un servo y sensores de ultrasonidos, seguimiento de línea y nivel de agua. Incluye un mapa de seguimiento de línea, tornillería y destornillador.','Permite montar 32 modelos distintos. El fabricante lo indica de 11 a 16 años, así que en Primaria encaja en 5.º y 6.º.'],
+learn:['Mecanismos','Diseñar, probar y mejorar','Motores y sensores','Trabajo en equipo'],
+ideas:[['Barrera del aparcamiento','El sensor de ultrasonidos detecta el coche y el servo levanta la barrera.'],['Brazo que ayuda','Montan un brazo con pinza y lo programan para mover objetos de un sitio a otro.'],['Escultura en movimiento','Diseñan una escultura cinética que se mueve al acercarse alguien.']],
+pasos:['Separad y clasificad las piezas antes de empezar: ahorra mucho tiempo.','Cargad la batería de la placa Wukong.','Empezad con un modelo de la guía y después modificadlo.','Programad en MakeCode con la extensión de la placa Wukong.','Necesita una micro:bit.'],
+with:['microbit','maqueen','impresora']},
+{id:'agricultura',units:5,code:'L2P07',fam:'robot',cats:['sens','prog'],badge:'11+',name:'Kit de agricultura inteligente',brand:'ELECFREAKS micro:bit Smart Agriculture + maqueta de cartón',img:'img/agricultura.jpg',age:'De 11 a 16 años · 5.º y 6.º',
+sum:'Sensores de humedad, temperatura y agua para un huerto que se cuida solo.',
+que:['Placa de expansión IoT:bit para micro:bit con sensores de temperatura y humedad del aire, temperatura del agua, humedad del suelo, nivel de agua, movimiento y distancia. Como salidas, un anillo de luces de colores, una pantalla OLED y un servo.','Se acompaña de una maqueta de cartón (casa, huerto y estanque) que sirve de escenario. El fabricante lo indica de 11 a 16 años: en Primaria, 5.º y 6.º.'],
+learn:['Medir, decidir y actuar','Umbrales y gráficas','Plantas y agua','Sostenibilidad'],
+ideas:[['Invernadero que se cuida solo','Si hace calor, el servo abre la ventana; el anillo de luces indica el estado y la pantalla hace de panel.'],['¿Calendario o sensor?','Dos macetas, una con riego fijo y otra con riego por sensor, durante 3 o 4 semanas: ¿cuál gasta menos agua?'],['Guardián del huerto','Los sensores de movimiento y distancia detectan visitas y el servo mueve un espantapájaros.']],
+pasos:['Montad primero la maqueta de cartón.','Empezad con un sensor y una respuesta: tierra seca, anillo rojo.','Medid valores reales antes de fijar los umbrales.','Agua y electrónica: los sensores en la maceta, la placa siempre fuera y seca.','Necesita una micro:bit.'],
+with:['microbit','impresora']},
+{id:'echidna',units:15,code:'L2P09',fam:'ia',cats:['ia','prog','sens'],badge:'3.º+',name:'EchidnaBlack2',brand:'Placa de robótica con IA · compatible con Arduino',img:'img/echidnablack2.png',age:'De 3.º a 6.º (propuesta)',
+sum:'Una placa con sensores, luces y sonido ya integrados que conecta con la inteligencia artificial.',
+que:['Placa educativa compatible con Arduino (11,5 × 8 cm) con todo integrado: 2 pulsadores, joystick, acelerómetro, sensores de luz, sonido y temperatura, LED de colores, semáforo de tres luces y altavoz con salida de auriculares. Tiene además un modo para conectar objetos con pinzas de cocodrilo.','Se programa con EchidnaML, basado en Scratch e integrado con LearningML para crear modelos de IA de texto, imágenes y números. También admite Snap4Arduino, mBlock y Arduino IDE.'],
+learn:['Computación física','Entrenar una IA','Datos y sesgos','Música y arte interactivo'],
+ideas:[['Semáforo de ruido','El micrófono mide el ruido del aula y el semáforo avisa; el alumnado fija los límites con datos reales.'],['El guardián del reciclaje','Una IA de imágenes reconoce residuos y la placa muestra el color del contenedor.'],['¿Qué siente la Echidna?','IA con números: el acelerómetro y el micrófono enseñan a la placa a reconocer emociones.']],
+pasos:['Conectad la placa por USB-C.','Programad en EchidnaML, desde la web de Echidna.','En LearningML, los números van con punto decimal y separados por comas.','Si la IA se equivoca, revisad primero los datos de entrenamiento.','Consultad el banco de dudas de EchidnaBlack2 en esta web.'],
+extra:'Hay un banco de dudas de esta placa en la sección de Primaria de esta web.',
+with:['makeymakey','microbit']},
+{id:'impresora',units:1,code:'L2P01-03',fam:'crear',cats:['fab'],badge:'Docente',name:'Impresora 3D',brand:'Bambu Lab P1S Combo · con filamento PLA y kit de mantenimiento',img:'img/impresora3d.png',age:'La maneja la persona adulta',
+sum:'Del «lo compramos» al «lo diseñamos»: objetos reales, capa a capa.',
+que:['Impresora 3D cerrada, con filtro de carbón activo, cámara con timelapse, calibración automática y sistema AMS para imprimir en varios colores. Volumen de impresión de 25,6 × 25,6 × 25,6 cm.','Se maneja con el programa Bambu Studio (Windows, macOS y EducanOS). La dotación incluye bobinas de PLA de 1 kg que la impresora reconoce sola y un kit de mantenimiento con boquillas de repuesto, agujas para desatascar y herramientas.'],
+learn:['Diseño en 3D','Medida y escala','Probar y mejorar','Visión espacial'],
+ideas:[['¿Encaja a la primera?','Detectan un problema real del cole, miden, diseñan, imprimen una pieza pequeña y hacen la versión 2.'],['El cuerpo de tu robot','Carcasas y soportes para la micro:bit, el Maqueen o el kit de agricultura.'],['Gráficas que se tocan','Una encuesta de clase se convierte en un gráfico de barras en 3D, cada categoría de un color.']],
+pasos:['La maneja la persona adulta; el alumnado diseña (por ejemplo, en Tinkercad).','Empezad con piezas pequeñas: tardan menos y fallan menos.','Al diseñar: voladizos de hasta 55° y puentes de hasta 30 mm sin soportes, según la ficha del PLA.','Es cerrada, pero la boquilla y la base queman: no se abre mientras imprime.','Guardad el PLA en un lugar seco.'],
+with:['maqueen','wonder','agricultura']},
+{id:'etextiles',units:15,code:'L2P11',fam:'crear',cats:['sens','fab'],badge:'6+',name:'Kit de e-textiles',brand:'ACEBOTT basic e-textile kit',img:'img/etextiles.jpg',age:'Desde 6 años · 2 por kit',
+sum:'Circuitos que se cosen y se pegan: la electricidad entre los dedos.',
+que:['Kit para coser circuitos sobre tela o pegarlos sobre papel: 2 bobinas de hilo conductor de 23 m, 40 módulos LED cosibles, 500 LED de colores, 10 portapilas y 10 pilas de botón, 4 rollos de cinta de cobre adhesiva y agujas metálicas y de plástico.','No lleva placa ni se programa: es electrónica pura, la mejor base antes de las placas programables.'],
+learn:['Circuito abierto y cerrado','Polaridad','Circuitos en paralelo','Motricidad fina'],
+ideas:[['Visibles','Una mochila o un brazalete luminoso para ir al cole en invierno, con interruptor de broche.'],['Constelaciones de tela','Un tapiz colectivo en el que cada pareja borda una constelación con LED blancos.'],['Patrimonio que se ilumina','Un libro desplegable que ilumina monumentos andaluces al pasar la hoja.']],
+pasos:['En 1.º y 2.º, empezad con cinta de cobre sobre papel, sin coser.','La patilla larga del LED es el polo positivo.','El + y el − nunca se tocan: si no, hay cortocircuito.','Si hay varios LED, siempre en paralelo.','Pilas de botón: controladlas siempre para que nadie se las lleve a la boca.'],
+with:['makeymakey','impresora']}
+];
+const ROUTE=[
+{n:'1.er',start:['etextiles','makeymakey'],next:['impresora']},
+{n:'2.º',start:['microbit','makeymakey','arcade'],next:['echidna','maqueen']},
+{n:'3.er',start:['maqueen','echidna','agricultura'],next:['wonder','impresora']}
+];
+const COL={robots:'var(--robots)',esc:'var(--esc)',cuerpo:'var(--cuerpo)',crear:'var(--crear)'};
+const by=id=>M.find(m=>m.id===id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const grid=document.getElementById('grid');
+grid.innerHTML=M.map((m,i)=>{const big=[0,3,7].includes(i);return `<button class="tile${big?' big':''}" data-id="${m.id}" data-fam="${m.fam}" aria-haspopup="dialog"><div class="ph"><span class="badge">${m.badge}</span><img src="${m.img}" alt="${esc(m.name)}" loading="lazy"></div><div class="txt"><span class="k" style="color:${COL[m.fam]}">${FAM[m.fam]} · ${m.code}</span><h3>${esc(m.name)}</h3><p>${esc(m.sum)}</p><span class="age">${esc(m.age)} · ${m.units} ${m.units===1?'unidad':'unidades'} por centro</span><span class="more">Más información</span></div></button>`}).join('');
+const ageCol=['var(--robots)','var(--esc)','var(--cuerpo)'];
+const lk=id=>`<button data-open="${id}">${esc(by(id).name)}</button>`;
+document.getElementById('ages').innerHTML=ROUTE.map((r,i)=>`<div><div class="n" style="color:${ageCol[i]}">${r.n}<small>ciclo</small></div><h4>Para empezar</h4><p>${r.start.map(lk).join(' · ')}</p><h4>Para avanzar</h4><p>${r.next.map(lk).join(' · ')}</p></div>`).join('');
+const fb=[...document.querySelectorAll('.hero .seg button')];
+fb.forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.cat;fb.forEach(x=>x.setAttribute('aria-pressed',x===b));grid.querySelectorAll('.tile').forEach(t=>t.classList.toggle('off',c!=='all'&&!by(t.dataset.id).cats.includes(c)))}));
+const dlg=document.getElementById('dlg');
+const tabs=[...dlg.querySelectorAll('[role=tab]')];
+const sel=t=>tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.setAttribute('aria-pressed',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on});
+tabs.forEach(t=>t.addEventListener('click',()=>sel(t)));
+function open(id){
+const m=by(id);if(!m)return;
+const im=document.getElementById('d-img');im.src=m.img;im.alt=m.name;im.parentNode.style.background='#fff';
+const k=document.getElementById('d-k');k.textContent=FAM[m.fam]+' · '+m.code;k.style.background={prog:'var(--cyan)',robot:'var(--green)',ia:'var(--violet)',crear:'var(--mid)'}[m.fam];
+document.getElementById('d-title').textContent=m.name;
+document.getElementById('d-brand').textContent=m.brand;
+document.getElementById('d-sum').textContent=m.sum;
+document.getElementById('d-age').textContent=m.age;
+document.getElementById('p-que').innerHTML=m.que.map(p=>`<p>${esc(p)}</p>`).join('')+`<p style="margin:22px 0 6px;font-weight:600">Qué aprende el alumnado</p><div class="learn">${m.learn.map(l=>`<span>${esc(l)}</span>`).join('')}</div>`+(m.extra?`<p style="margin-top:18px;font-size:14px;color:var(--soft)">${esc(m.extra)}</p>`:'');
+document.getElementById('p-ideas').innerHTML=`<ul>${m.ideas.map(i=>`<li><b>${esc(i[0])}</b>${esc(i[1])}</li>`).join('')}</ul>`;
+document.getElementById('p-pasos').innerHTML=`<ul>${m.pasos.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`;
+document.getElementById('d-with').innerHTML='Combina bien con'+m.with.map(lk).join('');
+sel(tabs[0]);
+if(!dlg.open)dlg.showModal();
+dlg.scrollTop=0;
+try{history.replaceState(null,'','#'+id)}catch(e){}
+}
+dlg.addEventListener('close',()=>{try{history.replaceState(null,'',location.pathname)}catch(e){}});
+document.getElementById('close').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+document.addEventListener('click',e=>{const c=e.target.closest('.tile,[data-open]');if(c)open(c.dataset.id||c.dataset.open)});
+const h=location.hash.slice(1);if(h&&by(h))open(h);
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&by(h))open(h)});
+}
+</script>
+</body>
+</html>
