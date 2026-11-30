@@ -2,7 +2,7 @@
 
 Web con guías de la dotación, situaciones de aprendizaje (SdA) y bancos de dudas del Proyecto STEAM 4.0 (Andalucía), organizada por etapas.
 
-Se publica con GitHub Pages: `https://acamand.github.io/<nombre-del-repo>/`
+Se publica con GitHub Pages: `https://acamand.github.io/steam4.0/`
 
 ## Estructura
 
