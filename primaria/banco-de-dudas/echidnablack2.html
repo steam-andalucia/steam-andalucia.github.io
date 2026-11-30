@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banco de dudas · EchidnaBlack2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<nav class="crumbs"><a href="../../">STEAM 4.0</a> <span aria-hidden="true">›</span> <a href="../">Primaria</a> <span aria-hidden="true">›</span> <span>Banco de dudas · EchidnaBlack2</span></nav>
+<header class="band top">
+<div class="wrap">
+<h1>EchidnaBlack2 · Banco de dudas</h1>
+<p>Dudas, errores y trucos que han salido en las prácticas. Preguntas frecuentes para quien empieza con la placa y LearningML.</p>
+</div>
+</header>
+<main class="band">
+<article class="wrap prose">
+<h2>Práctica 1 · «¿Qué siente la Echidna?»</h2>
+<p>IA con números: la placa mide su movimiento (acelerómetro) y el ruido (micrófono), y LearningML aprende a reconocer emociones a partir de esos datos.</p>
+
+<h3>Confirmado en la práctica</h3>
+<ul>
+<li>EchidnaBlocks tiene los bloques «leer acelerómetro [x/y/z]», «leer micrófono», «leer sensor luz», «leer temperatura», «leer joystick», servo en D4 y «LED R G B».</li>
+<li>La categoría learningml incluye clasificar texto, clasificar imagen (disfraz), imagen de vídeo / activar vídeo (usa la cámara), clasificar números y los bloques de confianza.</li>
+<li>LearningML en modo números pide el «número de columnas», y cada ejemplo se escribe separado por comas, con punto decimal: <code>57.67,5</code>.</li>
+<li>En «Modo avanzado» se elige el algoritmo: red neuronal (épocas, tamaño de lote, ritmo de aprendizaje) o KNN (número de vecinos). Muestra la gráfica de evolución y el mapa de decisión.</li>
+<li>En Scratch en español, el bloque para incrementar una variable aparece como «sumar a [variable] (1)», y el de asignar como «dar a [variable] el valor ( )».</li>
+</ul>
+
+<h3>Errores típicos y solución</h3>
+<ul>
+<li><b>Los huecos del LED con texto raro</b> («0.0 y 255»): en cada hueco va un solo número, de 0 a 255.</li>
+<li><b>El «esperar» fuera del bucle:</b> debe ir dentro de «por siempre» o «repetir».</li>
+<li><b>No se pueden renombrar las clases</b> de LearningML: si te equivocas de clase al meter ejemplos, bórralos o empieza con Archivo → Nuevo.</li>
+<li><b>La placa siempre da la misma emoción o se equivoca mucho:</b> comprobar que el algoritmo elegido es el que se ha entrenado (volver a pulsar «Aprender» tras cambiarlo).</li>
+<li><b>La red neuronal con 20 épocas duda (58 % / 41 %)</b> con datos de escalas muy distintas. KNN lo resolvió (100 %).</li>
+<li><b>Ruido alto al mecer en silencio:</b> el roce de los dedos cerca del micrófono (Mic A7) dispara la lectura. Sujetad la placa por los bordes.</li>
+<li><b>«Si hay algo de ruido, es alegría»:</b> la calma se entrenó con ruido 0 y la alegría con ruido de 1 a 5, y la IA aprendió un atajo. Solución: entrenar la calma en condiciones reales, con su poco de ruido.</li>
+<li><b>KNN duda aunque el ejemplo sea idéntico a uno entrenado:</b> con 5 vecinos, el ejemplo idéntico es solo un voto. Bajar el número de vecinos lo resolvió.</li>
+</ul>
+
+<h3>Trucos</h3>
+<ul>
+<li>Medir durante 3 segundos y «congelar» el resultado (movimiento acumulado y ruido máximo) evita leer números en movimiento.</li>
+<li>Marcar con un gomet por dónde se coge la placa para que todo el alumnado mida igual.</li>
+<li>El micrófono es poco sensible: voz normal a 30 cm da de 0 a 15; hay que hablar cerca y alto para que destaque.</li>
+<li>En el aula, cambiar de red neuronal a KNN con los mismos datos y comparar los mapas de decisión es una demostración muy potente.</li>
+</ul>
+
+<h3>Lecciones de IA que salen solas</h3>
+<ul>
+<li>La IA aprende lo que hay en los datos, no lo que tenemos en la cabeza (aprendizaje por atajo).</li>
+<li>Los datos de entrenamiento deben parecerse a las condiciones reales de uso.</li>
+<li>El mismo conjunto de datos da resultados distintos según el algoritmo y sus ajustes.</li>
+</ul>
+
+<h3>Pendiente de comprobar</h3>
+<ul>
+<li>Si LearningML normaliza las columnas internamente (hipótesis, sin confirmar).</li>
+<li>Segunda práctica: reconocimiento de caras con la cámara (bloques de vídeo).</li>
+</ul>
+</article>
+</main>
+<footer>Proyecto STEAM 4.0 · Educación Primaria</footer>
+</body>
+</html>

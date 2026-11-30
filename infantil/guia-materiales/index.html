@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de materiales · Infantil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: una guía amable para docentes de Infantil
+   IDEA el armario de la dotación: cada material es una caja etiquetada con su código
+   PICTURE la estantería con las fotos reales de los 7 materiales, abierta al pulsar
+   COLOUR verde Junta profundo, blanco, mandarina para edades, un tono por familia
+   TYPE Montserrat 800 títulos + Montserrat 400/500 texto
+   LAYOUT banda verde con título y filtro; estantería 4/2/1 columnas; recorrido por edades en 3 columnas */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14161f);--ink:light-dark(#1F2233,#ECEDF3);--soft:light-dark(#5B6075,#B3B7C7);--green:#1F2233;--accent:light-dark(#1D3FAF,#9DB3FF);--green2:light-dark(#F4F5F9,#1E2130);--line:light-dark(#E6E7EE,#2C3042);--card:light-dark(#ffffff,#1A1D2A);--orange:light-dark(#B04A12,#F5A07A);--orangebg:light-dark(#FFF1E8,#3A2218);--robots:light-dark(#EAF0FF,#172446);--robotsink:light-dark(#1D3FAF,#9DB3FF);--esc:light-dark(#FFF4D9,#3A2C0C);--escink:light-dark(#7A4E00,#F2C45E);--cuerpo:light-dark(#FFECE8,#3D1C17);--cuerpoink:light-dark(#A3301F,#F59A8C);--crear:light-dark(#F2EDFF,#271F40);--crearink:light-dark(#5B33B8,#C4B0FA)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Montserrat',system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.crumbs{background:#14161f;color:#B3B7C7;font-size:14px;padding:10px max(5vw,16px)}
+.crumbs a{color:#fff;font-weight:600;text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.pdf{display:inline-flex;align-items:center;gap:8px;margin-top:22px;min-height:44px;padding:0 18px;border-radius:99px;background:#F2A71B;color:#1F2233;font-weight:700;font-size:15px;text-decoration:none}
+.pdf:hover{background:#ffbf3f}
+.top{background:#1F2233;color:#fff;border-top:10px solid;border-image:linear-gradient(90deg,#2F5BEA 0 25%,#F2A71B 25% 50%,#E9553F 50% 75%,#8B5CF6 75%) 1}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.top h1{font-size:clamp(32px,4.6vw,52px);font-weight:800}
+.top p{margin:14px 0 0;font-size:17px;max-width:60ch;color:#D9DCE8}
+.key{background:#fff;color:#1F2233;border-radius:16px;padding:18px 20px;font-weight:700;font-size:17px;line-height:1.4}
+.top .key{color:#1F2233}
+.key small{display:block;font-weight:500;color:#5B6075;font-size:14px;margin-top:6px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:26px}
+.filters span{font-weight:600;font-size:15px;margin-right:4px;color:#D9DCE8}
+.chip{font:600 15px 'Montserrat',sans-serif;min-height:44px;padding:0 18px;border-radius:99px;border:2px solid #ffffff66;background:transparent;color:#fff;cursor:pointer}
+.chip:hover{border-color:#fff}
+.chip[aria-pressed=true]{background:#fff;color:#1F2233;border-color:#fff}
+.chip:focus-visible,.card:focus-visible,.tab:focus-visible,.x:focus-visible,.link:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{all:unset;box-sizing:border-box;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px #1F22331f}
+.card.off{opacity:.28;filter:grayscale(1)}
+.ph{height:220px;display:flex;align-items:center;justify-content:center;padding:16px}
+.ph.robots{background:#EAF0FF}.ph.esc{background:#FFF4D9}.ph.cuerpo{background:#FFECE8}.ph.crear{background:#F2EDFF}
+.ph img{border-radius:10px}
+.ph img{max-height:188px;max-width:100%;object-fit:contain}
+.cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.code{font-size:13px;font-weight:700;color:var(--soft)}
+.fam{font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px}
+.robots{background:var(--robots);color:var(--robotsink)}.esc{background:var(--esc);color:var(--escink)}.cuerpo{background:var(--cuerpo);color:var(--cuerpoink)}.crear{background:var(--crear);color:var(--crearink)}
+.card h3{font-size:19px;font-weight:800}
+.card p{margin:0;font-size:15px;color:var(--soft)}
+.age{margin-top:auto;font-size:14px;font-weight:700;color:var(--orange)}
+.more{font-size:14px;font-weight:700;color:var(--accent)}
+.lead2{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.lead2 h2,.sec h2{font-size:clamp(26px,3vw,36px);font-weight:800}
+.lead2 p{margin:0;color:var(--soft);max-width:52ch}
+.ages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.age-col{background:var(--card);border-radius:18px;padding:20px;border:1px solid var(--line);border-top:6px solid}
+.age-col b{display:block;font-size:30px;font-weight:800;line-height:1}
+.age-col b small{font-size:16px}
+.age-col h4{margin:16px 0 6px;font-size:14px;font-weight:700;color:var(--soft)}
+.link{all:unset;cursor:pointer;display:inline-block;font-weight:600;font-size:15px;border-radius:99px;padding:6px 12px;margin:0 6px 6px 0;background:var(--green2)}
+.link:hover{background:var(--line)}
+.alt{background:var(--green2)}
+.three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.three ul{margin:14px 0 0;padding-left:20px}
+.three li{margin-bottom:10px}
+.three a{color:var(--accent);font-weight:700}
+footer{font-size:14px;color:var(--soft);padding:24px max(5vw,16px)}
+dialog{border:0;padding:0;border-radius:22px;width:min(980px,94vw);max-height:92vh;background:var(--card);color:var(--ink);box-shadow:0 30px 80px #0006}
+dialog::backdrop{background:#14161fb8}
+.dg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.dph{background:#fff;display:grid;place-items:center;padding:28px;min-height:100%}
+.dph img{max-height:420px;object-fit:contain}
+.dbody{padding:26px 28px 28px;overflow:auto;max-height:92vh}
+.dbody h2{font-size:clamp(26px,3vw,34px);font-weight:800;margin:8px 0 6px}
+.dbody .sum{margin:0 0 14px;font-size:17px;font-weight:500}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--green2);color:var(--ink);font:700 22px 'Montserrat';cursor:pointer}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin:8px 0 16px}
+.tab{font:700 15px 'Montserrat',sans-serif;min-height:44px;padding:0 14px;border:0;background:none;color:var(--soft);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tab[aria-selected=true]{color:var(--accent);border-color:var(--accent)}
+.panel ul{margin:0;padding-left:20px}.panel li{margin-bottom:10px}
+.panel p{margin:0 0 12px}
+.learn{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.learn span{font-size:14px;font-weight:600;padding:4px 10px;border-radius:8px;background:var(--orangebg);color:var(--orange)}
+.idea b{display:block}
+.extra{margin-top:12px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.with{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.with h4{margin:0 0 8px;font-size:14px;color:var(--soft)}
+@media(max-width:1000px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.top .wrap{grid-template-columns:1fr}.dg{grid-template-columns:1fr}.dph{padding:16px}.dph img{max-height:220px}.dbody{max-height:none}dialog{overflow:auto}.ages,.three{grid-template-columns:1fr}}
+@media(max-width:440px){.shelf{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<nav class="crumbs"><a href="../../">STEAM 4.0</a> <span aria-hidden="true">›</span> <a href="../">Infantil</a> <span aria-hidden="true">›</span> <span>Guía de materiales</span></nav>
+<header class="band top">
+<div class="wrap">
+<div>
+<h1>La dotación STEAM 4.0 de Infantil, material a material</h1>
+<p>Siete recursos para trabajar el pensamiento computacional jugando, moviéndose y creando. Pulsa cualquier material para ver qué es, ideas para el aula y cómo empezar.</p>
+<div class="filters" role="group" aria-label="Filtrar por edad">
+<span>Ver para:</span>
+<button class="chip" data-age="0" aria-pressed="true">Todas las edades</button>
+<button class="chip" data-age="3" aria-pressed="false">3 años</button>
+<button class="chip" data-age="4" aria-pressed="false">4 años</button>
+<button class="chip" data-age="5" aria-pressed="false">5 años</button>
+</div>
+</div>
+<div><p class="key">Primero pensamos qué queremos enseñar; después elegimos el material que nos sirve.<small>No hace falta ser especialista en tecnología: si sabéis jugar, sabéis empezar.</small></p>
+<a class="pdf" href="guia-dotacion-steam40-infantil.pdf">Descargar la guía en PDF (10 páginas)</a></div>
+</div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t-shelf">
+<div class="wrap">
+<div class="lead2"><h2 id="t-shelf">El armario de la dotación</h2><p>Cada tarjeta lleva el código oficial del material (L1P…) para localizarlo en el inventario del centro.</p></div>
+<div class="shelf" id="shelf"></div>
+</div>
+</section>
+
+<section class="band alt" aria-labelledby="t-ages">
+<div class="wrap sec">
+<h2 id="t-ages">Un recorrido por edades</h2>
+<p style="margin:8px 0 0;color:var(--soft);max-width:65ch">No hay que usarlo todo a la vez. Una propuesta orientativa para ir de lo más sencillo a lo más complejo; pulsa un material para abrir su ficha.</p>
+<div class="ages" id="ages"></div>
+</div>
+</section>
+
+<section class="band" aria-labelledby="t-more">
+<div class="wrap three">
+<div><h2 id="t-more" style="font-size:clamp(24px,2.6vw,32px);font-weight:800">Para no perderse</h2>
+<ul>
+<li>Primero con el cuerpo y la voz; después, con la máquina.</li>
+<li>El error es parte del juego: «¿qué ha visto el robot ahí?» enseña más que dar la solución.</li>
+<li>Lo mejor llega al combinar: un tapete propio, personajes hechos con el bolígrafo 3D o el plotter y un robot que cuenta la historia.</li>
+<li>Roles que rotan en cada grupo, para que todas y todos programen, comprueben y expliquen.</li>
+</ul></div>
+<div><h2 style="font-size:clamp(24px,2.6vw,32px);font-weight:800">Dónde encontrar más</h2>
+<ul>
+<li><a href="https://www.juntadeandalucia.es/educacion/eaprendizaje/impulsocd/pct-codigo-escuela-4-0/actuacion-1-dotacion/kit-previsto-para-educacion-infantil/">Kit previsto para Educación Infantil</a>, en la web de Código Escuela 4.0.</li>
+<li><a href="https://www.juntadeandalucia.es/educacion/eaprendizaje/impulsocd/pct-codigo-escuela-4-0/actuacion-2-acompanamiento/buscador-codigo-escuela-4-0/">Banco de situaciones de aprendizaje Código Escuela 4.0</a>, con propuestas de Infantil listas para usar.</li>
+<li>La guía y el manual que trae la caja de cada material.</li>
+<li>Vuestra asesoría técnica de innovación (ATI) del Proyecto STEAM 4.0.</li>
+</ul></div>
+</div>
+</section>
+</main>
+<footer>Proyecto STEAM 4.0 · Educación Infantil. Datos técnicos según las fichas de los fabricantes; las ideas de aula son propuestas pedagógicas.</footer>
+
+<dialog id="dlg" aria-labelledby="d-title">
+<button class="x" id="close" aria-label="Cerrar">×</button>
+<div class="dg">
+<div class="dph"><img id="d-img" alt=""></div>
+<div class="dbody">
+<div class="meta" id="d-meta"></div>
+<h2 id="d-title"></h2>
+<p class="sum" id="d-sum"></p>
+<div class="tabs" role="tablist" aria-label="Secciones de la ficha">
+<button class="tab" role="tab" id="tb-que" aria-controls="p-que" aria-selected="true">Qué es</button>
+<button class="tab" role="tab" id="tb-ideas" aria-controls="p-ideas" aria-selected="false">Ideas para el aula</button>
+<button class="tab" role="tab" id="tb-pasos" aria-controls="p-pasos" aria-selected="false">Primeros pasos</button>
+</div>
+<div class="panel" role="tabpanel" id="p-que" aria-labelledby="tb-que"></div>
+<div class="panel" role="tabpanel" id="p-ideas" aria-labelledby="tb-ideas" hidden></div>
+<div class="panel" role="tabpanel" id="p-pasos" aria-labelledby="tb-pasos" hidden></div>
+<div class="with"><h4>Combina bien con</h4><div id="d-with"></div></div>
+</div>
+</div>
+</dialog>
+
+<script>
+{
+const FAM={robots:'Robots',esc:'Escenarios',cuerpo:'Sin pantallas',crear:'Crear y construir'};
+const M=[
+{id:'sigue-lineas',code:'L1P02',fam:'robots',name:'Robot sigue-líneas',brand:'Gator-Bot',img:'img/gatorbot.png',ages:[3,4,5],age:'Desde 3 años',
+sum:'Recorre solo cualquier línea negra dibujada en papel: el dibujo es la orden.',
+que:['Un robot pequeño (6 × 8 × 9 cm) que sigue líneas negras trazadas sobre papel gracias a dos sensores de infrarrojos situados debajo. No necesita app, pantallas ni programación: se enciende con un interruptor y va solo.','Si el niño o la niña dibuja el camino, el robot lo hace. Si se para o se sale, toca observar, descubrir por qué y arreglarlo: es la primera experiencia de prever, probar y corregir.'],
+learn:['Causa y efecto','Prever y corregir','Trazo y motricidad fina','Orientación espacial'],
+ideas:[['El camino a casa','Cada cual dibuja un camino para llevar al robot desde un personaje hasta su casa.'],['¿Qué ha visto el robot?','Si se para a mitad, en vez de dar la solución preguntamos qué ha pasado ahí. Suelen descubrir solos el hueco sin pintar.'],['Trazos con sentido','Rectas, curvas, ondas y espirales del cuaderno de grafomotricidad se convierten en pistas para el robot.']],
+pasos:['La caja trae el robot, un rotulador negro, una hoja en blanco, una hoja con circuito de prueba y 4 pilas de botón LR44.','Empezad con la hoja del circuito de prueba y después pasad a caminos propios.','Usad el rotulador incluido como referencia del grosor de la línea.','Funciona mejor con curvas suaves que con esquinas muy cerradas. Evitad el papel brillante y el sol directo.','Las pilas de botón solo las cambia una persona adulta.'],
+with:['plotter','boligrafo-3d']},
+{id:'matatabot',code:'L1P03',fam:'robots',name:'Robots de suelo',brand:'MatataBot · kit de 6',img:'img/matatabot-botones.jpg',ages:[3,4,5],age:'Desde 3 años',
+sum:'Se programan pulsando botones de colores, sin necesidad de saber leer.',
+que:['Seis robots de suelo con su base de carga. El alumnado pulsa una secuencia (avanzar, girar, pausa, melodía…), le da a reproducir y comprueba si el robot llega donde quería. Admiten hasta 256 instrucciones.','Tienen luces y sensores de sonido, color, luz, distancia y movimiento. Además de los botones, tienen un modo de control (el robot se mueve a la vez que se pulsa) y, más adelante, se pueden programar con bloques desde una tableta u ordenador por Bluetooth.'],
+learn:['Secuencias','Lateralidad','Conteo','Anticipación','Trabajo en equipo'],
+ideas:[['El cartero o la cartera','El robot lleva una carta a una casa del tapete. Primero dicen la ruta en voz alta y después la programan.'],['Cuentos con robot protagonista','Inventan una historia y programan al robot para representarla, con música en los momentos clave.'],['Mentores y mentoras','El alumnado de 5 años prepara retos sencillos y se los enseña al de 3 años.']],
+pasos:['Cargad los robots y los mandos en la base de carga antes de la sesión.','Empezad por el modo de control y después pasad a programar la secuencia completa antes de ejecutarla.','Antes de usar el robot, que hagan el recorrido con su cuerpo: «dos pasos, giro…».','Un giro no cambia de casilla, solo hacia dónde mira el robot. Es la confusión más habitual.','Grupos de 3 o 4 con roles que roten: programar, comprobar y colocar el robot.'],
+extra:'La imagen muestra la función de cada botón según la ficha del fabricante.',
+with:['tapetes','talemap','eva']},
+{id:'tapetes',code:'L1P04',fam:'esc',name:'Tapetes temáticos',brand:'MatataStudio · 9 tapetes',img:'img/tapetes.jpg',ages:[4,5],age:'Desde 4 años',
+sum:'Nueve escenarios de doble cara (18 temas) por donde se mueven los robots de suelo.',
+que:['Tapetes de plástico flexible, lavables y plegables, con cuadrícula (casillas de 10 × 10 o 7,5 × 7,5 cm según el modelo). Cada uno tiene dos caras con temas distintos.','Entre sus temas: las plantas y sus frutos, el ciclo de vida de la mariposa, el sistema solar, clasificación de animales, coincidencia de formas, caza de emociones, rutina matutina, mi ciudad, coleccionismo de monedas o diseño de compras. Convierten la programación en una excusa para trabajar cualquier contenido.'],
+learn:['Planificación de rutas','Ciencias y entorno','Emociones','Lógica matemática'],
+ideas:[['Caza de emociones','El robot visita la emoción que siente un personaje del cuento y el grupo explica por qué.'],['La compra','Con el tapete de compras, el robot recoge lo que hay en la lista: conteo y planificación.'],['El ciclo de la mariposa','El robot recorre las fases en orden y cada grupo cuenta qué pasa en cada una.']],
+pasos:['Elegid antes la cara que encaja con lo que queréis enseñar.','Extendedlos en el suelo, sobre una superficie lisa y sin arrugas.','El pack trae 3 guías de uso, pegatinas, manualidades de papel y tarjetas de bandera.','Empezad con rutas cortas y pocas paradas.'],
+with:['matatabot','talemap']},
+{id:'talemap',code:'L1P05',fam:'esc',name:'Tapete transparente',brand:'TaleMap',img:'img/talemap.jpg',ages:[3,4,5],age:'De 3 a 9 años',
+sum:'Un tapete con 36 bolsillos donde se meten tarjetas, dibujos o fotos propias.',
+que:['Tapete transparente, flexible y lavable de 6 × 6 casillas, cada una con su bolsillo de plástico. Trae 106 tarjetas de seis temas (números, letras, frutas, animales, planetas y lugares históricos).','Su gran ventaja es que admite contenido propio: fotos del alumnado, dibujos, pictogramas o lo que esté trabajando la clase. Es el escenario más versátil para los robots de suelo.'],
+learn:['Lectoescritura inicial','Números','Narración','Accesibilidad'],
+ideas:[['Nuestro tapete','Ponemos fotos del alumnado o de las familias. El robot visita a quien diga una adivinanza.'],['Rutinas con pictogramas','Pictogramas de la rutina diaria para que el robot recorra el día en orden. Muy útil con alumnado con necesidades de comunicación.'],['¿Dónde está la A?','Con las tarjetas de letras o números, el robot busca la que se dice en voz alta.']],
+pasos:['Empezad con pocas tarjetas y rutas cortas.','Preparad tarjetas propias del tamaño de los bolsillos (podéis cortarlas con el plotter).','Colocadlo sobre una superficie lisa para que el robot no tropiece.','Funciona con los robots MatataBot del kit.'],
+with:['matatabot','plotter']},
+{id:'eva',code:'L1P07',fam:'cuerpo',name:'Bases de goma EVA',brand:'Let’s Go Code!',img:'img/bases-eva.jpg',ages:[5],age:'Desde 5 años',
+sum:'El robot eres tú: laberinto en el suelo, programa con cartas y se ejecuta con el cuerpo.',
+que:['20 bases de goma EVA de 24 × 24 cm para montar laberintos en el suelo y 20 cartas de código reversibles (avanzar, girar, repetir…). Incluye fichas troqueladas (robots, engranajes, resortes, flechas y cruces) y una guía con laberintos de ejemplo.','Sin pilas, pantallas ni enchufes. Se aprende lo mismo que con un robot (ordenar instrucciones, prever y corregir), pero con todo el cuerpo.'],
+learn:['Algoritmos','Bucles','Lateralidad','Motricidad gruesa','Cooperación'],
+ideas:[['Programadora y robot','Una persona coloca las cartas sin moverse y otra las ejecuta tal cual. Luego cambian de papel.'],['Caza del bicho','Se deja un programa con un error escondido: predicen dónde fallará, lo comprueban y lo corrigen.'],['La misión del engranaje perdido','Una historia que se resuelve llegando al engranaje por el laberinto.']],
+pasos:['Empezad con 6 u 8 bases y rutas de 3 a 5 pasos. Con las 20 salen un laberinto grande o dos o tres pequeños.','Primero se juega solo con el cuerpo y la voz; las cartas vienen después.','Quien ejecuta gira «desde dentro», como si fuera el robot, para evitar líos de derecha e izquierda.','Probad antes en vuestro suelo: en suelos pulidos pueden deslizar.'],
+with:['matatabot']},
+{id:'boligrafo-3d',code:'L1P06',fam:'crear',name:'Bolígrafo 3D',brand:'Gator 3D Pen · baja temperatura',img:'img/boligrafo3d.jpg',ages:[5],age:'Uso directo desde 5 años',
+sum:'Dibuja con un hilo de plástico que se endurece al momento: el dibujo se pone de pie.',
+que:['En lugar de tinta saca un hilo de plástico PCL que se funde a baja temperatura (60-90 ºC) y se endurece en segundos. Lleva batería recargable y pantalla LCD; también funciona conectado a una batería portátil por USB-C.','No es programable: su valor está en la expresión plástica en volumen, la geometría (un cubo son seis cuadrados) y en crear piezas para los proyectos con robots.'],
+learn:['Geometría','Expresión plástica','Motricidad fina','Diseñar y mejorar'],
+ideas:[['Personajes para nuestros robots','Crean personajes u obstáculos para los tapetes y luego programan al robot para visitarlos o esquivarlos.'],['Bichos de verdad','Observan insectos con lupa, cuentan sus patas y los reproducen.'],['Construimos nuestra casa','Rellenan piezas planas sobre plantilla, las despegan y las unen en volumen.']],
+pasos:['La caja trae el bolígrafo, 2 paquetes de plástico PCL, cable USB y cargador. Cargadlo antes de la sesión.','Norma de oro desde el primer día: la punta no se toca.','Solo plástico PCL. El de la impresora 3D de Primaria (PLA) no sirve.','Progresión: rellenar plantillas planas, piezas que se ensamblan y, por último, trazos hacia arriba.','En 3 y 4 años el alumnado diseña en papel y usa las piezas que hace la persona adulta o el alumnado de 5 años.'],
+with:['matatabot','tapetes']},
+{id:'plotter',code:'L1P01',fam:'crear',name:'Plotter de corte',brand:'Silhouette CAMEO 5 · con base y cuchilla de repuesto',img:'img/plotter.png',ages:[3,4,5],age:'Lo maneja la persona adulta',
+sum:'Recorta con precisión papel, cartulina, vinilo o tela: los dibujos del alumnado se vuelven pegatinas, piezas y señales.',
+que:['Una máquina que recorta con una cuchilla el diseño que se le manda desde el ordenador. Corta papel, cartulina, vinilo adhesivo, vinilo textil o tela, y también puede dibujar con un bolígrafo.','En Infantil es una herramienta del profesorado para dar vida a las ideas del alumnado. Ver cómo la máquina recorre el dibujo ayuda a entender que una máquina sigue un camino paso a paso, igual que un robot.'],
+learn:['Formas abiertas y cerradas','Diseño','Comunicación visual'],
+ideas:[['¿Se puede cortar mi dibujo?','Predicen si saldrá entero y descubren que las líneas abiertas fallan: dentro y fuera, abierto y cerrado.'],['Tapete a medida para los robots','Diseñan pegatinas o tarjetas para el TaleMap y luego programan al robot para visitarlas.'],['Señales con pictogramas','Rotulan el aula o el centro para que todo el mundo lo entienda, también quienes tienen dificultades de comunicación o acaban de llegar.']],
+pasos:['Instalad el programa gratuito Silhouette Studio (Windows y macOS). Se conecta por Bluetooth o por cable USB, que no viene incluido.','Colocad el material en la base de corte, sin burbujas, y ajustad el rodillo al ancho de la base.','Haced siempre un corte de prueba antes del definitivo: el programa tiene la opción «Prueba de corte».','Para empezar: papel o vinilo adhesivo y diseños sencillos de líneas cerradas.','La cuchilla y el despegado de piezas pequeñas, siempre en manos adultas.'],
+with:['talemap','sigue-lineas']}
+];
+const ROUTE=[
+{n:3,start:['sigue-lineas','matatabot','talemap'],next:['plotter']},
+{n:4,start:['matatabot','tapetes'],next:['talemap','plotter']},
+{n:5,start:['eva','boligrafo-3d'],next:['matatabot','tapetes','plotter']}
+];
+const by=id=>M.find(m=>m.id===id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shelf=document.getElementById('shelf');
+shelf.innerHTML=M.map(m=>`<button class="card" data-id="${m.id}" aria-haspopup="dialog"><div class="ph ${m.fam}"><img src="${m.img}" alt="${esc(m.name)}" loading="lazy"></div><div class="cb"><div class="meta"><span class="code">${m.code}</span><span class="fam ${m.fam}">${FAM[m.fam]}</span></div><h3>${esc(m.name)}</h3><p>${esc(m.sum)}</p><span class="age">${esc(m.age)}</span><span class="more">Ver ficha →</span></div></button>`).join('');
+const linkBtn=id=>`<button class="link" data-open="${id}">${esc(by(id).name)}</button>`;
+document.getElementById('ages').innerHTML=ROUTE.map((r,i)=>`<div class="age-col" style="border-top-color:${['#2F5BEA','#F2A71B','#E9553F'][i]}"><b style="color:${['#2F5BEA','#C98A0E','#E9553F'][i]}">${r.n} <small>años</small></b><h4>Para empezar</h4>${r.start.map(linkBtn).join('')}<h4>Para avanzar</h4>${r.next.map(linkBtn).join('')}</div>`).join('');
+const chips=[...document.querySelectorAll('.chip')];
+chips.forEach(c=>c.addEventListener('click',()=>{
+const a=+c.dataset.age;chips.forEach(x=>x.setAttribute('aria-pressed',x===c));
+shelf.querySelectorAll('.card').forEach(el=>{const m=by(el.dataset.id);el.classList.toggle('off',a>0&&!m.ages.includes(a))});
+}));
+const dlg=document.getElementById('dlg');
+const tabs=[...document.querySelectorAll('.tab')];
+const sel=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})};
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];sel(n);n.focus()}})});
+let current=null;
+function open(id,push){
+const m=by(id);if(!m)return;current=id;
+const im=document.getElementById('d-img');im.src=m.img;im.alt=m.name;
+document.getElementById('d-meta').innerHTML=`<span class="code">${m.code}</span><span class="fam ${m.fam}">${FAM[m.fam]}</span><span class="age" style="margin:0">${esc(m.age)}</span>`;
+document.getElementById('d-title').textContent=m.name;
+document.getElementById('d-sum').textContent=m.brand+'. '+m.sum;
+document.getElementById('p-que').innerHTML=m.que.map(p=>`<p>${esc(p)}</p>`).join('')+`<p style="margin:0 0 4px;font-weight:700">Qué aprende el alumnado</p><div class="learn">${m.learn.map(l=>`<span>${esc(l)}</span>`).join('')}</div>`+(m.extra?`<p style="margin:12px 0 0;font-size:14px;color:var(--soft)">${esc(m.extra)}</p>`:'');
+document.getElementById('p-ideas').innerHTML=`<ul>${m.ideas.map(i=>`<li class="idea"><b>${esc(i[0])}</b>${esc(i[1])}</li>`).join('')}</ul>`;
+document.getElementById('p-pasos').innerHTML=`<ul>${m.pasos.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`;
+document.getElementById('d-with').innerHTML=m.with.map(linkBtn).join('');
+sel(tabs[0]);
+if(!dlg.open){dlg.showModal?dlg.showModal():dlg.setAttribute('open','')}
+dlg.querySelector('.dbody').scrollTop=0;
+if(push!==false&&location.hash!=='#'+id){try{history.replaceState(null,'','#'+id)}catch(e){location.hash=id}}
+}
+function close(){if(dlg.open)dlg.close();}
+dlg.addEventListener('close',()=>{current=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
+document.getElementById('close').addEventListener('click',close);
+dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
+document.addEventListener('click',e=>{const c=e.target.closest('.card,[data-open]');if(!c)return;open(c.dataset.id||c.dataset.open)});
+const fromHash=()=>{const h=location.hash.slice(1);if(h&&by(h))open(h,false)};
+window.addEventListener('hashchange',fromHash);
+fromHash();
+}
+</script>
+</body>
+</html>
