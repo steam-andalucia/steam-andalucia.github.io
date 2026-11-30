@@ -1,13 +1,13 @@
 # Recursos STEAM 4.0 para el profesorado
 
-Web con guías de la dotación, situaciones de aprendizaje (SdA) y bancos de dudas del Proyecto STEAM 4.0 en Andalucía (Código Escuela 4.0 · CTRL + ALT + FUTURO), organizada por etapas.
+Web con las guías de la dotación y las situaciones de aprendizaje (SdA) del Proyecto STEAM 4.0 en Andalucía (Código Escuela 4.0 · CTRL + ALT + FUTURO), organizada por etapas.
 
-Se publica con GitHub Pages: `https://acamand.github.io/steam4.0/`
+Se publica con GitHub Pages: `https://steam-andalucia.github.io/`
 
 ## Estructura
 
 ```
-index.html                          Portada: elegir etapa y lo último
+index.html                          Portada: elegir etapa
 assets/site.css                     Estilos comunes
 assets/logo-ctrl-alt-futuro.png     Logo del programa
 infantil/
@@ -16,7 +16,6 @@ infantil/
 primaria/
   index.html
   guia-materiales/                  Guía interactiva de los 9 materiales + PDF + fotos
-  banco-de-dudas/                   Preguntas frecuentes por elemento
 secundaria/
   index.html
 ```
@@ -30,8 +29,7 @@ secundaria/
 
 ## Cómo añadir contenido
 
-- **Nueva SdA:** carpeta dentro de la etapa (por ejemplo `primaria/sda-makey-makey-tablero/`) con su `index.html` o su PDF, una tarjeta en la página de la etapa y, si es una novedad, otra en «Lo último» de la portada.
-- **Nuevo banco de dudas:** página en `<etapa>/banco-de-dudas/<elemento>.html`, copiando la de EchidnaBlack2 como plantilla.
+- **Nueva SdA:** carpeta dentro de la etapa (por ejemplo `primaria/sda-makey-makey-tablero/`) con su `index.html` o su PDF, y una tarjeta en el apartado de situaciones de aprendizaje de la página de la etapa.
 - **Guías de materiales:** los datos de cada material están en el bloque `const M=[...]` de `guia-materiales/index.html`.
 
 Datos técnicos según las fichas de los fabricantes y la web de Código Escuela 4.0; las propuestas de aula son sugerencias pedagógicas.
