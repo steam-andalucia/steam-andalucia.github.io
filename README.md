@@ -8,7 +8,9 @@ Se publica con GitHub Pages: `https://acamand.github.io/steam4.0/`
 
 ```
 index.html                  Portada: elegir etapa y lo último
-assets/site.css             Estilos comunes (Montserrat, paleta por familias)
+assets/site.css             Estilos comunes (letra del sistema / Inter, paleta por familias)
+tools/build.py              Genera portada, etapas y bancos de dudas
+tools/guia-template.html    Plantilla de la guía interactiva de Infantil
 infantil/
   index.html                Página de la etapa
   guia-materiales/          Guía interactiva de los 7 materiales + PDF
@@ -22,9 +24,9 @@ secundaria/
 ## Cómo añadir contenido
 
 - **Nueva SdA:** carpeta dentro de la etapa (por ejemplo `primaria/sda-makey-makey-tablero/`) con su `index.html` o su PDF, y una tarjeta en la página de la etapa (sustituye la de «Próximamente»).
-- **Nuevo banco de dudas:** página en `<etapa>/banco-de-dudas/<elemento>.html`, copiando la de EchidnaBlack2 como plantilla.
+- **Nuevo banco de dudas:** añádelo en `tools/build.py` (como el de EchidnaBlack2) y ejecuta `python3 tools/build.py`.
 - **Portada:** añade la novedad en «Lo último».
 
-Paleta: azul `#2F5BEA`, mostaza `#F2A71B`, coral `#E9553F`, violeta `#8B5CF6` y tinta `#1F2233`.
+Estilo: blancos y gris perla `#f5f5f7`, texto `#1d1d1f`, enlaces `#0066cc`; familias en azul `#2f5bea`, mostaza `#c98a0e`, coral `#e9553f` y violeta `#8b5cf6`.
 
 Datos técnicos según las fichas de los fabricantes; las propuestas de aula son sugerencias pedagógicas.
