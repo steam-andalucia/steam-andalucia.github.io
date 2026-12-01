@@ -112,3 +112,8 @@ footer .fin{flex-basis:100%;margin:0 0 6px;color:#fff;font-weight:700}
 .hero .trio img{box-shadow:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.card .sda-pic{height:260px;background:var(--alt);padding:16px}
+.card .sda-pic img{height:100%;width:auto;border-radius:6px;box-shadow:0 6px 18px rgba(50,48,89,.18)}
+.card .meta{font-size:14px;margin-top:8px}
+#sda .cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
