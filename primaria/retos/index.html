@@ -91,14 +91,14 @@
 <p class="empty" id="empty" hidden>No hay retos con esos filtros todavía. Prueba a quitar alguno.</p>
 </div>
 </section>
-<dialog id="pv" aria-label="Vista previa de la ficha"><div class="pvh"><b id="pvt"></b><div class="pva"><a id="pvd" class="pvb" href="#" download>Descargar PDF</a><a id="pvo" class="pvb ghost" href="#" target="_blank" rel="noopener">Abrir</a></div><button id="pvx" class="pvx" aria-label="Cerrar vista previa">×</button></div><div class="pvi"><img id="pvimg" alt=""></div></dialog>
+<dialog id="pv" aria-label="Vista previa de la ficha"><div class="pvh"><b id="pvt"></b><div class="pva"><a id="pvd" class="pvb" href="#" download>Descargar PDF</a></div><button id="pvx" class="pvx" aria-label="Cerrar vista previa">×</button></div><div class="pvi"><img id="pvimg" alt=""></div></dialog>
 </main>
 <footer><div class="in"><p class="fin">Programa financiado por el Ministerio de Educación y Formación Profesional.</p><span>Proyecto STEAM 4.0 · Materiales para el profesorado elaborados por la asesoría técnica de innovación.</span><span>Datos técnicos según las fichas de los fabricantes. Las propuestas de aula son sugerencias pedagógicas.</span></div></footer>
 <script>
 {const st={niv:'',curso:'',mat:'',area:''},q=document.getElementById('q'),cards=[...document.querySelectorAll('.rcard')],cnt=document.getElementById('cnt'),emp=document.getElementById('empty');
 function run(){const t=q.value.trim().toLowerCase();let n=0;cards.forEach(c=>{const ok=(!st.niv||c.dataset.niv===st.niv)&&(!st.curso||c.dataset.curso.split(' ').includes(st.curso))&&(!st.mat||c.dataset.mat.split(' ').includes(st.mat))&&(!st.area||c.dataset.area===st.area)&&(!t||t.split(/\s+/).every(w=>c.dataset.txt.includes(w)));c.hidden=!ok;if(ok)n++});document.querySelectorAll('.grp').forEach(g=>g.hidden=![...g.querySelectorAll('.rcard')].some(c=>!c.hidden));cnt.textContent=n===1?'1 reto':n+' retos';emp.hidden=n>0}
 const dl=document.getElementById('pv');if(dl&&dl.showModal){let pushed=false;const shut=()=>{if(dl.open)dl.close()};
-cards.forEach(c=>c.addEventListener('click',ev=>{if(ev.metaKey||ev.ctrlKey)return;ev.preventDefault();document.getElementById('pvt').textContent=c.dataset.t;const im=document.getElementById('pvimg');im.src=c.dataset.img;im.alt='Vista previa: '+c.dataset.t;document.getElementById('pvd').href=c.getAttribute('href');document.getElementById('pvo').href=c.getAttribute('href');dl.showModal();document.body.style.overflow='hidden';try{history.pushState({pv:1},'');pushed=true}catch(e){}}));
+cards.forEach(c=>c.addEventListener('click',ev=>{if(ev.metaKey||ev.ctrlKey)return;ev.preventDefault();document.getElementById('pvt').textContent=c.dataset.t;const im=document.getElementById('pvimg');im.src=c.dataset.img;im.alt='Vista previa: '+c.dataset.t;document.getElementById('pvd').href=c.getAttribute('href');dl.showModal();document.body.style.overflow='hidden';try{history.pushState({pv:1},'');pushed=true}catch(e){}}));
 dl.addEventListener('close',()=>{document.body.style.overflow='';if(pushed){pushed=false;try{history.back()}catch(e){}}});
 window.addEventListener('popstate',()=>{if(dl.open){pushed=false;dl.close()}});
 document.getElementById('pvx').onclick=shut;dl.addEventListener('click',e=>{if(e.target===dl)shut()})}
