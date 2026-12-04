@@ -101,7 +101,8 @@ const dl=document.getElementById('pv');if(dl&&dl.showModal){let pushed=false;con
 cards.forEach(c=>c.addEventListener('click',ev=>{if(ev.metaKey||ev.ctrlKey)return;ev.preventDefault();document.getElementById('pvt').textContent=c.dataset.t;const im=document.getElementById('pvimg');im.src=c.dataset.img;im.alt='Vista previa: '+c.dataset.t;document.getElementById('pvd').href=c.getAttribute('href');dl.showModal();document.body.style.overflow='hidden';try{history.pushState({pv:1},'');pushed=true}catch(e){}}));
 dl.addEventListener('close',()=>{document.body.style.overflow='';if(pushed){pushed=false;try{history.back()}catch(e){}}});
 window.addEventListener('popstate',()=>{if(dl.open){pushed=false;dl.close()}});
-document.getElementById('pvx').onclick=shut;dl.addEventListener('click',e=>{if(e.target===dl)shut()})}
+document.getElementById('pvx').onclick=shut;
+document.getElementById('pvd').addEventListener('click',async ev=>{ev.preventDefault();const a=ev.currentTarget,url=a.getAttribute('href'),name=url.split('/').pop();const t=a.textContent;a.textContent='Descargando…';try{const r=await fetch(url);if(!r.ok)throw 0;const b=await r.blob();const u=URL.createObjectURL(new Blob([b],{type:'application/pdf'}));const l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}catch(e){location.href=url}a.textContent=t});dl.addEventListener('click',e=>{if(e.target===dl)shut()})}
 document.querySelectorAll('.sel select').forEach(x=>x.addEventListener('change',()=>{st[x.dataset.g]=x.value;x.classList.toggle('on',!!x.value);run()}));
 q.addEventListener('input',run);run();}
 </script>
