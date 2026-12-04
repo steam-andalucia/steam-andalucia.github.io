@@ -30,6 +30,11 @@
 .rcard .pv img{width:88%;border-radius:8px 8px 0 0;box-shadow:0 6px 18px rgba(50,48,89,.18)}
 .rcard .tx{display:flex;flex-direction:column;flex:1;padding:22px 26px 26px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips .nv{background:var(--alt)!important;display:inline-flex;align-items:center;gap:7px}
+.stp{display:inline-flex;align-items:flex-end;gap:2px;margin-right:7px;vertical-align:-1px}.stp i{width:5px;background:#e1e0ec;border-radius:1px}
+.stp i:nth-child(1){height:6px}.stp i:nth-child(2){height:10px}.stp i:nth-child(3){height:14px}
+.stp i.on:nth-child(1){background:#2afe7a}.stp i.on:nth-child(2){background:#5bd8f5}.stp i.on:nth-child(3){background:#b98af0}
+.chips .nv .stp{margin-right:0}
 .chips span{font-size:13px;font-weight:700;border-radius:999px;padding:3px 12px;color:var(--navy)}
 .rcard h3{font-size:26px;line-height:1.08;margin-top:12px;font-weight:900}
 .rcard p{color:var(--soft);margin:10px 0 0;font-size:16px}
@@ -37,6 +42,16 @@
 .rcard .more{margin-top:auto;padding-top:18px}
 .count{font-weight:700;color:var(--soft);margin:0 0 22px}
 @media (max-width:900px){.hero .wrap>.trio{display:none}}
+.nlg{margin:-6px 0 0 78px;font-size:14px;color:var(--soft)}
+.nlg b{color:var(--navy)}
+.grp{margin-bottom:56px}.grp[hidden]{display:none}
+.gh{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+.gh img{width:72px;height:72px;object-fit:contain;background:#fff;border-radius:18px;padding:6px;border:2px solid var(--line)}
+.gh h2{font-size:32px;font-weight:900;line-height:1}
+.lvs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lv{display:inline-flex;align-items:center;font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px;background:transparent;border:2px dashed #c9c8e0;color:#9a98b8;opacity:.75}
+.lv.on{border:2px solid var(--navy);background:#fff;color:var(--navy);opacity:1}
+.lv .stp{margin-right:6px}
 .empty{background:#fff;border:2px dashed var(--line);border-radius:28px;padding:32px;text-align:center;color:var(--soft);font-weight:600}
 </style>
 </head>
@@ -55,7 +70,7 @@
 <p class="sub" style="max-width:28ch">Actividades de una o dos sesiones para estrenar la dotación sin miedo: un reto, el paso a paso y todo en una página.</p>
 <div class="tools">
 <input class="search" id="q" type="search" placeholder="Buscar: números, robot, dado…" aria-label="Buscar retos">
-<div class="row" role="group" aria-label="Filtrar por curso"><span class="lb">Curso</span><button data-g="curso" data-v="" aria-pressed="true">Todos</button><button data-g="curso" data-v="3" aria-pressed="false">3 años</button><button data-g="curso" data-v="4" aria-pressed="false">4 años</button><button data-g="curso" data-v="5" aria-pressed="false">5 años</button></div><div class="row" role="group" aria-label="Filtrar por material"><span class="lb">Material</span><button data-g="mat" data-v="" aria-pressed="true">Todos</button><button data-g="mat" data-v="matatabot" aria-pressed="false">Robots de suelo</button><button data-g="mat" data-v="talemap" aria-pressed="false">Tapete transparente</button></div><div class="row" role="group" aria-label="Filtrar por área"><span class="lb">Área</span><button data-g="area" data-v="" aria-pressed="true">Todas</button><button data-g="area" data-v="Descubrimiento y Exploración del Entorno" aria-pressed="false">Descubrimiento y Exploración del Entorno</button></div>
+<div class="row" role="group" aria-label="Filtrar por nivel"><span class="lb">Nivel</span><button data-g="niv" data-v="" aria-pressed="true">Todos</button><button data-g="niv" data-v="1" aria-pressed="false"><span class="stp"><i class="on"></i><i class=""></i><i class=""></i></span>Nivel 1 · Para empezar</button><button data-g="niv" data-v="2" aria-pressed="false"><span class="stp"><i class="on"></i><i class="on"></i><i class=""></i></span>Nivel 2 · Un paso más</button><button data-g="niv" data-v="3" aria-pressed="false"><span class="stp"><i class="on"></i><i class="on"></i><i class="on"></i></span>Nivel 3 · Un poco más allá</button></div><div class="row" role="group" aria-label="Filtrar por curso"><span class="lb">Curso</span><button data-g="curso" data-v="" aria-pressed="true">Todos</button><button data-g="curso" data-v="3" aria-pressed="false">3 años</button><button data-g="curso" data-v="4" aria-pressed="false">4 años</button><button data-g="curso" data-v="5" aria-pressed="false">5 años</button></div><div class="row" role="group" aria-label="Filtrar por material"><span class="lb">Material</span><button data-g="mat" data-v="" aria-pressed="true">Todos</button><button data-g="mat" data-v="sigue-lineas" aria-pressed="false">Robot sigue-líneas</button><button data-g="mat" data-v="matatabot" aria-pressed="false">Robots de suelo</button><button data-g="mat" data-v="talemap" aria-pressed="false">Tapete transparente</button></div><div class="row" role="group" aria-label="Filtrar por área"><span class="lb">Área</span><button data-g="area" data-v="" aria-pressed="true">Todas</button><button data-g="area" data-v="Descubrimiento y Exploración del Entorno" aria-pressed="false">Descubrimiento y Exploración del Entorno</button></div>
 </div>
 <div class="trio"><img src="../guia-materiales/img/matatabot.png" alt="MatataBot con su mando"><img src="../guia-materiales/img/tapetes.jpg" alt="Tapetes temáticos"><img src="../guia-materiales/img/talemap-tarjetas.png" alt="Tarjetas del tapete TaleMap"></div>
 </div>
@@ -63,18 +78,21 @@
 <section class="sec alt">
 <div class="wide">
 <p class="count" id="cnt" aria-live="polite"></p>
-<div class="rgrid"><a class="rcard" href="inf-matatabot-numeros.pdf" data-curso="4 5" data-mat="matatabot talemap" data-area="Descubrimiento y Exploración del Entorno" data-txt="¿cuántos pasos hasta la fruta? el robot tiene hambre. ¿cuántos pasos tiene que dar para llegar a la fruta? números y cantidades descubrimiento y exploración del entorno matatabot (coding set lite) + tapete talemap infantil · 4 y 5 años robots de suelo tapete transparente">
+<section class="grp"><header class="gh"><img src="../guia-materiales/img/gatorbot.png" alt=""><div><h2>Robot sigue-líneas</h2><p class="lvs"><span class="lv on"><span class="stp"><i class="on"></i><i class=""></i><i class=""></i></span>Nivel 1</span><span class="lv"><span class="stp"><i class="on"></i><i class="on"></i><i class=""></i></span>Nivel 2</span><span class="lv"><span class="stp"><i class="on"></i><i class="on"></i><i class="on"></i></span>Nivel 3</span></p></div></header><div class="rgrid"><a class="rcard" href="inf-gatorbot-carretera.pdf" data-curso="3 4 5" data-mat="sigue-lineas" data-area="Descubrimiento y Exploración del Entorno" data-niv="1" data-txt="la carretera del robot ¿llegará el robot de la casa al cole por la carretera que dibujemos? orientación espacial descubrimiento y exploración del entorno robot sigue líneas gator-bot infantil · 3, 4 y 5 años robot sigue-líneas">
+<div class="pv"><img src="img/inf-gatorbot-carretera.jpg" alt="Vista previa de la ficha La carretera del robot" loading="lazy"></div>
+<div class="tx"><div class="chips"><span class="nv"><span class="stp"><i class="on"></i><i class=""></i><i class=""></i></span>Nivel 1 · Para empezar</span><span style="background:var(--cyan)">Robots</span></div><h3>La carretera del robot</h3><p>¿Llegará el robot de la casa al cole por la carretera que dibujemos?</p>
+<p class="meta">3, 4 y 5 años · 1 sesión (unos 45 min), preparación incluida · Orientación espacial</p><span class="more">Descargar la ficha</span></div></a></div></section><section class="grp"><header class="gh"><img src="../guia-materiales/img/matatabot.png" alt=""><div><h2>Robots de suelo</h2><p class="lvs"><span class="lv on"><span class="stp"><i class="on"></i><i class=""></i><i class=""></i></span>Nivel 1</span><span class="lv"><span class="stp"><i class="on"></i><i class="on"></i><i class=""></i></span>Nivel 2</span><span class="lv"><span class="stp"><i class="on"></i><i class="on"></i><i class="on"></i></span>Nivel 3</span></p></div></header><div class="rgrid"><a class="rcard" href="inf-matatabot-numeros.pdf" data-curso="4 5" data-mat="matatabot talemap" data-area="Descubrimiento y Exploración del Entorno" data-niv="1" data-txt="¿cuántos pasos hasta la fruta? el robot tiene hambre. ¿cuántos pasos tiene que dar para llegar a la fruta? números y cantidades descubrimiento y exploración del entorno matatabot (coding set lite) + tapete talemap infantil · 4 y 5 años robots de suelo tapete transparente">
 <div class="pv"><img src="img/inf-matatabot-numeros.jpg" alt="Vista previa de la ficha ¿Cuántos pasos hasta la fruta?" loading="lazy"></div>
-<div class="tx"><div class="chips"><span style="background:var(--cyan)">Robots</span><span style="background:var(--green)">Escenarios</span></div><h3>¿Cuántos pasos hasta la fruta?</h3><p>El robot tiene hambre. ¿Cuántos pasos tiene que dar para llegar a la fruta?</p>
-<p class="meta">4 y 5 años · 1 sesión (unos 45 min) · Números y cantidades</p><span class="more">Descargar la ficha</span></div></a></div>
+<div class="tx"><div class="chips"><span class="nv"><span class="stp"><i class="on"></i><i class=""></i><i class=""></i></span>Nivel 1 · Para empezar</span><span style="background:var(--cyan)">Robots</span><span style="background:var(--green)">Escenarios</span></div><h3>¿Cuántos pasos hasta la fruta?</h3><p>El robot tiene hambre. ¿Cuántos pasos tiene que dar para llegar a la fruta?</p>
+<p class="meta">4 y 5 años · 1 sesión (unos 45 min), preparación incluida · Números y cantidades</p><span class="more">Descargar la ficha</span></div></a></div></section>
 <p class="empty" id="empty" hidden>No hay retos con esos filtros todavía. Prueba a quitar alguno.</p>
 </div>
 </section>
 </main>
 <footer><div class="in"><p class="fin">Programa financiado por el Ministerio de Educación y Formación Profesional.</p><span>Proyecto STEAM 4.0 · Recursos para el profesorado elaborados por la asesoría técnica de innovación.</span><span>Datos técnicos según las fichas de los fabricantes. Las propuestas de aula son sugerencias pedagógicas.</span></div></footer>
 <script>
-{const st={curso:'',mat:'',area:''},q=document.getElementById('q'),cards=[...document.querySelectorAll('.rcard')],cnt=document.getElementById('cnt'),emp=document.getElementById('empty');
-function run(){const t=q.value.trim().toLowerCase();let n=0;cards.forEach(c=>{const ok=(!st.curso||c.dataset.curso.split(' ').includes(st.curso))&&(!st.mat||c.dataset.mat.split(' ').includes(st.mat))&&(!st.area||c.dataset.area===st.area)&&(!t||t.split(/\s+/).every(w=>c.dataset.txt.includes(w)));c.hidden=!ok;if(ok)n++});cnt.textContent=n===1?'1 reto':n+' retos';emp.hidden=n>0}
+{const st={niv:'',curso:'',mat:'',area:''},q=document.getElementById('q'),cards=[...document.querySelectorAll('.rcard')],cnt=document.getElementById('cnt'),emp=document.getElementById('empty');
+function run(){const t=q.value.trim().toLowerCase();let n=0;cards.forEach(c=>{const ok=(!st.niv||c.dataset.niv===st.niv)&&(!st.curso||c.dataset.curso.split(' ').includes(st.curso))&&(!st.mat||c.dataset.mat.split(' ').includes(st.mat))&&(!st.area||c.dataset.area===st.area)&&(!t||t.split(/\s+/).every(w=>c.dataset.txt.includes(w)));c.hidden=!ok;if(ok)n++});document.querySelectorAll('.grp').forEach(g=>g.hidden=![...g.querySelectorAll('.rcard')].some(c=>!c.hidden));cnt.textContent=n===1?'1 reto':n+' retos';emp.hidden=n>0}
 document.querySelectorAll('.row button').forEach(b=>b.addEventListener('click',()=>{const g=b.dataset.g;st[g]=b.dataset.v;document.querySelectorAll(`.row button[data-g=${g}]`).forEach(x=>x.setAttribute('aria-pressed',x===b));run()}));
 q.addEventListener('input',run);run();}
 </script>
