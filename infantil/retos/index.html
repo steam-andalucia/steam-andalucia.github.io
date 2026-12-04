@@ -57,7 +57,7 @@
 </style>
 </head>
 <body><nav class="gnav" aria-label="Principal"><div class="in">
-<a class="brand" href="../../index.html"><img src="../../assets/logo-ctrl-alt-futuro.png" alt="Código Escuela 4.0 en Andalucía. CTRL + ALT + FUTURO"><span>Recursos STEAM 4.0</span></a>
+<a class="brand" href="../../index.html"><img src="../../assets/logo-ctrl-alt-futuro.png" alt="Código Escuela 4.0 en Andalucía. CTRL + ALT + FUTURO"><span>Proyecto STEAM 4.0</span></a>
 <a href="../../infantil/index.html" aria-current="page">Infantil</a>
 <a href="../../primaria/index.html">Primaria</a>
 <a href="../../secundaria/index.html" class="hide-s">Secundaria</a>
@@ -90,7 +90,7 @@
 </div>
 </section>
 </main>
-<footer><div class="in"><p class="fin">Programa financiado por el Ministerio de Educación y Formación Profesional.</p><span>Proyecto STEAM 4.0 · Recursos para el profesorado elaborados por la asesoría técnica de innovación.</span><span>Datos técnicos según las fichas de los fabricantes. Las propuestas de aula son sugerencias pedagógicas.</span></div></footer>
+<footer><div class="in"><p class="fin">Programa financiado por el Ministerio de Educación y Formación Profesional.</p><span>Proyecto STEAM 4.0 · Materiales para el profesorado elaborados por la asesoría técnica de innovación.</span><span>Datos técnicos según las fichas de los fabricantes. Las propuestas de aula son sugerencias pedagógicas.</span></div></footer>
 <script>
 {const st={niv:'',curso:'',mat:'',area:''},q=document.getElementById('q'),cards=[...document.querySelectorAll('.rcard')],cnt=document.getElementById('cnt'),emp=document.getElementById('empty');
 function run(){const t=q.value.trim().toLowerCase();let n=0;cards.forEach(c=>{const ok=(!st.niv||c.dataset.niv===st.niv)&&(!st.curso||c.dataset.curso.split(' ').includes(st.curso))&&(!st.mat||c.dataset.mat.split(' ').includes(st.mat))&&(!st.area||c.dataset.area===st.area)&&(!t||t.split(/\s+/).every(w=>c.dataset.txt.includes(w)));c.hidden=!ok;if(ok)n++});document.querySelectorAll('.grp').forEach(g=>g.hidden=![...g.querySelectorAll('.rcard')].some(c=>!c.hidden));cnt.textContent=n===1?'1 reto':n+' retos';emp.hidden=n>0}
