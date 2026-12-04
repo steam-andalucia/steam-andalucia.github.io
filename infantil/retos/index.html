@@ -23,31 +23,32 @@
 .sel span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .sel select{appearance:none;-webkit-appearance:none;font:700 15px var(--font);color:var(--navy);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23323059' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;border:2px solid var(--line);border-radius:999px;padding:10px 38px 10px 16px;cursor:pointer;max-width:260px}
 .sel select.on{border-color:var(--navy);background-color:var(--navy);color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E")}
-.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:24px;align-items:start}
-.rgrid{display:grid;gap:12px}
-.rcard{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:start;background:var(--alt);border-radius:18px;padding:14px;color:inherit;text-decoration:none;border:2px solid transparent;transition:border-color .2s,transform .2s}
-.rcard:hover{border-color:var(--navy);transform:translateY(-2px)}
-.rcard .pv img{width:96px;display:block;border-radius:6px;box-shadow:0 3px 10px rgba(50,48,89,.18);background:#fff}
-.rcard .tx{min-width:0}
-.chips{display:flex;flex-wrap:wrap;gap:5px}
-.chips span{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;color:var(--navy)}
-.rcard h3{font-size:20px;line-height:1.12;margin-top:8px;font-weight:900}
-.rcard p{color:var(--soft);margin:6px 0 0;font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.rcard .meta{font-size:13px;font-weight:600;margin-top:6px;color:var(--navy);display:block;-webkit-line-clamp:unset}
-.rcard .more{display:inline-block;margin-top:8px;font-size:14px}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:18px;align-items:start}
+.grp{background:#fff;border-radius:22px;padding:16px 16px 10px;border:2px solid var(--line)}.grp[hidden]{display:none}
+.gh{display:flex;align-items:center;gap:12px;padding:0 4px 10px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.gh img{width:42px;height:42px;object-fit:contain;border-radius:10px}
+.gh h2{font-size:19px;font-weight:900;line-height:1.1}
+.gb{font-size:13px;font-weight:600;color:var(--soft);margin-top:2px}
+.rgrid{display:flex;flex-direction:column}
+.rcard{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;padding:10px 6px;border-radius:12px;color:inherit;text-decoration:none}
+.rcard+.rcard{border-top:1px solid var(--line)}
+.rcard:hover{background:var(--alt)}
+.rcard[hidden]{display:none}
+.rt{min-width:0;display:flex;flex-direction:column}
+.rt b{font-size:16px;font-weight:800;line-height:1.25}
+.rt small{font-size:13px;color:var(--soft);font-weight:500;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd{font-size:12px;font-weight:800;border:2px solid var(--navy);border-radius:999px;padding:3px 10px}
+.rcard:hover .rd{background:var(--navy);color:#fff}
+.rl .stp{margin:0}
+.cl{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;margin-bottom:14px}.cl .count{margin:0}
+.lg{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;font-weight:600;color:var(--soft)}.lg .stp{margin-right:4px}
+.stp{display:inline-flex;align-items:flex-end;gap:2px;vertical-align:-1px}.stp i{width:5px;background:#e1e0ec;border-radius:1px}
+.stp i:nth-child(1){height:6px}.stp i:nth-child(2){height:10px}.stp i:nth-child(3){height:14px}
+.stp i.on:nth-child(1){background:#2afe7a}.stp i.on:nth-child(2){background:#5bd8f5}.stp i.on:nth-child(3){background:#b98af0}
 .count{font-weight:700;color:var(--soft);margin:0 0 22px}
 @media (max-width:900px){.hero .wrap>.trio{display:none}}
 .nlg{margin:-6px 0 0 78px;font-size:14px;color:var(--soft)}
 .nlg b{color:var(--navy)}
-.grp{background:#fff;border-radius:28px;padding:22px;border:2px solid var(--line)}.grp[hidden]{display:none}
-.gh{display:flex;align-items:center;gap:16px;margin-bottom:16px}
-.gh img{width:60px;height:60px;object-fit:contain;background:#fff;border-radius:18px;padding:6px;border:2px solid var(--line)}
-.gh h2{font-size:26px;font-weight:900;line-height:1}
-.gb{font-weight:700;color:var(--soft);margin-top:4px}
-.lvs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.lv{display:inline-flex;align-items:center;font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px;background:transparent;border:2px dashed #c9c8e0;color:#9a98b8;opacity:.75}
-.lv.on{border:2px solid var(--navy);background:#fff;color:var(--navy);opacity:1}
-.lv .stp{margin-right:6px}
 .empty{background:#fff;border:2px dashed var(--line);border-radius:28px;padding:32px;text-align:center;color:var(--soft);font-weight:600}
 </style>
 </head>
@@ -70,14 +71,10 @@
 <section class="sec alt">
 <div class="wide">
 <div class="bar"><input class="search" id="q" type="search" placeholder="Buscar…" aria-label="Buscar retos"><label class="sel"><span>Nivel</span><select data-g="niv" aria-label="Nivel"><option value="">Todos los niveles</option><option value="1">Nivel 1 · Para empezar</option><option value="2">Nivel 2 · Un paso más</option><option value="3">Nivel 3 · Un poco más allá</option></select></label><label class="sel"><span>Curso</span><select data-g="curso" aria-label="Curso"><option value="">Todos los cursos</option><option value="3">3 años</option><option value="4">4 años</option><option value="5">5 años</option></select></label><label class="sel"><span>Material</span><select data-g="mat" aria-label="Material"><option value="">Todos los materiales</option><option value="sigue-lineas">Robot sigue-líneas</option><option value="matatabot">Robots de suelo</option><option value="talemap">Tapete transparente</option></select></label><label class="sel"><span>Área</span><select data-g="area" aria-label="Área"><option value="">Todas las áreas</option><option value="Descubrimiento y Exploración del Entorno">Descubrimiento y Exploración del Entorno</option></select></label></div>
-<p class="count" id="cnt" aria-live="polite"></p>
-<div class="groups"><section class="grp"><header class="gh"><img src="../guia-materiales/img/gatorbot.png" alt=""><div><h2>Robot sigue-líneas</h2><p class="gb">Gator-Bot</p><p class="lvs"><span class="lv on"><span class="stp"><i class="on"></i><i class=""></i><i class=""></i></span>Nivel 1</span><span class="lv"><span class="stp"><i class="on"></i><i class="on"></i><i class=""></i></span>Nivel 2</span><span class="lv"><span class="stp"><i class="on"></i><i class="on"></i><i class="on"></i></span>Nivel 3</span></p></div></header><div class="rgrid"><a class="rcard" href="inf-gatorbot-carretera.pdf" data-curso="3 4 5" data-mat="sigue-lineas" data-area="Descubrimiento y Exploración del Entorno" data-niv="1" data-txt="la carretera del robot ¿llegará el robot de la casa al cole por la carretera que dibujemos? orientación espacial descubrimiento y exploración del entorno robot sigue líneas gator-bot infantil · 3, 4 y 5 años robot sigue-líneas">
-<div class="pv"><img src="img/inf-gatorbot-carretera.jpg" alt="Vista previa de la ficha La carretera del robot" loading="lazy"></div>
-<div class="tx"><div class="chips"><span class="nv"><span class="stp"><i class="on"></i><i class=""></i><i class=""></i></span>Nivel 1 · Para empezar</span><span style="background:var(--cyan)">Robots</span></div><h3>La carretera del robot</h3><p>¿Llegará el robot de la casa al cole por la carretera que dibujemos?</p>
-<p class="meta">3, 4 y 5 años · 1 sesión (unos 45 min), preparación incluida · Orientación espacial</p><span class="more">Descargar la ficha</span></div></a></div></section><section class="grp"><header class="gh"><img src="../guia-materiales/img/matatabot.png" alt=""><div><h2>Robots de suelo</h2><p class="gb">MatataBot</p><p class="lvs"><span class="lv on"><span class="stp"><i class="on"></i><i class=""></i><i class=""></i></span>Nivel 1</span><span class="lv"><span class="stp"><i class="on"></i><i class="on"></i><i class=""></i></span>Nivel 2</span><span class="lv"><span class="stp"><i class="on"></i><i class="on"></i><i class="on"></i></span>Nivel 3</span></p></div></header><div class="rgrid"><a class="rcard" href="inf-matatabot-numeros.pdf" data-curso="4 5" data-mat="matatabot talemap" data-area="Descubrimiento y Exploración del Entorno" data-niv="1" data-txt="¿cuántos pasos hasta la fruta? el robot tiene hambre. ¿cuántos pasos tiene que dar para llegar a la fruta? números y cantidades descubrimiento y exploración del entorno matatabot (coding set lite) + tapete talemap infantil · 4 y 5 años robots de suelo tapete transparente">
-<div class="pv"><img src="img/inf-matatabot-numeros.jpg" alt="Vista previa de la ficha ¿Cuántos pasos hasta la fruta?" loading="lazy"></div>
-<div class="tx"><div class="chips"><span class="nv"><span class="stp"><i class="on"></i><i class=""></i><i class=""></i></span>Nivel 1 · Para empezar</span><span style="background:var(--cyan)">Robots</span><span style="background:var(--green)">Escenarios</span></div><h3>¿Cuántos pasos hasta la fruta?</h3><p>El robot tiene hambre. ¿Cuántos pasos tiene que dar para llegar a la fruta?</p>
-<p class="meta">4 y 5 años · 1 sesión (unos 45 min), preparación incluida · Números y cantidades</p><span class="more">Descargar la ficha</span></div></a></div></section></div>
+<div class="cl"><p class="count" id="cnt" aria-live="polite"></p><p class="lg"><span><span class="stp"><i class="on"></i><i class=""></i><i class=""></i></span> Para empezar</span><span><span class="stp"><i class="on"></i><i class="on"></i><i class=""></i></span> Un paso más</span><span><span class="stp"><i class="on"></i><i class="on"></i><i class="on"></i></span> Un poco más allá</span></p></div>
+<div class="groups"><section class="grp"><header class="gh"><img src="../guia-materiales/img/gatorbot.png" alt=""><div><h2>Robot sigue-líneas</h2><p class="gb">Gator-Bot · 1 reto</p></div></header><div class="rgrid"><a class="rcard" href="inf-gatorbot-carretera.pdf" title="¿Llegará el robot de la casa al cole por la carretera que dibujemos?" data-curso="3 4 5" data-mat="sigue-lineas" data-area="Descubrimiento y Exploración del Entorno" data-niv="1" data-txt="la carretera del robot ¿llegará el robot de la casa al cole por la carretera que dibujemos? orientación espacial descubrimiento y exploración del entorno robot sigue líneas gator-bot infantil · 3, 4 y 5 años robot sigue-líneas">
+<span class="rl" aria-label="Nivel 1 · Para empezar"><span class="stp"><i class="on"></i><i class=""></i><i class=""></i></span></span><span class="rt"><b>La carretera del robot</b><small>3, 4 y 5 años · 1 sesión · Orientación espacial</small></span><span class="rd">PDF</span></a></div></section><section class="grp"><header class="gh"><img src="../guia-materiales/img/matatabot.png" alt=""><div><h2>Robots de suelo</h2><p class="gb">MatataBot · 1 reto</p></div></header><div class="rgrid"><a class="rcard" href="inf-matatabot-numeros.pdf" title="El robot tiene hambre. ¿Cuántos pasos tiene que dar para llegar a la fruta?" data-curso="4 5" data-mat="matatabot talemap" data-area="Descubrimiento y Exploración del Entorno" data-niv="1" data-txt="¿cuántos pasos hasta la fruta? el robot tiene hambre. ¿cuántos pasos tiene que dar para llegar a la fruta? números y cantidades descubrimiento y exploración del entorno matatabot (coding set lite) + tapete talemap infantil · 4 y 5 años robots de suelo tapete transparente">
+<span class="rl" aria-label="Nivel 1 · Para empezar"><span class="stp"><i class="on"></i><i class=""></i><i class=""></i></span></span><span class="rt"><b>¿Cuántos pasos hasta la fruta?</b><small>4 y 5 años · 1 sesión · Números y cantidades</small></span><span class="rd">PDF</span></a></div></section></div>
 <p class="empty" id="empty" hidden>No hay retos con esos filtros todavía. Prueba a quitar alguno.</p>
 </div>
 </section>
