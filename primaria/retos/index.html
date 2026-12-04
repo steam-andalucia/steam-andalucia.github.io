@@ -16,13 +16,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
 <style>
-.tools{display:flex;flex-direction:column;gap:14px;margin-top:32px;max-width:540px}
-.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.row .lb{font-weight:800;font-size:14px;color:var(--soft);min-width:72px}
-.row button{font:700 15px var(--font);border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:6px 13px;cursor:pointer;min-height:40px}
-.row button[aria-pressed=true]{background:var(--navy);color:#fff}
-.search{font:500 17px var(--font);border:2px solid var(--line);border-radius:999px;padding:12px 20px;width:min(100%,520px);color:var(--navy)}
-.search:focus{border-color:var(--navy);outline:none}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.search{font:500 16px var(--font);border:2px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;flex:1 1 220px;max-width:320px;color:var(--navy)}
+.search:focus,.sel select:focus{border-color:var(--navy);outline:none}
+.sel{position:relative;display:inline-flex}
+.sel span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sel select{appearance:none;-webkit-appearance:none;font:700 15px var(--font);color:var(--navy);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23323059' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;border:2px solid var(--line);border-radius:999px;padding:10px 38px 10px 16px;cursor:pointer;max-width:260px}
+.sel select.on{border-color:var(--navy);background-color:var(--navy);color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E")}
 .groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:24px;align-items:start}
 .rgrid{display:grid;gap:12px}
 .rcard{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:start;background:var(--alt);border-radius:18px;padding:14px;color:inherit;text-decoration:none;border:2px solid transparent;transition:border-color .2s,transform .2s}
@@ -63,16 +63,13 @@
 <div class="wrap">
 <p class="eyebrow">Educación Primaria</p>
 <h1>Retos exprés.</h1>
-<p class="sub" style="max-width:28ch">Actividades de una o dos sesiones para estrenar la dotación sin miedo: un reto, el paso a paso y todo en una página.</p>
-<div class="tools">
-<input class="search" id="q" type="search" placeholder="Buscar: números, robot, dado…" aria-label="Buscar retos">
-<div class="row" role="group" aria-label="Filtrar por nivel"><span class="lb">Nivel</span><button data-g="niv" data-v="" aria-pressed="true">Todos</button><button data-g="niv" data-v="1" aria-pressed="false"><span class="stp"><i class="on"></i><i class=""></i><i class=""></i></span>Nivel 1 · Para empezar</button><button data-g="niv" data-v="2" aria-pressed="false"><span class="stp"><i class="on"></i><i class="on"></i><i class=""></i></span>Nivel 2 · Un paso más</button><button data-g="niv" data-v="3" aria-pressed="false"><span class="stp"><i class="on"></i><i class="on"></i><i class="on"></i></span>Nivel 3 · Un poco más allá</button></div><div class="row" role="group" aria-label="Filtrar por curso"><span class="lb">Curso</span><button data-g="curso" data-v="" aria-pressed="true">Todos</button><button data-g="curso" data-v="1" aria-pressed="false">1.º</button><button data-g="curso" data-v="2" aria-pressed="false">2.º</button><button data-g="curso" data-v="3" aria-pressed="false">3.º</button><button data-g="curso" data-v="4" aria-pressed="false">4.º</button><button data-g="curso" data-v="5" aria-pressed="false">5.º</button><button data-g="curso" data-v="6" aria-pressed="false">6.º</button></div><div class="row" role="group" aria-label="Filtrar por material"><span class="lb">Material</span><button data-g="mat" data-v="" aria-pressed="true">Todos</button><button data-g="mat" data-v="microbit" aria-pressed="false">micro:bit</button><button data-g="mat" data-v="makeymakey" aria-pressed="false">Makey Makey</button></div><div class="row" role="group" aria-label="Filtrar por área"><span class="lb">Área</span><button data-g="area" data-v="" aria-pressed="true">Todas</button><button data-g="area" data-v="Conocimiento del Medio Natural, Social y Cultural" aria-pressed="false">Conocimiento del Medio Natural, Social y Cultural</button><button data-g="area" data-v="Matemáticas" aria-pressed="false">Matemáticas</button></div>
-</div>
+<p class="sub" style="max-width:30ch">Actividades de una o dos sesiones para estrenar la dotación sin miedo: un reto, el paso a paso y todo en una página.</p>
 <div class="trio"><img src="../guia-materiales/img/echidnablack2.png" alt="Placa EchidnaBlack2"><img src="../guia-materiales/img/makeymakey.jpg" alt="Makey Makey"><img src="../guia-materiales/img/wonder.jpg" alt="Kit de construcción Wonder Building"></div>
 </div>
 </section>
 <section class="sec alt">
 <div class="wide">
+<div class="bar"><input class="search" id="q" type="search" placeholder="Buscar…" aria-label="Buscar retos"><label class="sel"><span>Nivel</span><select data-g="niv" aria-label="Nivel"><option value="">Todos los niveles</option><option value="1">Nivel 1 · Para empezar</option><option value="2">Nivel 2 · Un paso más</option><option value="3">Nivel 3 · Un poco más allá</option></select></label><label class="sel"><span>Curso</span><select data-g="curso" aria-label="Curso"><option value="">Todos los cursos</option><option value="1">1.º de Primaria</option><option value="2">2.º de Primaria</option><option value="3">3.º de Primaria</option><option value="4">4.º de Primaria</option><option value="5">5.º de Primaria</option><option value="6">6.º de Primaria</option></select></label><label class="sel"><span>Material</span><select data-g="mat" aria-label="Material"><option value="">Todos los materiales</option><option value="microbit">micro:bit</option><option value="makeymakey">Makey Makey</option></select></label><label class="sel"><span>Área</span><select data-g="area" aria-label="Área"><option value="">Todas las áreas</option><option value="Conocimiento del Medio Natural, Social y Cultural">Conocimiento del Medio Natural, Social y Cultural</option><option value="Matemáticas">Matemáticas</option></select></label></div>
 <p class="count" id="cnt" aria-live="polite"></p>
 <div class="groups"><section class="grp"><header class="gh"><img src="../guia-materiales/img/microbit.jpg" alt=""><div><h2>micro:bit</h2><p class="gb">Kit micro:bit GO</p><p class="lvs"><span class="lv"><span class="stp"><i class="on"></i><i class=""></i><i class=""></i></span>Nivel 1</span><span class="lv on"><span class="stp"><i class="on"></i><i class="on"></i><i class=""></i></span>Nivel 2</span><span class="lv"><span class="stp"><i class="on"></i><i class="on"></i><i class="on"></i></span>Nivel 3</span></p></div></header><div class="rgrid"><a class="rcard" href="pri-microbit-azar.pdf" data-curso="3 4 5 6" data-mat="microbit" data-area="Matemáticas" data-niv="2" data-txt="¿es justo nuestro dado? convertid la micro:bit en un dado electrónico y averiguad si es tan justo como un dado de verdad. probabilidad y azar matemáticas micro:bit (kit micro:bit go) primaria · de 3.º a 6.º micro:bit">
 <div class="pv"><img src="img/pri-microbit-azar.jpg" alt="Vista previa de la ficha ¿Es justo nuestro dado?" loading="lazy"></div>
@@ -89,7 +86,7 @@
 <script>
 {const st={niv:'',curso:'',mat:'',area:''},q=document.getElementById('q'),cards=[...document.querySelectorAll('.rcard')],cnt=document.getElementById('cnt'),emp=document.getElementById('empty');
 function run(){const t=q.value.trim().toLowerCase();let n=0;cards.forEach(c=>{const ok=(!st.niv||c.dataset.niv===st.niv)&&(!st.curso||c.dataset.curso.split(' ').includes(st.curso))&&(!st.mat||c.dataset.mat.split(' ').includes(st.mat))&&(!st.area||c.dataset.area===st.area)&&(!t||t.split(/\s+/).every(w=>c.dataset.txt.includes(w)));c.hidden=!ok;if(ok)n++});document.querySelectorAll('.grp').forEach(g=>g.hidden=![...g.querySelectorAll('.rcard')].some(c=>!c.hidden));cnt.textContent=n===1?'1 reto':n+' retos';emp.hidden=n>0}
-document.querySelectorAll('.row button').forEach(b=>b.addEventListener('click',()=>{const g=b.dataset.g;st[g]=b.dataset.v;document.querySelectorAll(`.row button[data-g=${g}]`).forEach(x=>x.setAttribute('aria-pressed',x===b));run()}));
+document.querySelectorAll('.sel select').forEach(x=>x.addEventListener('change',()=>{st[x.dataset.g]=x.value;x.classList.toggle('on',!!x.value);run()}));
 q.addEventListener('input',run);run();}
 </script>
 </body>
