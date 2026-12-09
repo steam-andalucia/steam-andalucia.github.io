@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#323059">
+<title>Practica con la micro:bit · STEAM 4.0</title>
+<meta name="claude:search" content="Reto interactivo de micro:bit dentro de la web: un editor de bloques en español, una micro:bit simulada con 25 luces y botones A y B, un tutorial paso a paso que marca cada paso al hacerlo bien y un botón Comprobar. Parecido a MakeCode o Scratch, con el estilo de la web STEAM 4.0.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/site.css">
+<style>
+/* Práctica en la web: tutorial arriba, editor de bloques a la izquierda y micro:bit simulada a la derecha.
+   Motor común; cada reto es un bloque de datos en const RETOS. */
+.pill{font:700 15px var(--font);border:2px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:0 18px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;text-decoration:none}
+.pill.dark{background:var(--navy);border-color:var(--navy);color:#fff}
+.pill.go{background:var(--green);border-color:var(--green);color:var(--navy)}
+.pill:disabled{opacity:.45;cursor:default}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><nav class="gnav" aria-label="Principal"><div class="in">
+<a class="brand" href="../../../index.html"><img src="../../../assets/logo-ctrl-alt-futuro.png" alt="Código Escuela 4.0 en Andalucía. CTRL + ALT + FUTURO"><span>Proyecto STEAM 4.0</span></a>
+<a href="../../../infantil/index.html">Infantil</a>
+<a href="../../index.html" aria-current="page">Primaria</a>
+<a href="../../../secundaria/index.html" class="hide-s">Secundaria</a>
+</div></nav>
+<div class="lnav"><div class="in"><h2><a class="lh" href="../../index.html">Primaria</a></h2><a href="../../index.html#materiales">Materiales</a><a id="volver" href="../index.html" aria-current="page">Retos exprés</a><a href="../../index.html#sda">Situaciones de aprendizaje</a></div></div>
+<main>
+
+<style>
+.tut{max-width:1240px;margin:20px auto 0;padding:0 24px}
+.tcard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:center;background:var(--grad2);border-radius:28px;padding:22px 26px}
+.tcard h1{font-size:clamp(26px,3.2vw,38px);line-height:1.05;font-weight:900}
+.treto{margin:6px 0 0;font-weight:600;font-size:17px;max-width:62ch}
+.tbtns{display:flex;gap:8px;flex-wrap:wrap}
+.tpaso{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;background:#fff;border-radius:20px;padding:16px 18px}
+.tnum{width:52px;height:52px;border-radius:16px;background:var(--alt);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;white-space:nowrap;transition:background .2s}
+.tnum.ok{background:var(--green)}
+#ttxt{margin:0;font-size:18px;font-weight:600}
+#tsi{margin:6px 0 0;font-size:15px;color:var(--soft)}
+#tsi.ok{color:#0b7a3b;font-weight:700}
+@media(max-width:700px){.tcard{grid-template-columns:1fr}}
+</style>
+<section class="tut" aria-label="Tutorial">
+<div class="tcard">
+<div><h1 id="titulo"></h1><p class="treto" id="reto"></p></div>
+<div class="tbtns"><button class="pill" id="bAnt" aria-label="Paso anterior">◀</button><button class="pill" id="bOir">Escuchar</button><button class="pill dark" id="bSig">Siguiente ▶</button></div>
+<div class="tpaso"><span class="tnum" id="tnum"></span><div><p id="ttxt" aria-live="polite"></p><p id="tsi"></p></div></div>
+</div>
+</section>
+
+<style>
+.zona{max-width:1240px;margin:20px auto 48px;padding:0 24px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:20px;align-items:start}
+#ws{height:560px;border:2px solid var(--line);border-radius:24px;overflow:hidden;background:#fff}
+.lado{display:flex;flex-direction:column;gap:14px}
+.sim{background:var(--alt);border-radius:24px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.mb{position:relative;width:min(100%,320px);aspect-ratio:1.25;background:linear-gradient(160deg,#3a3866,#24224a);border-radius:26px;box-shadow:0 18px 40px rgba(50,48,89,.28);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:36px 18px 36px}
+.mb::after{content:"";position:absolute;left:10%;right:10%;bottom:0;height:26px;background:repeating-linear-gradient(90deg,#e8b84a 0 9%,transparent 9% 11%);border-radius:6px 6px 0 0;opacity:.9}
+.logo{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:34px;height:20px;border:3px solid #e8b84a;border-radius:999px}
+.leds{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:clamp(120px,40vw,150px)}
+.leds i{aspect-ratio:1;border-radius:3px;background:#4b4980;transition:background .08s,box-shadow .08s}
+.leds i.on{background:#ff3b3b;box-shadow:0 0 10px 2px rgba(255,59,59,.75)}
+.bt{position:relative;justify-self:center;display:flex;flex-direction:column;align-items:center;color:#fff;font-weight:800;font-size:18px;background:none;border:0;cursor:pointer;font-family:var(--font)}
+.bt b{position:absolute;bottom:100%;margin-bottom:6px;font-weight:800}
+.bt span{width:44px;height:44px;border-radius:50%;background:#111;border:5px solid #8b8aa8;box-shadow:0 3px 0 #000;transition:transform .08s}
+.bt:active span,.bt.press span{transform:translateY(3px);box-shadow:none}
+.simbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#msg{margin:0;padding:14px 16px;border-radius:18px;background:#fff;border:2px solid var(--line);font-weight:600;min-height:56px}
+#msg.ok{background:#e6fff0;border-color:var(--green)}#msg.bad{background:#fff1f6;border-color:#f19ab8}
+#ws .blocklyToolboxDiv,#ws .blocklyToolbox{background:#fff;border-right:1px solid var(--line);padding:6px 0;width:150px}
+#ws .blocklyToolboxCategory .blocklyTreeRow{height:46px;line-height:46px;margin:2px 8px;padding:0 12px!important;border-radius:10px;border-left:0!important;display:flex;align-items:center}
+#ws .blocklyToolboxCategory .blocklyTreeRow:hover{background:var(--alt)}
+#ws .blocklyTreeRowContentContainer{display:flex;align-items:center;gap:10px}
+#ws .blocklyTreeIcon{display:none!important}
+#ws .blocklyTreeLabel{font:700 16px var(--font)}
+#ws .cat-basico .blocklyTreeLabel{color:#1e90ff}#ws .cat-entrada .blocklyTreeLabel{color:#d400d4}
+#ws .cat-basico .blocklyTreeRowContentContainer::before,#ws .cat-entrada .blocklyTreeRowContentContainer::before{content:"";width:18px;height:18px;border-radius:5px;flex:none}
+#ws .cat-basico .blocklyTreeRowContentContainer::before{background:#1e90ff}#ws .cat-entrada .blocklyTreeRowContentContainer::before{background:#d400d4}
+#ws .blocklyTreeSelected{background:var(--alt)!important}
+#ws .pulso>.blocklyTreeRow{animation:pulso 1.2s ease-in-out infinite}
+@keyframes pulso{0%,100%{box-shadow:0 0 0 0 rgba(42,254,122,0)}50%{box-shadow:0 0 0 4px rgba(42,254,122,.9);background:#e9fff2}}
+#ws .blocklyFlyoutBackground{fill:#f3f4fa;fill-opacity:1}
+.cb{color:#1e90ff}.ce{color:#d400d4}
+@media(max-width:900px){.zona{grid-template-columns:1fr}#ws{height:440px}.lado{order:-1}}
+</style>
+<section class="zona">
+<div id="ws" aria-label="Editor de bloques"></div>
+<div class="lado">
+<div class="sim" aria-label="micro:bit simulada">
+<div class="mb">
+<span class="logo" aria-hidden="true"></span>
+<button class="bt" id="sA" aria-label="Botón A"><b>A</b><span></span></button>
+<div class="leds" id="leds"></div>
+<button class="bt" id="sB" aria-label="Botón B"><b>B</b><span></span></button>
+</div>
+<div class="simbar"><button class="pill" id="sAB">Pulsar A+B</button><button class="pill" id="sRe">↻ Reiniciar</button></div>
+</div>
+<div class="ctl"><button class="pill go" id="bChk">Comprobar</button><button class="pill" id="bSol">Ver solución</button></div>
+<p id="msg">La micro:bit simulada se reinicia sola cada vez que cambias los bloques.</p>
+</div>
+</section>
+</main>
+<footer><div class="in"><p class="fin">Programa financiado por el Ministerio de Educación y Formación Profesional.</p><span>Proyecto STEAM 4.0 · Materiales para el profesorado elaborados por la asesoría técnica de innovación.</span><span>Editor hecho con Blockly (licencia Apache 2.0). Simulador propio y aproximado: el comportamiento de la placa real puede variar ligeramente.</span><span>micro:bit es una marca de la Micro:bit Educational Foundation. Material independiente, sin relación con la marca.</span></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/blockly@11.2.1/blockly.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/blockly@11.2.1/msg/es.js"></script>
+<script>
+{
+/* ================= BLOQUES (parecidos a MakeCode) ================= */
+const AZUL='#1e90ff', MORADO='#d400d4';
+const filaLeds=f=>({message:'%1 %2 %3 %4 %5',args:[0,1,2,3,4].map(c=>({type:'field_checkbox',name:'L'+(f*5+c),checked:false}))});
+const ledsDef={type:'mb_leds',message0:'mostrar leds',previousStatement:null,nextStatement:null,colour:AZUL};
+[0,1,2,3,4].forEach(f=>{const r=filaLeds(f);ledsDef['message'+(f+1)]=r.message;ledsDef['args'+(f+1)]=r.args;});
+const ICONOS={corazon:'0101011111111110111000100',feliz:'0000001010000001000101110',triste:'0000001010000000111010001',si:'0000000001000101010001000',no:'1000101010001000101010001',cuadrado:'1111110001100011000111111',cuadrado_p:'0000001110010100111000000',diamante:'0010001010100010101000100'};
+Blockly.common.defineBlocksWithJsonArray([
+ {type:'mb_inicio',message0:'al iniciar %1 %2',args0:[{type:'input_dummy'},{type:'input_statement',name:'DO'}],colour:AZUL},
+ {type:'mb_siempre',message0:'para siempre %1 %2',args0:[{type:'input_dummy'},{type:'input_statement',name:'DO'}],colour:AZUL},
+ {type:'mb_pulsar',message0:'al presionarse el botón %1 %2 %3',args0:[{type:'field_dropdown',name:'B',options:[['A','A'],['B','B'],['A+B','AB']]},{type:'input_dummy'},{type:'input_statement',name:'DO'}],colour:MORADO},
+ ledsDef,
+ {type:'mb_icono',message0:'mostrar ícono %1',args0:[{type:'field_dropdown',name:'I',options:[['♥ corazón','corazon'],['☺ cara feliz','feliz'],['☹ cara triste','triste'],['✓ sí','si'],['✗ no','no'],['□ cuadrado','cuadrado'],['▫ cuadrado pequeño','cuadrado_p'],['◇ diamante','diamante']]}],previousStatement:null,nextStatement:null,colour:AZUL},
+ {type:'mb_texto',message0:'mostrar cadena %1',args0:[{type:'field_input',name:'T',text:'Hola'}],previousStatement:null,nextStatement:null,colour:AZUL},
+ {type:'mb_borrar',message0:'borrar la pantalla',previousStatement:null,nextStatement:null,colour:AZUL},
+ {type:'mb_pausa',message0:'pausa (ms) %1',args0:[{type:'field_number',name:'MS',value:500,min:0,max:60000,precision:1}],previousStatement:null,nextStatement:null,colour:AZUL}
+]);
+const toolbox={kind:'categoryToolbox',contents:[
+ {kind:'category',name:'Básico',colour:AZUL,cssConfig:{container:'blocklyToolboxCategory cat-basico'},contents:['mb_leds','mb_icono','mb_texto','mb_borrar','mb_inicio','mb_siempre','mb_pausa'].map(t=>({kind:'block',type:t}))},
+ {kind:'category',name:'Entrada',colour:MORADO,cssConfig:{container:'blocklyToolboxCategory cat-entrada'},contents:[{kind:'block',type:'mb_pulsar'}]}]};
+const ws=Blockly.inject('ws',{toolbox,renderer:'zelos',trashcan:false,sounds:false,zoom:{wheel:true,startScale:.85},move:{scrollbars:true,drag:true,wheel:false}});
+
+/* ================= RETOS: datos =================
+   Cada reto: título, frase, pasos (texto, «si va bien» y comprobación del paso),
+   comprobar (prueba el programa en una micro:bit invisible) y solución (bloques). */
+const ledsOn=s=>[...s].filter(c=>c==='1').length;
+const hace=(lista,op)=>(lista||[]).some(s=>s.op===op);
+const pos=(lista,f)=>(lista||[]).findIndex(f);
+const RETOS={
+ bienvenida:{titulo:'El cartel de bienvenida',
+  reto:'La micro:bit da la bienvenida a quien entra en clase: saluda con un texto, enseña el dibujo de la clase y termina con un corazón.',
+  pasos:[
+   {cat:'basico',t:'En la columna de la izquierda, pulsa <b class="cb">Básico</b> (azul) y arrastra «al iniciar» al espacio en blanco de la derecha.',si:'Aparece un bloque azul con un hueco dentro.',ok:p=>p.tieneInicio},
+   {cat:'basico',t:'En la columna de la izquierda, pulsa <b class="cb">Básico</b> (azul), coge «mostrar cadena» y encájalo dentro de «al iniciar». Escribe HOLA y el nombre de vuestra clase, sin tildes.',si:'En la micro:bit simulada, el texto pasa de derecha a izquierda.',ok:p=>p.inicio.some(s=>s.op==='texto'&&s.v.trim().length>1)},
+   {cat:'basico',t:'También en <b class="cb">Básico</b>, coge «mostrar leds» y encájalo debajo del texto. Pulsa las casillas para dibujar el símbolo de la clase: una casa, una estrella, vuestra inicial…',si:'Cuando termina el texto, se queda tu dibujo.',ok:p=>{const t=pos(p.inicio,s=>s.op==='texto'),l=pos(p.inicio,s=>s.op==='leds'&&ledsOn(s.v)>=3);return t>-1&&l>t;}},
+   {cat:'basico',t:'En <b class="cb">Básico</b> están también «pausa (ms)» y «mostrar ícono». Pon la pausa con 1000 debajo del dibujo y, al final, «mostrar ícono» con el corazón.',si:'El dibujo dura un segundo y aparece el corazón.',ok:p=>{const l=pos(p.inicio,s=>s.op==='leds'),pa=pos(p.inicio,s=>s.op==='pausa'),c=pos(p.inicio,s=>s.n==='corazon');return l>-1&&pa>l&&c>pa;}},
+   {t:'Pulsa «↻ Reiniciar» para ver el cartel completo otra vez, como si encendieras la placa.',si:'El cartel se repite desde el principio.',ok:()=>reiniciado},
+   {t:'Pulsa «Comprobar». Si algo falla, el mensaje te dice qué revisar.',si:'Verás «¡Reto superado!».',ok:()=>superado}],
+  async comprobar(t,p){
+   if(!p.tieneInicio) return 'Falta el bloque «al iniciar».';
+   const i=p.inicio, tx=pos(i,s=>s.op==='texto'), le=pos(i,s=>s.op==='leds'), co=pos(i,s=>s.n==='corazon');
+   if(tx<0) return 'Falta el saludo: usa «mostrar cadena» dentro de «al iniciar».';
+   if(le<0||ledsOn(i[le].v)<3) return 'Falta el dibujo de la clase: usa «mostrar leds» y marca algunas casillas.';
+   if(co<0) return 'Falta el corazón final: usa «mostrar ícono» y elige el corazón.';
+   if(!(tx<le&&le<co)) return 'Están todos los bloques, pero el orden no es el del cartel: primero el texto, luego el dibujo y al final el corazón.';
+   await t.correr(i); if(t.d!==ICONOS.corazon) return 'El cartel no termina con el corazón. ¿Hay algo debajo de él?';
+   return null;},
+  solucion:[{hat:'mb_inicio',in:[{type:'mb_texto',fields:{T:'HOLA 3B'}},{type:'mb_leds',leds:'0010001110111110101001110'},{type:'mb_pausa',fields:{MS:1000}},{type:'mb_icono',fields:{I:'corazon'}}]}]},
+
+ turno:{titulo:'El turno de palabra',
+  reto:'Con A, la micro:bit enseña una mano levantada; con B, se apaga; con A y B a la vez, muestra «?».',
+  pasos:[
+   {cat:'entrada',t:'En la columna de la izquierda, pulsa <b class="ce">Entrada</b> (morado) y arrastra «al presionarse el botón A» al espacio en blanco de la derecha.',si:'Aparece un bloque morado con un hueco dentro.',ok:p=>!!p.bot.A},
+   {cat:'basico',t:'En la columna de la izquierda, pulsa <b class="cb">Básico</b> (azul), coge «mostrar leds» y encájalo dentro del bloque morado.',si:'El bloque azul queda abrazado por el morado.',ok:p=>hace(p.bot.A,'leds')},
+   {t:'Dibuja una mano levantada marcando casillas. Después pulsa el botón A de la micro:bit simulada.',si:'La mano aparece en las luces rojas.',ok:p=>(p.bot.A||[]).some(s=>s.op==='leds'&&ledsOn(s.v)>=4)},
+   {cat:'basico',t:'Haz clic derecho en el bloque morado y elige «Duplicar». En la copia, cambia A por B, arrastra fuera «mostrar leds» para borrarlo y pon «borrar la pantalla», que está en <b class="cb">Básico</b>.',si:'Pulsa A y luego B: la mano aparece y se apaga.',ok:p=>hace(p.bot.B,'borrar')&&!hace(p.bot.B,'leds')},
+   {cat:'basico',t:'Duplica otra vez y elige A+B. Dentro, pon «mostrar cadena» (en <b class="cb">Básico</b>) y escribe un signo de interrogación.',si:'Con «Pulsar A+B» sale «?» en la pantalla.',ok:p=>(p.bot.AB||[]).some(s=>s.op==='texto'&&s.v.includes('?'))},
+   {t:'Pulsa «Comprobar». Si algo falla, el mensaje te dice qué revisar.',si:'Verás «¡Reto superado!».',ok:()=>superado}],
+  async comprobar(t,p){
+   for(const b of ['A','B','AB']) if(p.dup[b]) return 'Hay dos bloques para el botón '+(b==='AB'?'A+B':b)+'. Deja solo uno.';
+   if(!p.bot.A) return 'Falta el bloque «al presionarse el botón A».';
+   if(!p.bot.B) return 'Falta el bloque «al presionarse el botón B».';
+   if(!p.bot.AB) return 'Falta el bloque «al presionarse el botón A+B».';
+   await t.correr(p.inicio);
+   await t.correr(p.bot.A); if(ledsOn(t.d)<3) return 'Al pulsar A no se ve la mano. ¿Has marcado casillas en «mostrar leds»?';
+   await t.correr(p.bot.B); if(ledsOn(t.d)>0) return 'Al pulsar B la pantalla no se queda apagada. Revisa qué hay dentro del bloque de B.';
+   t.log=[]; await t.correr(p.bot.AB); if(!t.log.some(x=>x.includes('?'))) return 'Al pulsar A+B tiene que salir «?». Usa «mostrar cadena».';
+   return null;},
+  solucion:[{hat:'mb_pulsar',b:'A',in:[{type:'mb_leds',leds:'1010110101111110111000100'}]},{hat:'mb_pulsar',b:'B',in:[{type:'mb_borrar'}]},{hat:'mb_pulsar',b:'AB',in:[{type:'mb_texto',fields:{T:'?'}}]}]},
+
+ respirar:{titulo:'La pausa para respirar',
+  reto:'La micro:bit guía la respiración de la clase: un cuadrado grande para coger aire y uno pequeño para soltarlo, sin parar.',
+  pasos:[
+   {cat:'basico',t:'En la columna de la izquierda, pulsa <b class="cb">Básico</b> (azul) y arrastra «para siempre» al espacio en blanco de la derecha.',si:'Aparece un bloque azul con un hueco dentro.',ok:p=>p.siempre.length>0},
+   {cat:'basico',t:'En <b class="cb">Básico</b>, coge «mostrar ícono» y encájalo dentro de «para siempre». En su desplegable, elige el cuadrado grande.',si:'La micro:bit simulada enseña un cuadrado grande.',ok:p=>p.siempre.some(l=>l.some(s=>s.n==='cuadrado'))},
+   {cat:'basico',t:'En <b class="cb">Básico</b>, coge «pausa (ms)», ponlo debajo y escribe 4000, que son 4 segundos.',si:'Todavía no cambia nada: falta lo que pasa después.',ok:p=>p.siempre.some(l=>l.some(s=>s.op==='pausa'&&s.v>=1000))},
+   {cat:'basico',t:'Añade otro «mostrar ícono» con el cuadrado pequeño y otra «pausa (ms)» de 4000. Truco: clic derecho › Duplicar.',si:'La pantalla crece y encoge despacio, sin parar.',ok:p=>p.siempre.some(l=>l.some(s=>s.n==='cuadrado_p')&&l.filter(s=>s.op==='pausa').length>=2)},
+   {t:'Respira siguiéndola: coge aire con el cuadrado grande y suéltalo con el pequeño. Si va rápida, cambia los tiempos.',si:'El ritmo resulta cómodo de seguir.',ok:p=>p.siempre.some(l=>l.some(s=>s.n==='cuadrado_p')&&l.filter(s=>s.op==='pausa').length>=2)},
+   {t:'Pulsa «Comprobar». Si algo falla, el mensaje te dice qué revisar.',si:'Verás «¡Reto superado!».',ok:()=>superado}],
+  async comprobar(t,p){
+   if(!p.siempre.length) return 'Falta el bloque «para siempre»: sin él, la respiración no se repite.';
+   const l=p.siempre.find(x=>x.some(s=>s.n==='cuadrado'))||p.siempre[0];
+   if(!l.some(s=>s.n==='cuadrado')) return 'Falta el cuadrado grande dentro de «para siempre».';
+   if(!l.some(s=>s.n==='cuadrado_p')) return 'Falta el cuadrado pequeño para soltar el aire.';
+   const ps=l.filter(s=>s.op==='pausa');
+   if(ps.length<2) return 'Hacen falta dos «pausa (ms)»: una después de cada cuadrado.';
+   if(ps.some(s=>s.v<1000)) return 'Alguna pausa es muy corta para respirar. Prueba con 3000 o 4000.';
+   if(pos(l,s=>s.n==='cuadrado')>pos(l,s=>s.n==='cuadrado_p')) return 'Va al revés: primero el cuadrado grande (coger aire) y después el pequeño.';
+   return null;},
+  solucion:[{hat:'mb_siempre',in:[{type:'mb_icono',fields:{I:'cuadrado'}},{type:'mb_pausa',fields:{MS:4000}},{type:'mb_icono',fields:{I:'cuadrado_p'}},{type:'mb_pausa',fields:{MS:4000}}]}]}
+};
+const id=(location.hash||'#turno').slice(1);
+addEventListener('hashchange',()=>location.reload());
+const R=RETOS[id]||RETOS.turno;
+let superado=false, reiniciado=false;
+
+/* ================= LEER LOS BLOQUES ================= */
+function lista(b){const out=[];while(b){const o={op:b.type.slice(3),id:b.id};
+  if(o.op==='leds'){o.v='';for(let i=0;i<25;i++)o.v+=b.getFieldValue('L'+i)==='TRUE'?'1':'0';}
+  if(o.op==='icono'){o.n=b.getFieldValue('I');o.v=ICONOS[o.n];}
+  if(o.op==='texto')o.v=String(b.getFieldValue('T'));
+  if(o.op==='pausa')o.v=+b.getFieldValue('MS');
+  out.push(o);b=b.getNextBlock();}return out;}
+function leer(){const p={inicio:[],siempre:[],bot:{},dup:{},sueltos:0,tieneInicio:false};
+  for(const b of ws.getTopBlocks(false)){
+    const d=b.getInputTargetBlock&&b.getInputTargetBlock('DO');
+    if(b.type==='mb_inicio'){p.tieneInicio=true;p.inicio=p.inicio.concat(lista(d));}
+    else if(b.type==='mb_siempre')p.siempre.push(lista(d));
+    else if(b.type==='mb_pulsar'){const k=b.getFieldValue('B');if(p.bot[k])p.dup[k]=true;p.bot[k]=lista(d);}
+    else p.sueltos++;}
+  return p;}
+
+/* ================= SIMULADOR ================= */
+const F={A:'.##./#..#/####/#..#/#..#',B:'###./#..#/###./#..#/###.',C:'.###/#.../#.../#.../.###',D:'###./#..#/#..#/#..#/###.',E:'####/#.../###./#.../####',F:'####/#.../###./#.../#...',G:'.###/#.../#.##/#..#/.###',H:'#..#/#..#/####/#..#/#..#',I:'###/.#./.#./.#./###',J:'..##/...#/...#/#..#/.##.',K:'#..#/#.#./##../#.#./#..#',L:'#.../#.../#.../#.../####',M:'#...#/##.##/#.#.#/#...#/#...#',N:'#...#/##..#/#.#.#/#..##/#...#',O:'.##./#..#/#..#/#..#/.##.',P:'###./#..#/###./#.../#...',Q:'.##./#..#/#..#/#.#./.#.#',R:'###./#..#/###./#.#./#..#',S:'.###/#.../.##./...#/###.',T:'#####/..#../..#../..#../..#..',U:'#..#/#..#/#..#/#..#/.##.',V:'#...#/#...#/#...#/.#.#./..#..',W:'#...#/#...#/#.#.#/##.##/#...#',X:'#..#/#..#/.##./#..#/#..#',Y:'#...#/.#.#./..#../..#../..#..',Z:'####/..#./.#../#.../####',
+ 0:'.##./#.##/##.#/#..#/.##.',1:'.#./##./.#./.#./###',2:'###./...#/.##./#.../####',3:'###./...#/.##./...#/###.',4:'#..#/#..#/####/...#/...#',5:'####/#.../###./...#/###.',6:'.##./#.../###./#..#/.##.',7:'####/...#/..#./.#../.#..',8:'.##./#..#/.##./#..#/.##.',9:'.##./#..#/.###/...#/.##.',
+ ' ':'../../../../..','?':'.##./#..#/..#./..../..#.','!':'#/#/#/./#','.':'./././././#',',':'../../../.#/#.',':':'./#/./#/.','-':'.../.../###/.../...'};
+const glifo=ch=>(F[ch]||F['?']).split('/');
+const STOP={};
+class Sim{
+ constructor(pintar){this.pintar=pintar||(()=>{});this.d='0'.repeat(25);this.gen=0;this.rapido=!pintar;this.log=[];}
+ poner(s){this.d=s;this.pintar(s);}
+ async espera(ms){const g=this.gen;if(!this.rapido&&ms>0)await new Promise(r=>setTimeout(r,ms));else await null;if(g!==this.gen)throw STOP;}
+ async texto(s){this.log.push(s);
+  const t=s.normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
+  if(t.length===1){const g=glifo(t),w=g[0].length,o=Math.floor((5-w)/2);let d='';
+   for(let f=0;f<5;f++)for(let c=0;c<5;c++)d+=(g[f][c-o]==='#')?'1':'0';this.poner(d);return this.espera(400);}
+  const cols=[[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]];
+  for(const ch of t){const g=glifo(ch);for(let c=0;c<g[0].length;c++)cols.push(g.map(r=>r[c]==='#'?1:0));cols.push([0,0,0,0,0]);}
+  for(let i=0;i<5;i++)cols.push([0,0,0,0,0]);
+  if(this.rapido){this.poner('0'.repeat(25));return this.espera(0);}
+  for(let x=0;x+5<=cols.length;x++){let d='';for(let f=0;f<5;f++)for(let c=0;c<5;c++)d+=cols[x+c][f];this.poner(d);await this.espera(110);}
+ }
+ async correr(l){for(const s of l||[]){
+  if(s.op==='leds'||s.op==='icono'){this.poner(s.v);await this.espera(400);}
+  else if(s.op==='texto')await this.texto(s.v);
+  else if(s.op==='borrar'){this.poner('0'.repeat(25));await this.espera(0);}
+  else if(s.op==='pausa')await this.espera(s.v);}}
+}
+const ledsEl=document.getElementById('leds');
+ledsEl.innerHTML='<i></i>'.repeat(25);
+const L=[...ledsEl.children];
+const sim=new Sim(d=>L.forEach((e,i)=>e.classList.toggle('on',d[i]==='1')));
+let prog=leer(), ocupado={};
+const seguro=pr=>pr.catch(e=>{if(e!==STOP)console.error(e)});
+function arrancar(){
+ sim.gen++;ocupado={};sim.poner('0'.repeat(25));prog=leer();
+ const g=sim.gen;
+ seguro((async()=>{await sim.correr(prog.inicio);
+   prog.siempre.forEach(c=>seguro((async()=>{while(g===sim.gen){await sim.correr(c);await sim.espera(20);}})()));})());
+}
+function pulsar(k,btn){
+ if(btn){btn.classList.add('press');setTimeout(()=>btn.classList.remove('press'),150);}
+ const l=prog.bot[k];if(!l||ocupado[k])return;ocupado[k]=true;const g=sim.gen;
+ seguro(sim.correr(l)).finally(()=>{if(g===sim.gen)ocupado[k]=false;});
+}
+const $=x=>document.getElementById(x);
+$('sA').onclick=()=>pulsar('A',$('sA'));$('sB').onclick=()=>pulsar('B',$('sB'));$('sAB').onclick=()=>{pulsar('AB');$('sA').classList.add('press');$('sB').classList.add('press');setTimeout(()=>{$('sA').classList.remove('press');$('sB').classList.remove('press')},150)};
+$('sRe').onclick=()=>{reiniciado=true;arrancar();pintarPaso();};
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('#ws,input,textarea'))return;if(e.key==='a'||e.key==='A')pulsar('A',$('sA'));if(e.key==='b'||e.key==='B')pulsar('B',$('sB'));});
+
+/* ================= TUTORIAL ================= */
+let paso=0;
+function aviso(t,c=''){const m=$('msg');m.textContent=t;m.className=c;}
+function pintarPaso(){
+ const P=R.pasos[paso],ok=P.ok(prog);
+ $('tnum').textContent=ok?'✓':(paso+1)+'/'+R.pasos.length;$('tnum').classList.toggle('ok',ok);
+ $('ttxt').innerHTML=P.t;
+ document.querySelectorAll('.cat-basico,.cat-entrada').forEach(c=>c.classList.toggle('pulso',!ok&&!!P.cat&&c.classList.contains('cat-'+P.cat)));
+ $('tsi').textContent=ok?'¡Hecho! '+P.si:'Si va bien: '+P.si;$('tsi').classList.toggle('ok',ok);
+ $('bAnt').disabled=paso===0;$('bSig').disabled=paso===R.pasos.length-1;
+}
+$('bAnt').onclick=()=>{paso--;pintarPaso();};
+$('bSig').onclick=()=>{paso++;pintarPaso();};
+$('bOir').onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(R.pasos[paso].t.replace(/<[^>]+>/g,''));u.lang='es-ES';speechSynthesis.speak(u);}catch(e){aviso('Este navegador no permite leer en voz alta.');}};
+
+/* ================= COMPROBAR Y SOLUCIÓN ================= */
+$('bChk').onclick=async()=>{
+ superado=false;
+ const p=leer();
+ let fallo;try{fallo=await R.comprobar(new Sim(),p);}catch(e){fallo='No se ha podido comprobar el programa.';}
+ if(fallo){superado=false;aviso(fallo,'bad');}
+ else{superado=true;aviso('¡Reto superado! Ahora inventa una variante: cambia el dibujo, los tiempos o lo que hace cada botón.','ok');}
+ pintarPaso();
+};
+function cargarSolucion(){
+ ws.clear();
+ const bloques=R.solucion.map((h,i)=>{
+  const hijos=h.in.map(c=>{const o={type:c.type,fields:Object.assign({},c.fields)};
+   if(c.leds)[...c.leds].forEach((v,j)=>o.fields['L'+j]=v==='1'?'TRUE':'FALSE');return o;});
+  for(let j=hijos.length-2;j>=0;j--)hijos[j].next={block:hijos[j+1]};
+  const o={type:h.hat,x:24,y:24+i*190,inputs:{DO:{block:hijos[0]}}};if(h.b)o.fields={B:h.b};return o;});
+ Blockly.serialization.workspaces.load({blocks:{languageVersion:0,blocks:bloques}},ws);
+ ws.cleanUp();
+ aviso('Esta es una solución posible. Pruébala con los botones de la micro:bit.');
+}
+$('bSol').onclick=cargarSolucion;
+
+/* ================= ARRANQUE ================= */
+$('titulo').textContent=R.titulo;$('reto').textContent=R.reto;
+$('volver').href='../index.html';
+let tmr;
+ws.addChangeListener(e=>{if(e.isUiEvent)return;clearTimeout(tmr);tmr=setTimeout(()=>{superado=false;arrancar();pintarPaso();},250);});
+new ResizeObserver(()=>Blockly.svgResize(ws)).observe($('ws'));
+arrancar();pintarPaso();
+window.__mb={ws,leer,cargarSolucion,sim};
+}
+</script>
+</body>
+</html>

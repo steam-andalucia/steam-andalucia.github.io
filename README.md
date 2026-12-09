@@ -30,6 +30,7 @@ secundaria/
 ## Cómo añadir contenido
 
 - **Nueva SdA:** carpeta dentro de la etapa (por ejemplo `primaria/sda-makey-makey-tablero/`) con su `index.html` o su PDF, y una tarjeta en el apartado de situaciones de aprendizaje de la página de la etapa.
+- **Retos exprés interactivos:** la práctica en la web está en `primaria/retos/practica/index.html` (editor de bloques con Blockly, licencia Apache 2.0, y micro:bit simulada propia). Cada reto es un bloque de datos dentro de `const RETOS={...}` y se abre con `#nombre` en la dirección. En el listado, la tarjeta lleva `data-web="practica/index.html#nombre"` para mostrar el botón «Hacerlo en la web».
 - **Guías de materiales:** los datos de cada material están en el bloque `const M=[...]` de `guia-materiales/index.html`.
 
 Datos técnicos según las fichas de los fabricantes y la web de Código Escuela 4.0; las propuestas de aula son sugerencias pedagógicas.
