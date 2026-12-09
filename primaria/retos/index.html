@@ -11,9 +11,6 @@
 <meta name="apple-mobile-web-app-title" content="STEAM 4.0">
 <meta name="application-name" content="STEAM 4.0">
 <title>Retos exprés · Primaria · STEAM 4.0</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
 <style>
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
@@ -117,7 +114,7 @@
 </section>
 <dialog id="pv" aria-label="Vista previa de la ficha"><div class="pvh"><b id="pvt"></b><div class="pva"><a id="pvw" class="pvb ghost" href="#" hidden>Hacerlo en la web</a><a id="pvd" class="pvb" href="#" download>Descargar PDF</a></div><button id="pvx" class="pvx" aria-label="Cerrar vista previa">×</button></div><div class="pvi"><img id="pvimg" alt=""></div></dialog>
 </main>
-<footer><div class="in"><p class="fin">Programa financiado por el Ministerio de Educación y Formación Profesional.</p><span>Proyecto STEAM 4.0 · Materiales para el profesorado elaborados por la asesoría técnica de innovación.</span><span>Datos técnicos según las fichas de los fabricantes. Las propuestas de aula son sugerencias pedagógicas.</span></div></footer>
+<footer><div class="in"><p class="fin">Programa financiado por el Ministerio de Educación y Formación Profesional.</p><span>Proyecto STEAM 4.0 · Materiales para el profesorado elaborados por la asesoría técnica de innovación.</span><span>Datos técnicos según las fichas de los fabricantes. Las propuestas de aula son sugerencias pedagógicas.</span><span>Las marcas de los materiales son de sus propietarios. Web independiente, sin relación con ellas. <a href="../../creditos.html">Créditos y licencias</a></span></div></footer>
 <script>
 {const st={niv:'',curso:'',mat:'',area:'',web:''},q=document.getElementById('q'),cards=[...document.querySelectorAll('.rcard')],cnt=document.getElementById('cnt'),emp=document.getElementById('empty');
 function run(){const t=q.value.trim().toLowerCase();let n=0;cards.forEach(c=>{const ok=(!st.niv||c.dataset.niv===st.niv)&&(!st.curso||c.dataset.curso.split(' ').includes(st.curso))&&(!st.mat||c.dataset.mat.split(' ').includes(st.mat))&&(!st.area||c.dataset.area===st.area)&&(!st.web||!!c.dataset.web)&&(!t||t.split(/\s+/).every(w=>c.dataset.txt.includes(w)));c.hidden=!ok;if(ok)n++});cnt.textContent=n===1?'1 reto':n+' retos';emp.hidden=n>0}

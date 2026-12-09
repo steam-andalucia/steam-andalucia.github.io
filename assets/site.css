@@ -1,3 +1,10 @@
+/* Letra Outfit alojada en la propia web (SIL Open Font License, ver fonts/OFL.txt) */
+@font-face{font-family:"Outfit";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/outfit-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Outfit";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/outfit-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Outfit";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/outfit-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Outfit";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/outfit-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Outfit";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/outfit-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Outfit";font-style:normal;font-weight:900;font-display:swap;src:url(fonts/outfit-latin-900-normal.woff2) format("woff2")}
 /* Prueba con la identidad CTRL + ALT + FUTURO:
    marino #323059, cian #5BD8F5, verde #2AFE7A, violeta #CF64EC, formas escalonadas como en el logo,
    bloques grandes de color, píldoras y etiquetas de edad. Fotos sobre blanco, con su propio color. */

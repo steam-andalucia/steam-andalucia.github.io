@@ -27,6 +27,12 @@ secundaria/
 - Patrones: bloques grandes de color, formas escalonadas como las del logo, botones píldora, etiquetas de edad y fotos sobre blanco.
 - Pie con la mención «Programa financiado por el Ministerio de Educación y Formación Profesional».
 
+## Legalidad y privacidad
+
+- La letra Outfit (`assets/fonts`, licencia OFL) y Blockly (`assets/vendor/blockly`, licencia Apache 2.0) se sirven desde la propia web: no se carga nada de servidores de terceros.
+- `creditos.html` recoge el origen de imágenes, programas y marcas. Todas las páginas enlazan a ella desde el pie.
+- Si se añade una página nueva, copiar el pie de otra para mantener el aviso de marcas y el enlace a créditos.
+
 ## Cómo añadir contenido
 
 - **Nueva SdA:** carpeta dentro de la etapa (por ejemplo `primaria/sda-makey-makey-tablero/`) con su `index.html` o su PDF, y una tarjeta en el apartado de situaciones de aprendizaje de la página de la etapa.
