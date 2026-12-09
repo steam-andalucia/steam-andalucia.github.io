@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#323059">
+<title>Programas para copiar · Retos exprés · STEAM 4.0</title>
+<link rel="stylesheet" href="../../../assets/site.css">
+<style>
+.b{display:inline-flex;align-items:center;gap:6px;color:#fff;font-family:"DejaVu Sans Mono",monospace;font-size:7.8pt;border-radius:6px;padding:5px 8px;border:1px solid rgba(0,0,0,.18)}
+.basic{background:#1e90ff}.input{background:#d400d4}.logic{background:#00a4a6}.var{background:#dc143c}.func{background:#3455db}.wk{background:#ff7f24}.oc{background:#ff7a4b}
+.r{display:inline-flex;align-items:center;gap:4px;color:#fff;border-radius:999px;padding:2px 7px;border:1px solid rgba(0,0,0,.18)}
+.b .r .v{font-size:7.2pt}
+.sn{border:0;border-radius:0;padding-top:3px;padding-bottom:3px}
+.cap{border-radius:7px;border:1px solid rgba(0,0,0,.18);display:inline-flex;flex-direction:column;padding:0}
+.cap>.b{border:0;border-radius:7px 7px 0 0}
+.cap .in{margin-left:10px;padding:2px 6px 2px 0;display:flex;flex-direction:column;gap:2px;align-items:flex-start;background:inherit}
+.cap .pie{height:9px}
+.v{background:#fff;color:#333;border-radius:999px;padding:0 7px;font-size:7.6pt}
+.dd{background:rgba(255,255,255,.25);border-radius:6px;padding:2px 5px;display:inline-flex;align-items:center;gap:4px}
+.lg{display:grid;grid-template-columns:repeat(5,7px);gap:1.5px;background:#1667c2;padding:3px;border-radius:4px}
+.lg i{width:7px;height:7px;border-radius:1.5px;background:#3d86d6}.lg i.on{background:#fff}
+.sm{display:grid;grid-template-columns:repeat(5,4px);gap:1px}.sm i{width:4px;height:4px;background:rgba(255,255,255,.3)}.sm i.on{background:#fff}
+.r{white-space:nowrap}
+.b>span{white-space:nowrap}
+.wrap2{max-width:980px;margin:0 auto;padding:clamp(28px,4vw,56px) 24px 56px}
+.mat{font-weight:800;color:var(--soft);margin:0 0 4px}
+.prog h2{font-size:clamp(30px,4vw,44px);font-weight:900;line-height:1.05;margin-bottom:22px}
+.pp{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:n}
+.pp>li{counter-increment:n;position:relative;background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px 20px 16px 72px}
+.pp>li::before{content:counter(n);position:absolute;left:18px;top:16px;width:38px;height:38px;border-radius:12px;background:var(--green);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px}
+.pp h3{font-size:20px;margin-bottom:4px}.pp p{margin:0;color:var(--soft)}
+.ext{margin:10px 0 0;padding-left:1.1em;display:grid;gap:8px}.ext code{background:var(--alt);border-radius:8px;padding:3px 8px;font-size:15px;word-break:break-all}
+button.big,button.mini{font:800 17px var(--font);background:var(--navy);color:#fff;border:0;border-radius:999px;padding:14px 26px;cursor:pointer;margin-top:6px}
+button.mini{font-size:14px;padding:6px 14px;margin:0 0 0 4px;background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.ok{margin-left:12px;font-weight:700;color:#0b7a3b}
+.vista{margin-top:22px;background:var(--alt);border-radius:24px;padding:18px 20px;overflow-x:auto}
+.vista h3{font-size:20px;margin-bottom:12px}
+.vista .bl{display:flex;flex-direction:column;gap:10px;align-items:flex-start;zoom:1.35}
+.vista .cols{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}.vista .cols>div{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+details{margin-top:16px}summary{cursor:pointer;font-weight:800}
+pre{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px;overflow-x:auto;font-size:14px;line-height:1.5}
+#lista .cards{margin-top:24px}
+</style>
+</head>
+<body><nav class="gnav" aria-label="Principal"><div class="in">
+<a class="brand" href="../../../index.html"><img src="../../../assets/logo-ctrl-alt-futuro.png" alt="Código Escuela 4.0 en Andalucía. CTRL + ALT + FUTURO"><span>Proyecto STEAM 4.0</span></a>
+<a href="../../../infantil/index.html">Infantil</a>
+<a href="../../index.html" aria-current="page">Primaria</a>
+<a href="../../../secundaria/index.html" class="hide-s">Secundaria</a>
+</div></nav>
+<div class="lnav"><div class="in"><h2><a class="lh" href="../../index.html">Primaria</a></h2><a href="../../index.html#materiales">Materiales</a><a href="../index.html" aria-current="page">Retos exprés</a><a href="../../index.html#sda">Situaciones de aprendizaje</a></div></div>
+<main class="wrap2">
+<section id="lista"><p class="eyebrow">Retos exprés</p><h1 class="h2">Programas para copiar.</h1>
+<p class="lead">Si preferís centraros en montar y probar, copiad el programa completo y pegadlo en MakeCode. Elegid el reto:</p>
+<div class="cards"><a class="card" href="#bienvenida"><span class="k">micro:bit (kit micro:bit GO)</span><h3>El cartel de bienvenida</h3><span class="more">Ver y copiar el programa</span></a><a class="card" href="#turno"><span class="k">micro:bit (kit micro:bit GO)</span><h3>El turno de palabra</h3><span class="more">Ver y copiar el programa</span></a><a class="card" href="#respirar"><span class="k">micro:bit (kit micro:bit GO)</span><h3>La pausa para respirar</h3><span class="more">Ver y copiar el programa</span></a><a class="card" href="#papelera"><span class="k">Kit de construcción STEAM (Wonder Building Kit)</span><h3>La papelera que se abre sola</h3><span class="more">Ver y copiar el programa</span></a><a class="card" href="#tendedero"><span class="k">Kit de construcción STEAM (Wonder Building Kit)</span><h3>El tendedero que huye de la lluvia</h3><span class="more">Ver y copiar el programa</span></a></div></section>
+<section class="prog" id="bienvenida" hidden>
+<p class="mat">micro:bit (kit micro:bit GO)</p><h2>El cartel de bienvenida</h2>
+<ol class="pp">
+<li><h3>Abre MakeCode</h3><p>Entra en <b>makecode.microbit.org</b> y pulsa «Nuevo proyecto».</p></li>
+
+<li><h3>Copia el programa completo</h3><button class="big" data-codigo="bienvenida">Copiar el programa</button><span class="ok" aria-live="polite"></span></li>
+<li><h3>Pégalo en MakeCode</h3><p>Arriba, cambia de «Bloques» a «JavaScript», borra lo que haya, pega y vuelve a «Bloques». Aparecerá el programa montado, como en la imagen.</p></li>
+</ol>
+<div class="vista"><h3>Así se ve en bloques</h3><div class="bl"><div class="cap basic"><div class="b basic"><span>al iniciar</span></div><div class="in"><div class="b basic"><span>mostrar cadena</span><span class="v">&quot;HOLA 3B&quot;</span></div><div class="b basic"><span>mostrar leds</span><span class="lg"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span></div><div class="b basic"><span>pausa (ms)</span><span class="v">1000</span></div><div class="b basic"><span>mostrar ícono</span><span class="dd"><span class="sm"><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span> ▾</span></div></div><div class="pie"></div></div></div></div>
+<details><summary>Ver el código de texto</summary><pre>basic.showString(&quot;HOLA 3B&quot;)
+basic.showLeds(`
+    . . # . .
+    . # # # .
+    # # # # #
+    . # . # .
+    . # # # .
+    `)
+basic.pause(1000)
+basic.showIcon(IconNames.Heart)
+</pre></details>
+</section><section class="prog" id="turno" hidden>
+<p class="mat">micro:bit (kit micro:bit GO)</p><h2>El turno de palabra</h2>
+<ol class="pp">
+<li><h3>Abre MakeCode</h3><p>Entra en <b>makecode.microbit.org</b> y pulsa «Nuevo proyecto».</p></li>
+
+<li><h3>Copia el programa completo</h3><button class="big" data-codigo="turno">Copiar el programa</button><span class="ok" aria-live="polite"></span></li>
+<li><h3>Pégalo en MakeCode</h3><p>Arriba, cambia de «Bloques» a «JavaScript», borra lo que haya, pega y vuelve a «Bloques». Aparecerá el programa montado, como en la imagen.</p></li>
+</ol>
+<div class="vista"><h3>Así se ve en bloques</h3><div class="bl"><div class="cap input"><div class="b input"><span>al presionarse el botón</span><span class="v">A ▾</span></div><div class="in"><div class="b basic"><span>mostrar leds</span><span class="lg"><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span></div></div><div class="pie"></div></div><div class="cap input"><div class="b input"><span>al presionarse el botón</span><span class="v">B ▾</span></div><div class="in"><div class="b basic"><span>borrar la pantalla</span></div></div><div class="pie"></div></div><div class="cap input"><div class="b input"><span>al presionarse el botón</span><span class="v">A+B ▾</span></div><div class="in"><div class="b basic"><span>mostrar cadena</span><span class="v">&quot;?&quot;</span></div></div><div class="pie"></div></div></div></div>
+<details><summary>Ver el código de texto</summary><pre>input.onButtonPressed(Button.A, function () {
+    basic.showLeds(`
+        # . # . #
+        # . # . #
+        # # # # #
+        . # # # .
+        . . # . .
+        `)
+})
+input.onButtonPressed(Button.B, function () {
+    basic.clearScreen()
+})
+input.onButtonPressed(Button.AB, function () {
+    basic.showString(&quot;?&quot;)
+})
+</pre></details>
+</section><section class="prog" id="respirar" hidden>
+<p class="mat">micro:bit (kit micro:bit GO)</p><h2>La pausa para respirar</h2>
+<ol class="pp">
+<li><h3>Abre MakeCode</h3><p>Entra en <b>makecode.microbit.org</b> y pulsa «Nuevo proyecto».</p></li>
+
+<li><h3>Copia el programa completo</h3><button class="big" data-codigo="respirar">Copiar el programa</button><span class="ok" aria-live="polite"></span></li>
+<li><h3>Pégalo en MakeCode</h3><p>Arriba, cambia de «Bloques» a «JavaScript», borra lo que haya, pega y vuelve a «Bloques». Aparecerá el programa montado, como en la imagen.</p></li>
+</ol>
+<div class="vista"><h3>Así se ve en bloques</h3><div class="bl"><div class="cap basic"><div class="b basic"><span>para siempre</span></div><div class="in"><div class="b basic"><span>mostrar ícono</span><span class="dd"><span class="sm"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span> ▾</span></div><div class="b basic"><span>pausa (ms)</span><span class="v">4000</span></div><div class="b basic"><span>mostrar ícono</span><span class="dd"><span class="sm"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span> ▾</span></div><div class="b basic"><span>pausa (ms)</span><span class="v">4000</span></div></div><div class="pie"></div></div></div></div>
+<details><summary>Ver el código de texto</summary><pre>basic.forever(function () {
+    basic.showIcon(IconNames.Square)
+    basic.pause(4000)
+    basic.showIcon(IconNames.SmallSquare)
+    basic.pause(4000)
+})
+</pre></details>
+</section><section class="prog" id="papelera" hidden>
+<p class="mat">Kit de construcción STEAM (Wonder Building Kit)</p><h2>La papelera que se abre sola</h2>
+<ol class="pp">
+<li><h3>Abre MakeCode</h3><p>Entra en <b>makecode.microbit.org</b> y pulsa «Nuevo proyecto».</p></li>
+<li><h3>Añade las extensiones</h3><p>Son paquetes de bloques para las piezas del kit. Añade las dos, una detrás de otra:</p><ul class="ext"><li><b>wuKong (placa Wukong)</b>. En «Extensiones», escribe en el buscador: <code>wukong</code> <button class="mini" data-copia="wukong">Copiar</button></li><li><b>Octopus (sensores)</b>. En «Extensiones», pega esta dirección en el buscador: <code>github.com/tinkertanker/pxt-iot-environment-kit</code> <button class="mini" data-copia="github.com/tinkertanker/pxt-iot-environment-kit">Copiar</button></li></ul></li>
+<li><h3>Copia el programa completo</h3><button class="big" data-codigo="papelera">Copiar el programa</button><span class="ok" aria-live="polite"></span></li>
+<li><h3>Pégalo en MakeCode</h3><p>Arriba, cambia de «Bloques» a «JavaScript», borra lo que haya, pega y vuelve a «Bloques». Aparecerá el programa montado, como en la imagen.</p></li>
+</ol>
+<div class="vista"><h3>Así se ve en bloques</h3><div class="bl"><div class="cols"><div><div class="cap basic"><div class="b basic"><span>para siempre</span></div><div class="in"><div class="b var"><span>fijar</span><span class="r var">distancia</span><span>a</span><span class="r oc">Ultrasonic distance in unit <span class="v">cm ▾</span> at pin <span class="v">P1 ▾</span></span></div><div class="cap logic"><div class="b logic"><span>si</span><span class="r logic"><span class="r logic"><span class="r var">distancia</span> &gt; <span class="v">4</span></span> y <span class="r logic"><span class="r var">distancia</span> &lt; <span class="v">8</span></span></span><span>entonces</span></div><div class="in"><div class="b wk"><span>Set</span><span class="v">360° ▾</span><span>servo</span><span class="v">S1 ▾</span><span>angle to</span><span class="v">30</span></div><div class="b var"><span>cambiar</span><span class="r var">usos</span><span>por</span><span class="v">1</span></div><div class="b basic"><span>pausa (ms)</span><span class="v">3000</span></div><div class="b wk"><span>Set</span><span class="v">360° ▾</span><span>servo</span><span class="v">S1 ▾</span><span>angle to</span><span class="v">90</span></div></div><div class="b logic sn"><span>si no</span></div><div class="in"><div class="b wk"><span>Set</span><span class="v">360° ▾</span><span>servo</span><span class="v">S1 ▾</span><span>angle to</span><span class="v">90</span></div></div><div class="pie"></div></div></div><div class="pie"></div></div></div><div><div class="cap input"><div class="b input"><span>al presionarse el botón</span><span class="v">A ▾</span></div><div class="in"><div class="b basic"><span>mostrar número</span><span class="r var">usos</span></div></div><div class="pie"></div></div></div></div></div></div>
+<details><summary>Ver el código de texto</summary><pre>let distancia = 0
+let usos = 0
+input.onButtonPressed(Button.A, function () {
+    basic.showNumber(usos)
+})
+basic.forever(function () {
+    distancia = Environment.sonarbit_distance(Environment.Distance_Unit.Distance_Unit_cm, DigitalPin.P1)
+    if (distancia &gt; 4 &amp;&amp; distancia &lt; 8) {
+        wuKong.setServoAngle(wuKong.ServoTypeList._360, wuKong.ServoList.S1, 30)
+        usos += 1
+        basic.pause(3000)
+        wuKong.setServoAngle(wuKong.ServoTypeList._360, wuKong.ServoList.S1, 90)
+    } else {
+        wuKong.setServoAngle(wuKong.ServoTypeList._360, wuKong.ServoList.S1, 90)
+    }
+})
+</pre></details>
+</section><section class="prog" id="tendedero" hidden>
+<p class="mat">Kit de construcción STEAM (Wonder Building Kit)</p><h2>El tendedero que huye de la lluvia</h2>
+<ol class="pp">
+<li><h3>Abre MakeCode</h3><p>Entra en <b>makecode.microbit.org</b> y pulsa «Nuevo proyecto».</p></li>
+<li><h3>Añade las extensiones</h3><p>Son paquetes de bloques para las piezas del kit. Añade las dos, una detrás de otra:</p><ul class="ext"><li><b>wuKong (placa Wukong)</b>. En «Extensiones», escribe en el buscador: <code>wukong</code> <button class="mini" data-copia="wukong">Copiar</button></li><li><b>Octopus (sensores)</b>. En «Extensiones», pega esta dirección en el buscador: <code>github.com/tinkertanker/pxt-iot-environment-kit</code> <button class="mini" data-copia="github.com/tinkertanker/pxt-iot-environment-kit">Copiar</button></li></ul></li>
+<li><h3>Copia el programa completo</h3><button class="big" data-codigo="tendedero">Copiar el programa</button><span class="ok" aria-live="polite"></span></li>
+<li><h3>Pégalo en MakeCode</h3><p>Arriba, cambia de «Bloques» a «JavaScript», borra lo que haya, pega y vuelve a «Bloques». Aparecerá el programa montado, como en la imagen.</p></li>
+</ol>
+<div class="vista"><h3>Así se ve en bloques</h3><div class="bl"><div class="cols"><div><div class="cap func"><div class="b func"><span>función recoger</span></div><div class="in"><div class="b wk"><span>Set</span><span class="v">360° ▾</span><span>servo</span><span class="v">S1 ▾</span><span>angle to</span><span class="v">360</span></div><div class="b basic"><span>pausa (ms)</span><span class="v">500</span></div><div class="b wk"><span>establecer motor M1 velocidad</span><span class="v">50</span><span>M2 velocidad</span><span class="v">50</span></div><div class="b basic"><span>pausa (ms)</span><span class="v">500</span></div><div class="b wk"><span>detener todos los motores</span></div><div class="b var"><span>fijar</span><span class="r var">recogido</span><span>a</span><span class="r logic">verdadero ▾</span></div></div><div class="pie"></div></div></div><div><div class="cap input"><div class="b input"><span>al presionarse el botón</span><span class="v">A ▾</span></div><div class="in"><div class="b wk"><span>establecer motor M1 velocidad</span><span class="v">-50</span><span>M2 velocidad</span><span class="v">-50</span></div><div class="b basic"><span>pausa (ms)</span><span class="v">500</span></div><div class="b wk"><span>Set</span><span class="v">360° ▾</span><span>servo</span><span class="v">S1 ▾</span><span>angle to</span><span class="v">210</span></div><div class="b wk"><span>detener todos los motores</span></div><div class="b var"><span>fijar</span><span class="r var">recogido</span><span>a</span><span class="r logic">falso ▾</span></div></div><div class="pie"></div></div></div></div><div class="cols"><div><div class="cap basic"><div class="b basic"><span>al iniciar</span></div><div class="in"><div class="b var"><span>fijar</span><span class="r var">recogido</span><span>a</span><span class="r logic">falso ▾</span></div></div><div class="pie"></div></div><div class="cap input"><div class="b input"><span>al presionarse el botón</span><span class="v">B ▾</span></div><div class="in"><div class="b func"><span>llamar recoger</span></div></div><div class="pie"></div></div></div><div><div class="cap basic"><div class="b basic"><span>para siempre</span></div><div class="in"><div class="b var"><span>fijar</span><span class="r var">agua</span><span>a</span><span class="r oc">value of water level(0~100) at pin <span class="v">P1 ▾</span></span></div><div class="cap logic"><div class="b logic"><span>si</span><span class="r logic"><span class="r logic"><span class="r var">agua</span> &gt; <span class="v">10</span></span> y <span class="r logic">no <span class="r var">recogido</span></span></span><span>entonces</span></div><div class="in"><div class="b func"><span>llamar recoger</span></div></div><div class="pie"></div></div></div><div class="pie"></div></div></div></div></div></div>
+<details><summary>Ver el código de texto</summary><pre>function recoger () {
+    wuKong.setServoAngle(wuKong.ServoTypeList._360, wuKong.ServoList.S1, 360)
+    basic.pause(500)
+    wuKong.setAllMotor(50, 50)
+    basic.pause(500)
+    wuKong.stopAllMotor()
+    recogido = true
+}
+input.onButtonPressed(Button.A, function () {
+    wuKong.setAllMotor(-50, -50)
+    basic.pause(500)
+    wuKong.setServoAngle(wuKong.ServoTypeList._360, wuKong.ServoList.S1, 210)
+    wuKong.stopAllMotor()
+    recogido = false
+})
+input.onButtonPressed(Button.B, function () {
+    recoger()
+})
+let agua = 0
+let recogido = false
+recogido = false
+basic.forever(function () {
+    agua = Environment.ReadWaterLevel(AnalogPin.P1)
+    if (agua &gt; 10 &amp;&amp; !(recogido)) {
+        recoger()
+    }
+})
+</pre></details>
+</section>
+<p style="margin-top:28px"><a class="more" href="../index.html">Volver a los Retos exprés</a></p>
+</main>
+<footer><div class="in"><p class="fin">Programa financiado por el Ministerio de Educación y Formación Profesional.</p><span>Proyecto STEAM 4.0 · Materiales para el profesorado elaborados por la asesoría técnica de innovación.</span><span>Las marcas de los materiales son de sus propietarios. Web independiente, sin relación con ellas. <a href="../../../creditos.html">Créditos y licencias</a></span></div></footer>
+<script>
+{
+const CODIGO={"bienvenida": "basic.showString(\"HOLA 3B\")\nbasic.showLeds(`\n    . . # . .\n    . # # # .\n    # # # # #\n    . # . # .\n    . # # # .\n    `)\nbasic.pause(1000)\nbasic.showIcon(IconNames.Heart)\n", "turno": "input.onButtonPressed(Button.A, function () {\n    basic.showLeds(`\n        # . # . #\n        # . # . #\n        # # # # #\n        . # # # .\n        . . # . .\n        `)\n})\ninput.onButtonPressed(Button.B, function () {\n    basic.clearScreen()\n})\ninput.onButtonPressed(Button.AB, function () {\n    basic.showString(\"?\")\n})\n", "respirar": "basic.forever(function () {\n    basic.showIcon(IconNames.Square)\n    basic.pause(4000)\n    basic.showIcon(IconNames.SmallSquare)\n    basic.pause(4000)\n})\n", "papelera": "let distancia = 0\nlet usos = 0\ninput.onButtonPressed(Button.A, function () {\n    basic.showNumber(usos)\n})\nbasic.forever(function () {\n    distancia = Environment.sonarbit_distance(Environment.Distance_Unit.Distance_Unit_cm, DigitalPin.P1)\n    if (distancia > 4 && distancia < 8) {\n        wuKong.setServoAngle(wuKong.ServoTypeList._360, wuKong.ServoList.S1, 30)\n        usos += 1\n        basic.pause(3000)\n        wuKong.setServoAngle(wuKong.ServoTypeList._360, wuKong.ServoList.S1, 90)\n    } else {\n        wuKong.setServoAngle(wuKong.ServoTypeList._360, wuKong.ServoList.S1, 90)\n    }\n})\n", "tendedero": "function recoger () {\n    wuKong.setServoAngle(wuKong.ServoTypeList._360, wuKong.ServoList.S1, 360)\n    basic.pause(500)\n    wuKong.setAllMotor(50, 50)\n    basic.pause(500)\n    wuKong.stopAllMotor()\n    recogido = true\n}\ninput.onButtonPressed(Button.A, function () {\n    wuKong.setAllMotor(-50, -50)\n    basic.pause(500)\n    wuKong.setServoAngle(wuKong.ServoTypeList._360, wuKong.ServoList.S1, 210)\n    wuKong.stopAllMotor()\n    recogido = false\n})\ninput.onButtonPressed(Button.B, function () {\n    recoger()\n})\nlet agua = 0\nlet recogido = false\nrecogido = false\nbasic.forever(function () {\n    agua = Environment.ReadWaterLevel(AnalogPin.P1)\n    if (agua > 10 && !(recogido)) {\n        recoger()\n    }\n})\n"};
+function ruta(){const id=location.hash.slice(1);let hay=false;
+  document.querySelectorAll('section.prog').forEach(s=>{const v=s.id===id;s.hidden=!v;if(v)hay=true;});
+  document.getElementById('lista').hidden=hay;window.scrollTo(0,0);}
+addEventListener('hashchange',ruta);ruta();
+async function copiar(txt,btn,ok){try{await navigator.clipboard.writeText(txt);ok.textContent='¡Copiado! Ahora pégalo en MakeCode.';}catch(e){ok.textContent='No se ha podido copiar: abre «Ver el código de texto» y cópialo a mano.';}}
+document.querySelectorAll('button.big').forEach(b=>b.onclick=()=>copiar(CODIGO[b.dataset.codigo],b,b.nextElementSibling));
+document.querySelectorAll('button.mini').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copia);b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',1800);}catch(e){}});
+}
+</script>
+</body>
+</html>
