@@ -100,6 +100,7 @@
 <div class="simbar"><button class="pill" id="sAB">Pulsar A+B</button><button class="pill" id="sRe">↻ Reiniciar</button></div>
 </div>
 <div class="ctl"><button class="pill go" id="bChk">Comprobar</button><button class="pill" id="bSol">Ver solución</button></div>
+<button class="pill dark" id="bMC" style="width:100%">Copiar para MakeCode</button>
 <p id="msg">La micro:bit simulada se reinicia sola cada vez que cambias los bloques.</p>
 </div>
 </section>
@@ -313,7 +314,35 @@ let tmr;
 ws.addChangeListener(e=>{if(e.isUiEvent)return;clearTimeout(tmr);tmr=setTimeout(()=>{superado=false;arrancar();pintarPaso();},250);});
 new ResizeObserver(()=>Blockly.svgResize(ws)).observe($('ws'));
 arrancar();pintarPaso();
-window.__mb={ws,leer,cargarSolucion,sim};
+
+/* ================= COPIAR PARA MAKECODE =================
+   Traduce los bloques al código de texto de MakeCode (pestaña «JavaScript»). */
+const ICONO_MC={corazon:'Heart',feliz:'Happy',triste:'Sad',si:'Yes',no:'No',cuadrado:'Square',cuadrado_p:'SmallSquare',diamante:'Diamond'};
+function mcLista(b,ind){let out='';while(b){
+  const t=b.type;let l='';
+  if(t==='mb_leds'){let filas=[];for(let f=0;f<5;f++){const c=[];for(let k=0;k<5;k++)c.push(b.getFieldValue('L'+(f*5+k))==='TRUE'?'#':'.');filas.push(ind+'    '+c.join(' '));}
+    l=ind+'basic.showLeds(`\n'+filas.join('\n')+'\n'+ind+'    `)';}
+  else if(t==='mb_icono')l=ind+'basic.showIcon(IconNames.'+ICONO_MC[b.getFieldValue('I')]+')';
+  else if(t==='mb_texto')l=ind+'basic.showString('+JSON.stringify(String(b.getFieldValue('T')))+')';
+  else if(t==='mb_borrar')l=ind+'basic.clearScreen()';
+  else if(t==='mb_pausa')l=ind+'basic.pause('+(+b.getFieldValue('MS'))+')';
+  if(l)out+=l+'\n';b=b.getNextBlock();}
+  return out;}
+function aMakeCode(){
+  let ini='',resto='';
+  const tops=ws.getTopBlocks(true);
+  for(const b of tops){const d=b.getInputTargetBlock&&b.getInputTargetBlock('DO');
+    if(b.type==='mb_inicio')ini+=mcLista(d,'');
+    else if(b.type==='mb_siempre')resto+='basic.forever(function () {\n'+mcLista(d,'    ')+'})\n';
+    else if(b.type==='mb_pulsar')resto+='input.onButtonPressed(Button.'+b.getFieldValue('B')+', function () {\n'+mcLista(d,'    ')+'})\n';}
+  return (resto+ini).trim()+'\n';}
+$('bMC').onclick=async()=>{
+  const c=aMakeCode();
+  if(!c.trim()){aviso('Todavía no hay bloques que copiar.','bad');return;}
+  try{await navigator.clipboard.writeText(c);aviso('Copiado. En makecode.microbit.org abre un proyecto nuevo, pasa a la pestaña «JavaScript», borra lo que haya, pega y vuelve a «Bloques»: aparecerá tu programa.','ok');}
+  catch(e){aviso('Tu navegador no ha dejado copiar. Prueba otra vez o usa otro navegador.','bad');}
+};
+window.__mb={ws,leer,cargarSolucion,sim,aMakeCode};
 }
 </script>
 </body>
