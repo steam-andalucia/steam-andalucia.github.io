@@ -86,6 +86,22 @@
 #ws .blocklyFlyoutBackground{fill:#f3f4fa;fill-opacity:1}
 .cb{color:#1e90ff}.ce{color:#d400d4}
 @media(max-width:900px){.zona{grid-template-columns:1fr}#ws{height:440px}.lado{order:-1}}
+/* Móvil: tutorial compacto, micro:bit pequeña arriba, editor grande debajo y botones al final */
+@media(max-width:600px){
+.tut{padding:0 12px;margin-top:12px}.tcard{padding:14px 14px;border-radius:22px;gap:10px}
+.tcard h1{font-size:24px}.treto{font-size:15px}.tbtns .pill{min-height:40px;font-size:14px;padding:0 14px}
+.tpaso{padding:12px;gap:12px;border-radius:16px}.tnum{width:40px;height:40px;border-radius:12px;font-size:14px}
+#ttxt{font-size:16px;line-height:1.35}#tsi{font-size:14px}
+.zona{padding:0 12px;margin:12px auto 32px;gap:12px}
+.lado{display:contents}.sim{order:1;padding:12px;gap:10px;border-radius:20px}#ws{order:2;height:max(380px,62vh);border-radius:20px}.ctl{order:3}#bMC{order:4}#msg{order:5}
+.mb{width:min(100%,220px);padding:24px 10px;border-radius:20px}.mb::after{height:16px}.logo{width:26px;height:15px;top:6px}
+.leds{width:96px;gap:5px}.bt{font-size:14px}.bt span{width:32px;height:32px;border-width:4px}
+.simbar .pill{min-height:38px;font-size:14px}
+#ws .blocklyToolboxDiv,#ws .blocklyToolbox{width:100px}
+#ws .blocklyToolboxCategory .blocklyTreeRow{height:40px;line-height:40px;margin:2px 4px;padding:0 6px!important}
+#ws .blocklyTreeRowContentContainer{gap:6px}#ws .blocklyTreeLabel{font-size:14px}
+#ws .cat-basico .blocklyTreeRowContentContainer::before,#ws .cat-entrada .blocklyTreeRowContentContainer::before{width:14px;height:14px}
+}
 </style>
 <section class="zona">
 <div id="ws" aria-label="Editor de bloques"></div>
@@ -130,7 +146,7 @@ Blockly.common.defineBlocksWithJsonArray([
 const toolbox={kind:'categoryToolbox',contents:[
  {kind:'category',name:'Básico',colour:AZUL,cssConfig:{container:'blocklyToolboxCategory cat-basico'},contents:['mb_leds','mb_icono','mb_texto','mb_borrar','mb_inicio','mb_siempre','mb_pausa'].map(t=>({kind:'block',type:t}))},
  {kind:'category',name:'Entrada',colour:MORADO,cssConfig:{container:'blocklyToolboxCategory cat-entrada'},contents:[{kind:'block',type:'mb_pulsar'}]}]};
-const ws=Blockly.inject('ws',{toolbox,renderer:'zelos',trashcan:false,sounds:false,zoom:{wheel:true,startScale:.85},move:{scrollbars:true,drag:true,wheel:false}});
+const ws=Blockly.inject('ws',{toolbox,renderer:'zelos',trashcan:false,sounds:false,zoom:{wheel:true,startScale:matchMedia('(max-width:600px)').matches?.65:.85},move:{scrollbars:true,drag:true,wheel:false}});
 
 /* ================= RETOS: datos =================
    Cada reto: título, frase, pasos (texto, «si va bien» y comprobación del paso),
