@@ -175,6 +175,27 @@ const RETOS={
    return null;},
   solucion:[{hat:'mb_inicio',in:[{type:'mb_texto',fields:{T:'HOLA 3B'}},{type:'mb_leds',leds:'0010001110111110101001110'},{type:'mb_pausa',fields:{MS:1000}},{type:'mb_icono',fields:{I:'corazon'}}]}]},
 
+ botones:{titulo:'Las señales de los botones',
+  reto:'Practica los botones de la micro:bit: con A sale una mano, con B se apaga y con A y B a la vez aparece «?».',
+  pasos:[
+   {cat:'entrada',t:'En la columna de la izquierda, pulsa <b class="ce">Entrada</b> (morado) y arrastra «al presionarse el botón A» al espacio en blanco de la derecha.',si:'Aparece un bloque morado con un hueco dentro.',ok:p=>!!p.bot.A},
+   {cat:'basico',t:'En la columna de la izquierda, pulsa <b class="cb">Básico</b> (azul), coge «mostrar leds» y encájalo dentro del bloque morado.',si:'El bloque azul queda abrazado por el morado.',ok:p=>hace(p.bot.A,'leds')},
+   {t:'Dibuja una mano levantada marcando casillas. Después pulsa el botón A de la micro:bit simulada.',si:'La mano aparece en las luces rojas.',ok:p=>(p.bot.A||[]).some(s=>s.op==='leds'&&ledsOn(s.v)>=4)},
+   {cat:'basico',t:'Haz clic derecho en el bloque morado y elige «Duplicar». En la copia, cambia A por B, arrastra fuera «mostrar leds» para borrarlo y pon «borrar la pantalla», que está en <b class="cb">Básico</b>.',si:'Pulsa A y luego B: la mano aparece y se apaga.',ok:p=>hace(p.bot.B,'borrar')&&!hace(p.bot.B,'leds')},
+   {cat:'basico',t:'Duplica otra vez y elige A+B. Dentro, pon «mostrar cadena» (en <b class="cb">Básico</b>) y escribe un signo de interrogación.',si:'Con «Pulsar A+B» sale «?» en la pantalla.',ok:p=>(p.bot.AB||[]).some(s=>s.op==='texto'&&s.v.includes('?'))},
+   {t:'Pulsa «Comprobar». Si algo falla, el mensaje te dice qué revisar.',si:'Verás «¡Reto superado!».',ok:()=>superado}],
+  async comprobar(t,p){
+   for(const b of ['A','B','AB']) if(p.dup[b]) return 'Hay dos bloques para el botón '+(b==='AB'?'A+B':b)+'. Deja solo uno.';
+   if(!p.bot.A) return 'Falta el bloque «al presionarse el botón A».';
+   if(!p.bot.B) return 'Falta el bloque «al presionarse el botón B».';
+   if(!p.bot.AB) return 'Falta el bloque «al presionarse el botón A+B».';
+   await t.correr(p.inicio);
+   await t.correr(p.bot.A); if(ledsOn(t.d)<3) return 'Al pulsar A no se ve la mano. ¿Has marcado casillas en «mostrar leds»?';
+   await t.correr(p.bot.B); if(ledsOn(t.d)>0) return 'Al pulsar B la pantalla no se queda apagada. Revisa qué hay dentro del bloque de B.';
+   t.log=[]; await t.correr(p.bot.AB); if(!t.log.some(x=>x.includes('?'))) return 'Al pulsar A+B tiene que salir «?». Usa «mostrar cadena».';
+   return null;},
+  solucion:[{hat:'mb_pulsar',b:'A',in:[{type:'mb_leds',leds:'1010110101111110111000100'}]},{hat:'mb_pulsar',b:'B',in:[{type:'mb_borrar'}]},{hat:'mb_pulsar',b:'AB',in:[{type:'mb_texto',fields:{T:'?'}}]}]},
+
  respirar:{titulo:'La pausa para respirar',
   reto:'La micro:bit guía la respiración de la clase: un cuadrado grande para coger aire y uno pequeño para soltarlo, sin parar.',
   pasos:[

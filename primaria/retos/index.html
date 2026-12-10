@@ -59,6 +59,7 @@
 .nlg b{color:var(--navy)}
 .wb{margin-left:8px;text-transform:none;letter-spacing:0;font-size:11.5px;font-weight:800;background:#2afe7a;color:#323059;border-radius:999px;padding:2px 9px;white-space:nowrap}
 .empty{background:#fff;border:2px dashed var(--line);border-radius:28px;padding:32px;text-align:center;color:var(--soft);font-weight:600}
+.ptiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:20px}.ptile{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px 18px;color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}.ptile:hover{border-color:var(--green);transform:translateY(-2px)}.ptile .pi{flex:none;width:48px;height:48px;border-radius:14px;background:var(--alt);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900}.ptile b{display:block;font-size:17px}.ptile small{color:var(--soft);font-weight:600}.ph2{font-size:clamp(24px,3vw,32px);font-weight:900;line-height:1.1}.plead{margin-top:8px;max-width:64ch;color:var(--soft);font-weight:600}
 </style>
 </head>
 <body><nav class="gnav" aria-label="Principal"><div class="in">
@@ -112,6 +113,14 @@
 <p class="empty" id="empty" hidden>No hay retos con esos filtros todavía. Prueba a quitar alguno.</p>
 </div>
 </section>
+<section class="sec" id="practicar"><div class="wide">
+<h2 class="ph2">Practicar sin placa.</h2>
+<p class="plead">Prácticas con una micro:bit simulada: se hacen en el navegador, también desde el móvil, con un paso a paso y un botón para comprobar. Sirven para el alumnado y para perder el miedo antes de usar la placa.</p>
+<div class="ptiles">
+<a class="ptile" href="practica/index.html#bienvenida"><span class="pi" aria-hidden="true">1</span><span><b>El cartel de bienvenida</b><small>Secuencias: un paso detrás de otro</small></span></a>
+<a class="ptile" href="practica/index.html#respirar"><span class="pi" aria-hidden="true">2</span><span><b>La pausa para respirar</b><small>Bucles: repetir sin parar</small></span></a>
+<a class="ptile" href="practica/index.html#botones"><span class="pi" aria-hidden="true">3</span><span><b>Las señales de los botones</b><small>Eventos: pasa algo al pulsar A o B</small></span></a>
+</div></div></section>
 <dialog id="pv" aria-label="Vista previa de la ficha"><div class="pvh"><b id="pvt"></b><div class="pva"><a id="pvw" class="pvb ghost" href="#" hidden>Hacerlo en la web</a><a id="pvp" class="pvb ghost" href="#" hidden>Copiar el programa</a><a id="pvd" class="pvb" href="#" download>Descargar PDF</a></div><button id="pvx" class="pvx" aria-label="Cerrar vista previa">×</button></div><div class="pvi"><img id="pvimg" alt=""></div></dialog>
 </main>
 <footer><div class="in"><p class="fin">Programa financiado por el Ministerio de Educación y Formación Profesional.</p><span>Proyecto STEAM 4.0 · Materiales para el profesorado elaborados por la asesoría técnica de innovación.</span><span>Datos técnicos según las fichas de los fabricantes. Las propuestas de aula son sugerencias pedagógicas.</span><span>Las marcas de los materiales son de sus propietarios. Web independiente, sin relación con ellas. <a href="../../creditos.html">Créditos y licencias</a></span></div></footer>
