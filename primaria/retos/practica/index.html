@@ -54,7 +54,7 @@
 
 <style>
 .zona{max-width:1240px;margin:20px auto 48px;padding:0 24px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:20px;align-items:start}
-#ws{height:560px;border:2px solid var(--line);border-radius:24px;overflow:hidden;background:#fff}
+#ws{height:560px;border:2px solid var(--line);border-radius:24px;overflow:hidden;background:#fff;position:relative;isolation:isolate}
 .lado{display:flex;flex-direction:column;gap:14px}
 .sim{background:var(--alt);border-radius:24px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:14px}
 .mb{position:relative;width:min(100%,320px);aspect-ratio:1.25;background:linear-gradient(160deg,#3a3866,#24224a);border-radius:26px;box-shadow:0 18px 40px rgba(50,48,89,.28);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:36px 18px 36px}
@@ -85,34 +85,34 @@
 @keyframes pulso{0%,100%{box-shadow:0 0 0 0 rgba(42,254,122,0)}50%{box-shadow:0 0 0 4px rgba(42,254,122,.9);background:#e9fff2}}
 #ws .blocklyFlyoutBackground{fill:#f3f4fa;fill-opacity:1}
 .cb{color:#1e90ff}.ce{color:#d400d4}
-#simTg{display:none}#mbar{display:none;position:fixed;left:8px;right:8px;z-index:40;align-items:center;gap:8px;background:#fff;border:2px solid var(--green);border-radius:16px;padding:8px 8px 8px 10px;box-shadow:0 8px 22px rgba(50,48,89,.18);transform:translateY(-140%);opacity:0;transition:transform .2s,opacity .2s;pointer-events:none}
-#mbar.on{transform:none;opacity:1;pointer-events:auto}#mbar .mn{flex:none;font-weight:900;font-size:13px;background:var(--alt);border-radius:10px;padding:6px 8px}#mbar .mn.ok{background:var(--green)}#mbar p{margin:0;flex:1;font-size:14px;font-weight:600;line-height:1.3}#mbar button{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:14px;cursor:pointer}#mbar button.dk{background:var(--navy);border-color:var(--navy);color:#fff}
+#simTg{display:none}#mbar{display:none;position:sticky;z-index:40;flex-wrap:wrap;align-items:center;gap:6px 8px;background:#fff;border:2px solid var(--green);border-radius:16px;padding:8px 8px 8px 10px;box-shadow:0 8px 22px rgba(50,48,89,.18);}
+#mbar .mn{flex:none;font-weight:900;font-size:13px;background:var(--alt);border-radius:10px;padding:6px 8px}#mbar .mn.ok{background:var(--green)}#mbar p{margin:0;flex:1;font-size:14px;font-weight:600;line-height:1.3}#mbar p{min-width:0}#mbar p small{display:block;font-size:13px;color:var(--soft);margin-top:2px}#mbar p small.ok{color:#0b7a3b;font-weight:700}.mbt{flex:1 0 100%;display:flex;justify-content:flex-end;gap:8px}#mbar button{flex:none;height:38px;min-width:44px;border-radius:999px;border:2px solid var(--line);background:#fff;font:700 15px var(--font);color:var(--navy);padding:0 14px;cursor:pointer}#mbar button.dk{background:var(--navy);border-color:var(--navy);color:#fff}
 @media(max-width:900px){.zona{grid-template-columns:1fr}#ws{height:440px}.lado{order:-1}}
 /* Móvil: tutorial compacto, micro:bit pequeña arriba, editor grande debajo y botones al final */
 @media(max-width:600px){
 .tut{padding:0 12px;margin-top:12px}.tcard{padding:14px 14px;border-radius:22px;gap:10px}
-.tcard h1{font-size:24px}.treto{font-size:15px}.tbtns .pill{min-height:40px;font-size:14px;padding:0 14px}
+.tcard h1{font-size:24px}.treto{font-size:15px}.tbtns{display:grid;grid-template-columns:auto 1fr 1.4fr;gap:8px}.tbtns .pill{min-height:44px;font-size:15px;padding:0 12px;min-width:0}
 .tpaso{padding:12px;gap:12px;border-radius:16px}.tnum{width:40px;height:40px;border-radius:12px;font-size:14px}
 #ttxt{font-size:16px;line-height:1.35}#tsi{font-size:14px}
 .zona{padding:0 12px;margin:12px auto 32px;gap:12px}
-.lado{display:contents}#ws{grid-row:1;grid-column:1;height:max(380px,64vh);border-radius:20px}.ctl{grid-row:2}#bMC{grid-row:3}#msg{grid-row:4}
+.lado{display:contents}#ws{grid-row:2;grid-column:1;height:max(360px,60vh);border-radius:20px}.ctl{grid-row:3}#bMC{grid-row:4}#msg{grid-row:5}
 /* micro:bit en miniatura flotando en la esquina del editor */
-.sim{grid-row:1;grid-column:1;justify-self:end;align-self:end;margin:0 18px 20px 0;z-index:5;padding:6px;gap:5px;border-radius:16px;background:rgba(243,244,250,.96);box-shadow:0 6px 18px rgba(50,48,89,.28)}
+.sim{grid-row:2;grid-column:1;justify-self:end;align-self:end;margin:0 18px 20px 0;z-index:30;position:relative;padding:6px;gap:5px;border-radius:16px;background:rgba(243,244,250,.96);box-shadow:0 6px 18px rgba(50,48,89,.28)}
 .mb{width:124px;padding:12px 4px 14px;border-radius:12px;box-shadow:none;cursor:zoom-in}.mb::after{height:7px}.logo{width:16px;height:9px;top:3px;border-width:2px}
 .leds{width:50px;gap:3px}.leds i.on{box-shadow:0 0 5px 1px rgba(255,59,59,.75)}.bt{font-size:10px}.bt b{margin-bottom:1px}.bt span{width:20px;height:20px;border-width:3px;box-shadow:0 2px 0 #000}
 .simbar{gap:4px}.simbar .pill{min-height:26px;font-size:11px;padding:0 8px;border-width:1px}
 .sim.grande .mb{width:230px;padding:26px 10px 28px;cursor:zoom-out}.sim.grande .leds{width:96px;gap:5px}.sim.grande .bt span{width:32px;height:32px}.sim.grande .bt{font-size:14px}
 #simTg{display:inline-flex}.sim.oculta .mb,.sim.oculta #sAB,.sim.oculta #sRe{display:none}
-/* el paso del tutorial, fijo arriba mientras se trabaja en el editor */
-#mbar{display:flex}
+/* el paso del tutorial va en una barra pegada arriba, justo encima del editor */
+#mbar{display:flex;grid-row:1;grid-column:1}.tpaso,#bAnt,#bSig{display:none}.tbtns{display:flex}
 #ws .blocklyToolboxDiv,#ws .blocklyToolbox{width:100px}
 #ws .blocklyToolboxCategory .blocklyTreeRow{height:40px;line-height:40px;margin:2px 4px;padding:0 6px!important}
 #ws .blocklyTreeRowContentContainer{gap:6px}#ws .blocklyTreeLabel{font-size:14px}
 #ws .cat-basico .blocklyTreeRowContentContainer::before,#ws .cat-entrada .blocklyTreeRowContentContainer::before{width:14px;height:14px}
 }
 </style>
-<div id="mbar" aria-hidden="true"><span class="mn" id="mnum"></span><p id="mtxt"></p><button id="mAnt" aria-label="Paso anterior">◀</button><button class="dk" id="mSig" aria-label="Paso siguiente">▶</button></div>
 <section class="zona">
+<div id="mbar" aria-hidden="true"><span class="mn" id="mnum"></span><p id="mtxt"></p><div class="mbt"><button id="mAnt" aria-label="Paso anterior">◀</button><button class="dk" id="mSig">Siguiente ▶</button></div></div>
 <div id="ws" aria-label="Editor de bloques"></div>
 <div class="lado">
 <div class="sim" aria-label="micro:bit simulada">
@@ -373,12 +373,11 @@ window.__mb={ws,leer,cargarSolucion,sim,aMakeCode};
 <script>
 /* Móvil: barra fija con el paso actual y micro:bit en miniatura (se agranda al tocarla y se puede ocultar) */
 (()=>{const mq=matchMedia('(max-width:600px)'),$=i=>document.getElementById(i),bar=$('mbar'),sim=document.querySelector('.sim'),tg=$('simTg');
-const sync=()=>{$('mnum').textContent=$('tnum').textContent;$('mnum').classList.toggle('ok',$('tnum').classList.contains('ok'));$('mtxt').innerHTML=$('ttxt').innerHTML;};
+const sync=()=>{$('mnum').textContent=$('tnum').textContent;$('mnum').classList.toggle('ok',$('tnum').classList.contains('ok'));$('mtxt').innerHTML=$('ttxt').innerHTML+($('tsi').textContent?'<small class="'+($('tsi').classList.contains('ok')?'ok':'')+'">'+$('tsi').innerHTML+'</small>':'');};
 new MutationObserver(sync).observe(document.querySelector('.tpaso'),{subtree:true,childList:true,characterData:true,attributes:true});sync();
 $('mAnt').onclick=()=>$('bAnt').click();$('mSig').onclick=()=>$('bSig').click();
-let fuera=false,enZona=false;const pon=()=>{const on=mq.matches&&fuera&&enZona;bar.classList.toggle('on',on);bar.setAttribute('aria-hidden',!on);bar.style.top=(document.querySelector('.gnav')?.getBoundingClientRect().height||0)+8+'px';};
-new IntersectionObserver(e=>{fuera=e[0].intersectionRatio<.75;pon();},{rootMargin:'-80px 0px 0px 0px',threshold:[0,.25,.5,.75,1]}).observe(document.querySelector('.tpaso'));
-new IntersectionObserver(e=>{enZona=e[0].isIntersecting;pon();},{rootMargin:'-120px 0px 0px 0px'}).observe($('ws'));
+const pon=()=>{bar.style.top=(document.querySelector('.gnav')?.getBoundingClientRect().height||0)+6+'px';bar.setAttribute('aria-hidden',!mq.matches);};
+pon();
 const rot=()=>{const m=mq.matches,o=sim.classList.contains('oculta');$('sAB').textContent=m?'A+B':'Pulsar A+B';$('sRe').textContent=m?'↻':'↻ Reiniciar';tg.textContent=m?(o?'micro:bit':'–'):'Ocultar';};
 rot();mq.addEventListener('change',()=>{pon();rot();});
 document.querySelector('.mb').addEventListener('click',e=>{if(mq.matches&&!e.target.closest('.bt'))sim.classList.toggle('grande');});
