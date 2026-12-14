@@ -14,6 +14,9 @@
 <style>
 /* Práctica en la web: tutorial arriba, editor de bloques a la izquierda y micro:bit simulada a la derecha.
    Motor común; cada reto es un bloque de datos en const RETOS. */
+dialog#dQue{border:none;border-radius:24px;padding:0;max-width:min(560px,92vw);box-shadow:0 20px 60px rgba(30,28,70,.35)}dialog#dQue::backdrop{background:rgba(30,28,70,.45)}
+.dq{padding:26px 26px 22px}.dq h2{font-size:24px;font-weight:900;margin:0 0 14px}.dq .fila{margin:0 0 12px;line-height:1.45}.dq .fila b.et{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#7a2fb8}
+.dq .pal{background:var(--alt);border-radius:16px;padding:12px 16px;margin:6px 0 16px}.dq .pal p{margin:4px 0;font-size:15px}
 .pill{font:700 15px var(--font);border:2px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:0 18px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;text-decoration:none}
 .pill.dark{background:var(--navy);border-color:var(--navy);color:#fff}
 .pill.go{background:var(--green);border-color:var(--green);color:var(--navy)}
@@ -125,11 +128,14 @@
 <div class="simbar"><button class="pill" id="sAB">Pulsar A+B</button><button class="pill" id="sRe" aria-label="Reiniciar">↻ Reiniciar</button><button class="pill" id="simTg" aria-expanded="true" aria-label="Ocultar la micro:bit">Ocultar</button></div>
 </div>
 <div class="ctl"><button class="pill go" id="bChk">Comprobar</button><button class="pill" id="bSol">Ver solución</button></div>
+<button class="pill" id="bQue" style="width:100%;margin-bottom:10px">¿Qué he programado?</button>
 <button class="pill dark" id="bMC" style="width:100%">Copiar para MakeCode</button>
 <p id="msg">La micro:bit simulada se reinicia sola cada vez que cambias los bloques.</p>
 </div>
 </section>
 </main>
+<dialog id="dQue" aria-labelledby="dQueT"><div class="dq"><h2 id="dQueT">¿Qué he programado?</h2><div id="dQueC"></div><button class="pill go" id="dQueX" style="width:100%">Entendido</button></div></dialog>
+
 <footer><div class="logos"><img src="../../../assets/logos-institucionales.png" alt="Código Escuela 4.0 en Andalucía, Gobierno de España (Ministerio de Educación, Formación Profesional y Deportes) y Junta de Andalucía (Consejería de Educación)" loading="lazy"></div><div class="in"><p class="fin">Programa financiado por el Ministerio de Educación, Formación Profesional y Deportes</p><span>Proyecto STEAM 4.0 · Materiales para el profesorado elaborados por la asesoría técnica de innovación</span><span>Editor hecho con Blockly (licencia Apache 2.0). Simulador propio y aproximado: el comportamiento de la placa real puede variar ligeramente.</span><span>Las marcas de los materiales son de sus propietarios. Web independiente, sin relación con ellas · <a href="../../../creditos.html">Créditos y licencias</a></span></div></footer>
 
 <script src="../../../assets/vendor/blockly/blockly.min.js"></script>
@@ -309,13 +315,18 @@ $('bAnt').onclick=()=>{paso--;pintarPaso();};
 $('bSig').onclick=()=>{paso++;pintarPaso();};
 $('bOir').onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(R.pasos[paso].t.replace(/<[^>]+>/g,''));u.lang='es-ES';speechSynthesis.speak(u);}catch(e){aviso('Este navegador no permite leer en voz alta.');}};
 
+const EXPLICA={"bienvenida": {"hecho": "Le has dado a la micro:bit una lista de órdenes para que las haga nada más encenderse.", "piezas": "«al iniciar» dice <b>cuándo</b> empieza: al encender la placa. Dentro, «mostrar cadena», «mostrar leds» y «pausa» dicen <b>qué</b> hace, una detrás de otra.", "idea": "<b>Secuencia</b>. El orden importa: si cambias los bloques de sitio, cambia lo que pasa.", "ves": "En una receta de cocina, al vestirte (primero los calcetines, luego los zapatos) o en una lavadora.", "pal": [["Programa", "las instrucciones que le damos a una máquina para que sepa qué hacer."], ["Secuencia", "una lista de pasos que se hacen uno detrás de otro, en orden."], ["Cadena", "un texto: letras y números que la placa enseña en sus luces."]]}, "respirar": {"hecho": "Has hecho una secuencia corta y la micro:bit la repite sin parar.", "piezas": "«para siempre» repite todo lo que tiene dentro, una y otra vez. La «pausa» marca el ritmo: cuánto dura cada cuadrado.", "idea": "<b>Bucle</b>. En vez de escribir lo mismo cien veces, lo escribes una vez y lo repites.", "ves": "En un semáforo, en el estribillo de una canción o en las agujas de un reloj.", "pal": [["Bucle", "algo que se repite una y otra vez."], ["Pausa", "esperar un rato sin hacer nada; 1000 ms es un segundo."], ["ms", "milisegundos: un segundo tiene 1000."]]}, "cuenta": {"hecho": "La micro:bit espera tranquila y solo actúa cuando alguien pulsa el botón A.", "piezas": "«al presionarse el botón A» es el <b>disparador</b>: lo que hay dentro solo pasa cuando pulsas. Dentro va una secuencia: 3, 2, 1 y el aviso.", "idea": "<b>Evento</b>. El programa no arranca solo: reacciona a algo que pasa.", "ves": "En el timbre de casa, en el botón del ascensor o al tocar la pantalla del móvil.", "pal": [["Evento", "algo que pasa y al que el programa responde, como pulsar un botón."], ["Disparador", "lo que pone en marcha una acción, como el timbre que hace sonar la campana."], ["Secuencia", "una lista de pasos que se hacen uno detrás de otro, en orden."]]}};
+function abrirQue(){const x=EXPLICA[id]||EXPLICA.bienvenida;
+ $('dQueC').innerHTML=`<p class="fila"><b class="et">Qué has hecho</b>${x.hecho}</p><p class="fila"><b class="et">Las piezas</b>${x.piezas}</p><p class="fila"><b class="et">La idea</b>${x.idea}</p><p class="fila"><b class="et">Dónde la ves</b>${x.ves}</p><div class="pal"><b class="et" style="display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#7a2fb8">Palabras nuevas</b>${x.pal.map(([a,b])=>`<p><b>${a}:</b> ${b}</p>`).join('')}</div>`;
+ const d=$('dQue');if(d.showModal)d.showModal();else d.setAttribute('open','');}
+$('bQue').onclick=abrirQue;$('dQueX').onclick=()=>$('dQue').close();
 /* ================= COMPROBAR Y SOLUCIÓN ================= */
 $('bChk').onclick=async()=>{
  superado=false;
  const p=leer();
  let fallo;try{fallo=await R.comprobar(new Sim(),p);}catch(e){fallo='No se ha podido comprobar el programa.';}
  if(fallo){superado=false;aviso(fallo,'bad');}
- else{superado=true;aviso('¡Reto superado! Ahora inventa una variante: cambia el dibujo, los tiempos o lo que hace cada botón.','ok');}
+ else{superado=true;aviso('¡Reto superado! Ahora inventa una variante: cambia el dibujo, los tiempos o lo que hace cada botón.','ok');setTimeout(abrirQue,900);}
  pintarPaso();
 };
 function cargarSolucion(){
