@@ -203,12 +203,32 @@ const RETOS={
    if(ps.some(s=>s.v<1000)) return 'Alguna pausa es muy corta para respirar. Prueba con 3000 o 4000.';
    if(pos(l,s=>s.n==='cuadrado')>pos(l,s=>s.n==='cuadrado_p')) return 'Va al revés: primero el cuadrado grande (coger aire) y después el pequeño.';
    return null;},
-  solucion:[{hat:'mb_siempre',in:[{type:'mb_icono',fields:{I:'cuadrado'}},{type:'mb_pausa',fields:{MS:4000}},{type:'mb_icono',fields:{I:'cuadrado_p'}},{type:'mb_pausa',fields:{MS:4000}}]}]}
+  solucion:[{hat:'mb_siempre',in:[{type:'mb_icono',fields:{I:'cuadrado'}},{type:'mb_pausa',fields:{MS:4000}},{type:'mb_icono',fields:{I:'cuadrado_p'}},{type:'mb_pausa',fields:{MS:4000}}]}]},
+ cuenta:{titulo:'La cuenta atrás para recoger',
+  reto:'Al pulsar A, la micro:bit cuenta 3, 2, 1 y avisa: «A RECOGER». Sirve para recoger, cambiar de rincón o acabar una tarea sin dar voces.',
+  pasos:[
+   {cat:'entrada',t:'En la columna de la izquierda, pulsa <b class="ce">Entrada</b> (morado) y arrastra «al presionarse el botón A» al espacio en blanco.',si:'Aparece un bloque morado con un hueco dentro.',ok:p=>!!p.bot.A},
+   {cat:'basico',t:'En <b class="cb">Básico</b> (azul), coge «mostrar cadena», encájalo dentro del bloque morado y escribe 3. Debajo, «pausa (ms)» con 1000.',si:'Ya tienes el primer número y su segundo de espera.',ok:p=>{const l=p.bot.A||[],t=pos(l,s=>s.op==='texto'&&s.v.trim()==='3'),pa=pos(l,s=>s.op==='pausa');return t>-1&&pa>t;}},
+   {cat:'basico',t:'Repite lo mismo con el 2 y con el 1: «mostrar cadena» y «pausa (ms)» con 1000, uno debajo de otro.',si:'Tienes 3, 2 y 1, cada uno con su pausa.',ok:p=>{const l=p.bot.A||[];return pos(l,s=>s.op==='texto'&&s.v.trim()==='2')>-1&&pos(l,s=>s.op==='texto'&&s.v.trim()==='1')>-1;}},
+   {cat:'basico',t:'Al final, otro «mostrar cadena» con A RECOGER (sin tildes).',si:'El aviso está debajo del 1.',ok:p=>{const l=p.bot.A||[],u=pos(l,s=>s.op==='texto'&&s.v.trim()==='1'),r=pos(l,s=>s.op==='texto'&&/RECOGER/i.test(s.v));return u>-1&&r>u;}},
+   {t:'Pulsa el botón A de la micro:bit simulada.',si:'Cuenta 3, 2, 1 y sale «A RECOGER».',ok:()=>pulsadoA},
+   {t:'Pulsa «Comprobar». Si algo falla, el mensaje te dice qué revisar.',si:'Verás «¡Reto superado!».',ok:()=>superado}],
+  async comprobar(t,p){
+   const l=p.bot.A;
+   if(!l) return 'Falta el bloque morado «al presionarse el botón A» (en Entrada).';
+   const n=x=>pos(l,s=>s.op==='texto'&&s.v.trim()===x), t3=n('3'), t2=n('2'), t1=n('1'), r=pos(l,s=>s.op==='texto'&&/RECOGER/i.test(s.v));
+   if(t3<0||t2<0||t1<0) return 'Faltan números: usa «mostrar cadena» con 3, con 2 y con 1.';
+   if(!(t3<t2&&t2<t1)) return 'Los números están desordenados: primero 3, luego 2 y luego 1.';
+   if(l.filter(s=>s.op==='pausa').length<2) return 'Falta la espera: pon «pausa (ms)» con 1000 después de los números.';
+   if(r<0) return 'Falta el aviso final: otro «mostrar cadena» con A RECOGER.';
+   if(r<t1) return 'El aviso tiene que ir al final, después del 1.';
+   return null;},
+  solucion:[{hat:'mb_pulsar',b:'A',in:[{type:'mb_texto',fields:{T:'3'}},{type:'mb_pausa',fields:{MS:1000}},{type:'mb_texto',fields:{T:'2'}},{type:'mb_pausa',fields:{MS:1000}},{type:'mb_texto',fields:{T:'1'}},{type:'mb_pausa',fields:{MS:1000}},{type:'mb_texto',fields:{T:'A RECOGER'}}]}]}
 };
 const id=(location.hash||'#bienvenida').slice(1);
 addEventListener('hashchange',()=>location.reload());
 const R=RETOS[id]||RETOS.bienvenida;
-let superado=false, reiniciado=false;
+let superado=false, reiniciado=false, pulsadoA=false;
 
 /* ================= LEER LOS BLOQUES ================= */
 function lista(b){const out=[];while(b){const o={op:b.type.slice(3),id:b.id};
@@ -266,7 +286,7 @@ function arrancar(){
 }
 function pulsar(k,btn){
  if(btn){btn.classList.add('press');setTimeout(()=>btn.classList.remove('press'),150);}
- const l=prog.bot[k];if(!l||ocupado[k])return;ocupado[k]=true;const g=sim.gen;
+ const l=prog.bot[k];if(!l||ocupado[k])return;if(k==='A')pulsadoA=true;ocupado[k]=true;const g=sim.gen;
  seguro(sim.correr(l)).finally(()=>{if(g===sim.gen)ocupado[k]=false;});
 }
 const $=x=>document.getElementById(x);
