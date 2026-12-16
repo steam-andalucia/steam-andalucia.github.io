@@ -39,6 +39,7 @@
 button.big,button.mini{font:800 17px var(--font);background:var(--navy);color:#fff;border:0;border-radius:999px;padding:14px 26px;cursor:pointer;margin-top:6px}
 button.mini{font-size:14px;padding:6px 14px;margin:0 0 0 4px;background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
 .ok{margin-left:12px;font-weight:700;color:#0b7a3b}
+.caminos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}.caminos>div{background:var(--alt);border-radius:20px;padding:14px 18px}.caminos h3{font-size:18px;margin-bottom:4px}.caminos p{margin:0 0 8px;color:var(--soft)}.caminos p:last-child{margin:0}@media(max-width:640px){.caminos{grid-template-columns:1fr}}
 .vista{margin-top:22px;background:var(--alt);border-radius:24px;padding:18px 20px;overflow-x:auto}
 .vista h3{font-size:20px;margin-bottom:12px}
 .vista .bl{display:flex;flex-direction:column;gap:10px;align-items:flex-start;zoom:1.35}
@@ -57,11 +58,13 @@ pre{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px
 <div class="lnav"><div class="in"><h2><a class="lh" href="../../index.html">Primaria</a></h2><a href="../../index.html#materiales">Materiales</a><a href="../index.html" aria-current="page">Retos exprés</a><a href="../../index.html#sda">Situaciones de aprendizaje</a></div></div>
 <main class="wrap2">
 <section id="lista"><p class="eyebrow">Retos exprés</p><h1 class="h2">Programas para copiar.</h1>
-<p class="lead">Si preferís centraros en montar y probar, copiad el programa completo y pegadlo en MakeCode. Elegid el reto:</p>
+<p class="lead">Cada programa se puede copiar y pegar en MakeCode, o servir de modelo para que lo monte el alumnado. Primero, el reto:</p>
 <div class="cards"><a class="card" href="#temperatura"><span class="k">micro:bit (kit micro:bit GO)</span><h3>¿Dónde hace más calor en el cole?</h3><span class="more">Ver y copiar el programa</span></a><a class="card" href="#sonometro"><span class="k">micro:bit (kit micro:bit GO)</span><h3>El sonómetro de la clase</h3><span class="more">Ver y copiar el programa</span></a><a class="card" href="#dado"><span class="k">micro:bit (kit micro:bit GO)</span><h3>¿Está trucado el dado?</h3><span class="more">Ver y copiar el programa</span></a><a class="card" href="#bienvenida"><span class="k">micro:bit (kit micro:bit GO)</span><h3>El cartel de bienvenida</h3><span class="more">Ver y copiar el programa</span></a><a class="card" href="#respirar"><span class="k">micro:bit (kit micro:bit GO)</span><h3>La pausa para respirar</h3><span class="more">Ver y copiar el programa</span></a><a class="card" href="#papelera"><span class="k">Kit de construcción STEAM (Wonder Building Kit)</span><h3>La papelera que se abre sola</h3><span class="more">Ver y copiar el programa</span></a><a class="card" href="#tendedero"><span class="k">Kit de construcción STEAM (Wonder Building Kit)</span><h3>El tendedero que huye de la lluvia</h3><span class="more">Ver y copiar el programa</span></a><a class="card" href="#misterio"><span class="k">Kit de agricultura inteligente</span><h3>El vaso misterioso</h3><span class="more">Ver y copiar el programa</span></a></div></section>
 <section class="prog" id="temperatura" hidden>
 <p class="mat">micro:bit (kit micro:bit GO)</p><h2>¿Dónde hace más calor en el cole?</h2>
-<p class="lead">No hace falta saber programar: es copiar y pegar. Se tarda unos minutos y el programa se queda guardado en la micro:bit.</p>
+<p class="volver" style="margin:4px 0 14px;font-size:15px"><a href="../pri-microbit-temperatura.pdf">← Volver a la ficha</a></p>
+<p class="lead">Se hace en el ordenador y el programa se queda guardado en la micro:bit. Hay dos formas:</p>
+<div class="caminos"><div><h3>Programa listo</h3><p>Sin saber programar: se copia y se pega, en unos minutos. Son los pasos de abajo.</p></div><div><h3>Que lo programe el alumnado</h3><p>Los bloques de «Así tiene que quedar» sirven de modelo: cada color está en su cajón de MakeCode y se montan como un puzle. Antes de pasarlo a la placa, se prueba en el simulador de la izquierda.</p><button type="button" class="mini" onclick="this.closest('section').querySelector('.vista').scrollIntoView({behavior:'smooth'})">Ver los bloques ↓</button></div></div>
 <ol class="pp">
 <li><h3>Abre la página de la micro:bit</h3><p>En el ordenador, entra en <b>makecode.microbit.org</b> y pulsa «Nuevo proyecto». Escribe el nombre que quieras.</p></li>
 <li><h3>Copia el programa</h3><button class="big" data-codigo="temperatura">Copiar el programa</button><span class="ok" aria-live="polite"></span></li>
@@ -78,7 +81,9 @@ input.onButtonPressed(Button.B, function () {
 </pre></details>
 </section><section class="prog" id="sonometro" hidden>
 <p class="mat">micro:bit (kit micro:bit GO)</p><h2>El sonómetro de la clase</h2>
-<p class="lead">No hace falta saber programar: es copiar y pegar. Se tarda unos minutos y el programa se queda guardado en la micro:bit.</p>
+<p class="volver" style="margin:4px 0 14px;font-size:15px"><a href="../pri-microbit-sonometro.pdf">← Volver a la ficha</a></p>
+<p class="lead">Se hace en el ordenador y el programa se queda guardado en la micro:bit. Hay dos formas:</p>
+<div class="caminos"><div><h3>Programa listo</h3><p>Sin saber programar: se copia y se pega, en unos minutos. Son los pasos de abajo.</p></div><div><h3>Que lo programe el alumnado</h3><p>Los bloques de «Así tiene que quedar» sirven de modelo: cada color está en su cajón de MakeCode y se montan como un puzle. Antes de pasarlo a la placa, se prueba en el simulador de la izquierda.</p><button type="button" class="mini" onclick="this.closest('section').querySelector('.vista').scrollIntoView({behavior:'smooth'})">Ver los bloques ↓</button></div></div>
 <ol class="pp">
 <li><h3>Abre la página de la micro:bit</h3><p>En el ordenador, entra en <b>makecode.microbit.org</b> y pulsa «Nuevo proyecto». Escribe el nombre que quieras.</p></li>
 <li><h3>Copia el programa</h3><button class="big" data-codigo="sonometro">Copiar el programa</button><span class="ok" aria-live="polite"></span></li>
@@ -96,7 +101,9 @@ input.onButtonPressed(Button.B, function () {
 </pre></details>
 </section><section class="prog" id="dado" hidden>
 <p class="mat">micro:bit (kit micro:bit GO)</p><h2>¿Está trucado el dado?</h2>
-<p class="lead">No hace falta saber programar: es copiar y pegar. Se tarda unos minutos y el programa se queda guardado en la micro:bit.</p>
+<p class="volver" style="margin:4px 0 14px;font-size:15px"><a href="../pri-microbit-azar.pdf">← Volver a la ficha</a></p>
+<p class="lead">Se hace en el ordenador y el programa se queda guardado en la micro:bit. Hay dos formas:</p>
+<div class="caminos"><div><h3>Programa listo</h3><p>Sin saber programar: se copia y se pega, en unos minutos. Son los pasos de abajo.</p></div><div><h3>Que lo programe el alumnado</h3><p>Los bloques de «Así tiene que quedar» sirven de modelo: cada color está en su cajón de MakeCode y se montan como un puzle. Antes de pasarlo a la placa, se prueba en el simulador de la izquierda.</p><button type="button" class="mini" onclick="this.closest('section').querySelector('.vista').scrollIntoView({behavior:'smooth'})">Ver los bloques ↓</button></div></div>
 <ol class="pp">
 <li><h3>Abre la página de la micro:bit</h3><p>En el ordenador, entra en <b>makecode.microbit.org</b> y pulsa «Nuevo proyecto». Escribe el nombre que quieras.</p></li>
 <li><h3>Copia el programa</h3><button class="big" data-codigo="dado">Copiar el programa</button><span class="ok" aria-live="polite"></span></li>
@@ -120,7 +127,9 @@ let trucado = false
 </pre></details>
 </section><section class="prog" id="bienvenida" hidden>
 <p class="mat">micro:bit (kit micro:bit GO)</p><h2>El cartel de bienvenida</h2>
-<p class="lead">No hace falta saber programar: es copiar y pegar. Se tarda unos minutos y el programa se queda guardado en la micro:bit.</p>
+<p class="volver" style="margin:4px 0 14px;font-size:15px"><a href="../pri-microbit-bienvenida.pdf">← Volver a la ficha</a></p>
+<p class="lead">Se hace en el ordenador y el programa se queda guardado en la micro:bit. Hay dos formas:</p>
+<div class="caminos"><div><h3>Programa listo</h3><p>Sin saber programar: se copia y se pega, en unos minutos. Son los pasos de abajo.</p></div><div><h3>Que lo programe el alumnado</h3><p>Los bloques de «Así tiene que quedar» sirven de modelo: cada color está en su cajón de MakeCode y se montan como un puzle. Antes de pasarlo a la placa, se prueba en el simulador de la izquierda.</p><button type="button" class="mini" onclick="this.closest('section').querySelector('.vista').scrollIntoView({behavior:'smooth'})">Ver los bloques ↓</button></div></div>
 <ol class="pp">
 <li><h3>Abre la página de la micro:bit</h3><p>En el ordenador, entra en <b>makecode.microbit.org</b> y pulsa «Nuevo proyecto». Escribe el nombre que quieras.</p></li>
 <li><h3>Copia el programa</h3><button class="big" data-codigo="bienvenida">Copiar el programa</button><span class="ok" aria-live="polite"></span></li>
@@ -144,7 +153,9 @@ basic.showIcon(IconNames.Heart)
 </pre></details>
 </section><section class="prog" id="respirar" hidden>
 <p class="mat">micro:bit (kit micro:bit GO)</p><h2>La pausa para respirar</h2>
-<p class="lead">No hace falta saber programar: es copiar y pegar. Se tarda unos minutos y el programa se queda guardado en la micro:bit.</p>
+<p class="volver" style="margin:4px 0 14px;font-size:15px"><a href="../pri-microbit-respirar.pdf">← Volver a la ficha</a></p>
+<p class="lead">Se hace en el ordenador y el programa se queda guardado en la micro:bit. Hay dos formas:</p>
+<div class="caminos"><div><h3>Programa listo</h3><p>Sin saber programar: se copia y se pega, en unos minutos. Son los pasos de abajo.</p></div><div><h3>Que lo programe el alumnado</h3><p>Los bloques de «Así tiene que quedar» sirven de modelo: cada color está en su cajón de MakeCode y se montan como un puzle. Antes de pasarlo a la placa, se prueba en el simulador de la izquierda.</p><button type="button" class="mini" onclick="this.closest('section').querySelector('.vista').scrollIntoView({behavior:'smooth'})">Ver los bloques ↓</button></div></div>
 <ol class="pp">
 <li><h3>Abre la página de la micro:bit</h3><p>En el ordenador, entra en <b>makecode.microbit.org</b> y pulsa «Nuevo proyecto». Escribe el nombre que quieras.</p></li>
 <li><h3>Copia el programa</h3><button class="big" data-codigo="respirar">Copiar el programa</button><span class="ok" aria-live="polite"></span></li>
@@ -161,7 +172,9 @@ basic.showIcon(IconNames.Heart)
 </pre></details>
 </section><section class="prog" id="papelera" hidden>
 <p class="mat">Kit de construcción STEAM (Wonder Building Kit)</p><h2>La papelera que se abre sola</h2>
-<p class="lead">No hace falta saber programar: es copiar y pegar. Se tarda unos minutos y el programa se queda guardado en la micro:bit.</p>
+<p class="volver" style="margin:4px 0 14px;font-size:15px"><a href="../pri-wonder-papelera.pdf">← Volver a la ficha</a></p>
+<p class="lead">Se hace en el ordenador y el programa se queda guardado en la micro:bit. Hay dos formas:</p>
+<div class="caminos"><div><h3>Programa listo</h3><p>Sin saber programar: se copia y se pega, en unos minutos. Son los pasos de abajo.</p></div><div><h3>Que lo programe el alumnado</h3><p>Los bloques de «Así tiene que quedar» sirven de modelo: cada color está en su cajón de MakeCode y se montan como un puzle. Antes de pasarlo a la placa, se prueba en el simulador de la izquierda.</p><button type="button" class="mini" onclick="this.closest('section').querySelector('.vista').scrollIntoView({behavior:'smooth'})">Ver los bloques ↓</button></div></div>
 <ol class="pp">
 <li><h3>Abre la página de la micro:bit</h3><p>En el ordenador, entra en <b>makecode.microbit.org</b> y pulsa «Nuevo proyecto». Escribe el nombre que quieras.</p></li>
 <li><h3>Añade las piezas del kit</h3><p>En la lista de la izquierda, pulsa «Extensiones» (si no la ves, pulsa antes «Avanzado»). Pega en el buscador lo primero y elige el resultado; después, repite con lo segundo:</p><ol style="margin:6px 0 0 20px"><li style="margin-top:8px"><b>Placa Wukong</b>: <code style="background:var(--alt);border-radius:8px;padding:3px 8px;font-size:15px;word-break:break-all">wukong</code> <button class="mini" data-copia="wukong">Copiar</button></li><li style="margin-top:8px"><b>Sensores (salen como «Octopus»)</b>: <code style="background:var(--alt);border-radius:8px;padding:3px 8px;font-size:15px;word-break:break-all">https://github.com/tinkertanker/pxt-iot-environment-kit</code> <button class="mini" data-copia="https://github.com/tinkertanker/pxt-iot-environment-kit">Copiar</button></li></ol></li>
@@ -189,7 +202,9 @@ basic.forever(function () {
 </pre></details>
 </section><section class="prog" id="tendedero" hidden>
 <p class="mat">Kit de construcción STEAM (Wonder Building Kit)</p><h2>El tendedero que huye de la lluvia</h2>
-<p class="lead">No hace falta saber programar: es copiar y pegar. Se tarda unos minutos y el programa se queda guardado en la micro:bit.</p>
+<p class="volver" style="margin:4px 0 14px;font-size:15px"><a href="../pri-wonder-tendedero.pdf">← Volver a la ficha</a></p>
+<p class="lead">Se hace en el ordenador y el programa se queda guardado en la micro:bit. Hay dos formas:</p>
+<div class="caminos"><div><h3>Programa listo</h3><p>Sin saber programar: se copia y se pega, en unos minutos. Son los pasos de abajo.</p></div><div><h3>Que lo programe el alumnado</h3><p>Los bloques de «Así tiene que quedar» sirven de modelo: cada color está en su cajón de MakeCode y se montan como un puzle. Antes de pasarlo a la placa, se prueba en el simulador de la izquierda.</p><button type="button" class="mini" onclick="this.closest('section').querySelector('.vista').scrollIntoView({behavior:'smooth'})">Ver los bloques ↓</button></div></div>
 <ol class="pp">
 <li><h3>Abre la página de la micro:bit</h3><p>En el ordenador, entra en <b>makecode.microbit.org</b> y pulsa «Nuevo proyecto». Escribe el nombre que quieras.</p></li>
 <li><h3>Añade las piezas del kit</h3><p>En la lista de la izquierda, pulsa «Extensiones» (si no la ves, pulsa antes «Avanzado»). Pega en el buscador lo primero y elige el resultado; después, repite con lo segundo:</p><ol style="margin:6px 0 0 20px"><li style="margin-top:8px"><b>Placa Wukong</b>: <code style="background:var(--alt);border-radius:8px;padding:3px 8px;font-size:15px;word-break:break-all">wukong</code> <button class="mini" data-copia="wukong">Copiar</button></li><li style="margin-top:8px"><b>Sensores (salen como «Octopus»)</b>: <code style="background:var(--alt);border-radius:8px;padding:3px 8px;font-size:15px;word-break:break-all">https://github.com/tinkertanker/pxt-iot-environment-kit</code> <button class="mini" data-copia="https://github.com/tinkertanker/pxt-iot-environment-kit">Copiar</button></li></ol></li>
@@ -228,7 +243,9 @@ basic.forever(function () {
 </pre></details>
 </section><section class="prog" id="misterio" hidden>
 <p class="mat">Kit de agricultura inteligente</p><h2>El vaso misterioso</h2>
-<p class="lead">No hace falta saber programar: es copiar y pegar. Se tarda unos minutos y el programa se queda guardado en la micro:bit.</p>
+<p class="volver" style="margin:4px 0 14px;font-size:15px"><a href="../pri-agricultura-misterio.pdf">← Volver a la ficha</a></p>
+<p class="lead">Se hace en el ordenador y el programa se queda guardado en la micro:bit. Hay dos formas:</p>
+<div class="caminos"><div><h3>Programa listo</h3><p>Sin saber programar: se copia y se pega, en unos minutos. Son los pasos de abajo.</p></div><div><h3>Que lo programe el alumnado</h3><p>Los bloques de «Así tiene que quedar» sirven de modelo: cada color está en su cajón de MakeCode y se montan como un puzle. Antes de pasarlo a la placa, se prueba en el simulador de la izquierda.</p><button type="button" class="mini" onclick="this.closest('section').querySelector('.vista').scrollIntoView({behavior:'smooth'})">Ver los bloques ↓</button></div></div>
 <ol class="pp">
 <li><h3>Abre la página de la micro:bit</h3><p>En el ordenador, entra en <b>makecode.microbit.org</b> y pulsa «Nuevo proyecto». Escribe el nombre que quieras.</p></li>
 <li><h3>Añade las piezas del kit</h3><p>En la lista de la izquierda, pulsa «Extensiones» (si no la ves, pulsa antes «Avanzado»). Pega esto en el buscador y elige el resultado que sale:</p><p style="margin-top:8px"><code style="background:var(--alt);border-radius:8px;padding:3px 8px;font-size:15px;word-break:break-all">https://github.com/tinkertanker/pxt-iot-environment-kit</code> <button class="mini" data-copia="https://github.com/tinkertanker/pxt-iot-environment-kit">Copiar</button></p></li>
