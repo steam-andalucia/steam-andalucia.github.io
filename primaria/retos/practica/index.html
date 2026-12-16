@@ -71,6 +71,8 @@ dialog#dQue{border:none;border-radius:24px;padding:0;max-width:min(560px,92vw);b
 .bt span{width:44px;height:44px;border-radius:50%;background:#111;border:5px solid #8b8aa8;box-shadow:0 3px 0 #000;transition:transform .08s}
 .bt:active span,.bt.press span{transform:translateY(3px);box-shadow:none}
 .simbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.mb.agita{animation:agita .3s}@keyframes agita{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+#tabla{border:2px solid var(--line);border-radius:18px;padding:12px 14px;background:#fff}#tabla h3{font-size:15px;margin:0 0 8px}#tabla .bars{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;align-items:end;height:110px}#tabla .bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;font-weight:700}#tabla .bar i{display:block;width:100%;background:#7a2fb8;border-radius:6px 6px 0 0;min-height:2px;transition:height .2s}#tabla .bar b{font-size:13px;margin-top:4px}#tabla .pie{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:13px;flex-wrap:wrap}
 .ctl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #msg{margin:0;padding:14px 16px;border-radius:18px;background:#fff;border:2px solid var(--line);font-weight:600;min-height:56px}
 #msg.ok{background:#e6fff0;border-color:var(--green)}#msg.bad{background:#fff1f6;border-color:#f19ab8}
@@ -80,14 +82,14 @@ dialog#dQue{border:none;border-radius:24px;padding:0;max-width:min(560px,92vw);b
 #ws .blocklyTreeRowContentContainer{display:flex;align-items:center;gap:10px}
 #ws .blocklyTreeIcon{display:none!important}
 #ws .blocklyTreeLabel{font:700 16px var(--font)}
-#ws .cat-basico .blocklyTreeLabel{color:#1e90ff}#ws .cat-entrada .blocklyTreeLabel{color:#d400d4}
-#ws .cat-basico .blocklyTreeRowContentContainer::before,#ws .cat-entrada .blocklyTreeRowContentContainer::before{content:"";width:18px;height:18px;border-radius:5px;flex:none}
-#ws .cat-basico .blocklyTreeRowContentContainer::before{background:#1e90ff}#ws .cat-entrada .blocklyTreeRowContentContainer::before{background:#d400d4}
+#ws .cat-basico .blocklyTreeLabel{color:#1e90ff}#ws .cat-entrada .blocklyTreeLabel{color:#d400d4}#ws .cat-mates .blocklyTreeLabel{color:#9400d3}
+#ws .cat-basico .blocklyTreeRowContentContainer::before,#ws .cat-entrada .blocklyTreeRowContentContainer::before,#ws .cat-mates .blocklyTreeRowContentContainer::before{content:"";width:18px;height:18px;border-radius:5px;flex:none}
+#ws .cat-basico .blocklyTreeRowContentContainer::before{background:#1e90ff}#ws .cat-entrada .blocklyTreeRowContentContainer::before{background:#d400d4}#ws .cat-mates .blocklyTreeRowContentContainer::before{background:#9400d3}
 #ws .blocklyTreeSelected{background:var(--alt)!important}
 #ws .pulso>.blocklyTreeRow{animation:pulso 1.2s ease-in-out infinite}
 @keyframes pulso{0%,100%{box-shadow:0 0 0 0 rgba(42,254,122,0)}50%{box-shadow:0 0 0 4px rgba(42,254,122,.9);background:#e9fff2}}
 #ws .blocklyFlyoutBackground{fill:#f3f4fa;fill-opacity:1}
-.cb{color:#1e90ff}.ce{color:#d400d4}
+.cb{color:#1e90ff}.ce{color:#d400d4}.cm{color:#9400d3}
 #simTg{display:none}#mbar{display:none;position:fixed;left:8px;right:8px;z-index:40;align-items:center;gap:8px;background:#fff;border:2px solid var(--green);border-radius:16px;padding:8px 8px 8px 10px;box-shadow:0 8px 22px rgba(50,48,89,.18);transform:translateY(-140%);opacity:0;transition:transform .2s,opacity .2s;pointer-events:none}
 #mbar.on{transform:none;opacity:1;pointer-events:auto}#mbar .mn{flex:none;font-weight:900;font-size:13px;background:var(--alt);border-radius:10px;padding:6px 8px}#mbar .mn.ok{background:var(--green)}#mbar p{margin:0;flex:1;font-size:14px;font-weight:600;line-height:1.3}#mbar button{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:14px;cursor:pointer}#mbar button.dk{background:var(--navy);border-color:var(--navy);color:#fff}
 @media(max-width:900px){.zona{grid-template-columns:1fr}#ws{height:440px}.lado{order:-1}}
@@ -98,7 +100,7 @@ dialog#dQue{border:none;border-radius:24px;padding:0;max-width:min(560px,92vw);b
 .tpaso{padding:12px;gap:12px;border-radius:16px}.tnum{width:40px;height:40px;border-radius:12px;font-size:14px}
 #ttxt{font-size:16px;line-height:1.35}#tsi{font-size:14px}
 .zona{padding:0 12px;margin:12px auto 32px;gap:12px}
-.lado{display:contents}#ws{grid-row:1;grid-column:1;height:max(380px,64vh);border-radius:20px}.ctl{grid-row:2}#bMC{grid-row:3}#msg{grid-row:4}
+.lado{display:contents}#ws{grid-row:1;grid-column:1;height:max(380px,64vh);border-radius:20px}.ctl{grid-row:2}#bMC{grid-row:3}#msg{grid-row:4}#tabla{grid-row:5}
 /* micro:bit en miniatura flotando en la esquina del editor */
 .sim{grid-row:1;grid-column:1;justify-self:end;align-self:end;margin:0 18px 20px 0;z-index:30;position:relative;padding:6px;gap:5px;border-radius:16px;background:rgba(243,244,250,.96);box-shadow:0 6px 18px rgba(50,48,89,.28)}
 .mb{width:124px;padding:12px 4px 14px;border-radius:12px;box-shadow:none;cursor:zoom-in}.mb::after{height:7px}.logo{width:16px;height:9px;top:3px;border-width:2px}
@@ -111,7 +113,7 @@ dialog#dQue{border:none;border-radius:24px;padding:0;max-width:min(560px,92vw);b
 #ws .blocklyToolboxDiv,#ws .blocklyToolbox{width:100px}
 #ws .blocklyToolboxCategory .blocklyTreeRow{height:40px;line-height:40px;margin:2px 4px;padding:0 6px!important}
 #ws .blocklyTreeRowContentContainer{gap:6px}#ws .blocklyTreeLabel{font-size:14px}
-#ws .cat-basico .blocklyTreeRowContentContainer::before,#ws .cat-entrada .blocklyTreeRowContentContainer::before{width:14px;height:14px}
+#ws .cat-basico .blocklyTreeRowContentContainer::before,#ws .cat-entrada .blocklyTreeRowContentContainer::before,#ws .cat-mates .blocklyTreeRowContentContainer::before{width:14px;height:14px}
 }
 </style>
 <div id="mbar" aria-hidden="true"><span class="mn" id="mnum"></span><p id="mtxt"></p><button id="mAnt" aria-label="Paso anterior">◀</button><button class="dk" id="mSig" aria-label="Paso siguiente">▶</button></div>
@@ -125,12 +127,13 @@ dialog#dQue{border:none;border-radius:24px;padding:0;max-width:min(560px,92vw);b
 <div class="leds" id="leds"></div>
 <button class="bt" id="sB" aria-label="Botón B"><b>B</b><span></span></button>
 </div>
-<div class="simbar"><button class="pill" id="sAB">Pulsar A+B</button><button class="pill" id="sRe" aria-label="Reiniciar">↻ Reiniciar</button><button class="pill" id="simTg" aria-expanded="true" aria-label="Ocultar la micro:bit">Ocultar</button></div>
+<div class="simbar"><button class="pill" id="sAg" hidden>Agitar</button><button class="pill" id="sAB">Pulsar A+B</button><button class="pill" id="sRe" aria-label="Reiniciar">↻ Reiniciar</button><button class="pill" id="simTg" aria-expanded="true" aria-label="Ocultar la micro:bit">Ocultar</button></div>
 </div>
 <div class="ctl"><button class="pill go" id="bChk">Comprobar</button><button class="pill" id="bSol">Ver solución</button></div>
 <button class="pill" id="bQue" style="width:100%;margin-bottom:10px">¿Qué he programado?</button>
 <button class="pill dark" id="bMC" style="width:100%">Copiar para MakeCode</button>
 <p id="msg">La micro:bit simulada se reinicia sola cada vez que cambias los bloques.</p>
+<div id="tabla" hidden><h3>Tabla de tiradas</h3><div class="bars" id="bars"></div><div class="pie"><span id="tTot">0 tiradas</span><span><button class="pill" id="t30">Tirar 30 veces</button> <button class="pill" id="t0">Borrar</button></span></div></div>
 </div>
 </section>
 </main>
@@ -156,11 +159,15 @@ Blockly.common.defineBlocksWithJsonArray([
  {type:'mb_icono',message0:'mostrar ícono %1',args0:[{type:'field_dropdown',name:'I',options:[['♥ corazón','corazon'],['☺ cara feliz','feliz'],['☹ cara triste','triste'],['✓ sí','si'],['✗ no','no'],['□ cuadrado','cuadrado'],['▫ cuadrado pequeño','cuadrado_p'],['◇ diamante','diamante']]}],previousStatement:null,nextStatement:null,colour:AZUL},
  {type:'mb_texto',message0:'mostrar cadena %1',args0:[{type:'field_input',name:'T',text:'Hola'}],previousStatement:null,nextStatement:null,colour:AZUL},
  {type:'mb_borrar',message0:'borrar la pantalla',previousStatement:null,nextStatement:null,colour:AZUL},
+ {type:'mb_agitar',message0:'al agitar %1 %2',args0:[{type:'input_dummy'},{type:'input_statement',name:'DO'}],colour:MORADO},
+ {type:'mb_numero',message0:'mostrar número %1',args0:[{type:'input_value',name:'N',check:'Number'}],previousStatement:null,nextStatement:null,colour:AZUL},
+ {type:'mb_azar',message0:'elegir al azar de %1 a %2',args0:[{type:'field_number',name:'MIN',value:0,precision:1},{type:'field_number',name:'MAX',value:10,precision:1}],output:'Number',colour:'#9400d3'},
  {type:'mb_pausa',message0:'pausa (ms) %1',args0:[{type:'field_number',name:'MS',value:500,min:0,max:60000,precision:1}],previousStatement:null,nextStatement:null,colour:AZUL}
 ]);
 const toolbox={kind:'categoryToolbox',contents:[
- {kind:'category',name:'Básico',colour:AZUL,cssConfig:{container:'blocklyToolboxCategory cat-basico'},contents:['mb_leds','mb_icono','mb_texto','mb_borrar','mb_inicio','mb_siempre','mb_pausa'].map(t=>({kind:'block',type:t}))},
- {kind:'category',name:'Entrada',colour:MORADO,cssConfig:{container:'blocklyToolboxCategory cat-entrada'},contents:[{kind:'block',type:'mb_pulsar'}]}]};
+ {kind:'category',name:'Básico',colour:AZUL,cssConfig:{container:'blocklyToolboxCategory cat-basico'},contents:['mb_leds','mb_icono','mb_texto','mb_numero','mb_borrar','mb_inicio','mb_siempre','mb_pausa'].map(t=>({kind:'block',type:t}))},
+ {kind:'category',name:'Entrada',colour:MORADO,cssConfig:{container:'blocklyToolboxCategory cat-entrada'},contents:[{kind:'block',type:'mb_pulsar'},{kind:'block',type:'mb_agitar'}]},
+ {kind:'category',name:'Matemática',colour:'#9400d3',cssConfig:{container:'blocklyToolboxCategory cat-mates'},contents:[{kind:'block',type:'mb_azar'}]}]};
 const ws=Blockly.inject('ws',{toolbox,renderer:'zelos',trashcan:false,sounds:false,zoom:{wheel:true,startScale:matchMedia('(max-width:600px)').matches?.65:.85},move:{scrollbars:true,drag:true,wheel:false}});
 
 /* ================= RETOS: datos =================
@@ -229,7 +236,24 @@ const RETOS={
    if(r<0) return 'Falta el aviso final: otro «mostrar cadena» con A RECOGER.';
    if(r<t1) return 'El aviso tiene que ir al final, después del 1.';
    return null;},
-  solucion:[{hat:'mb_pulsar',b:'A',in:[{type:'mb_texto',fields:{T:'3'}},{type:'mb_pausa',fields:{MS:1000}},{type:'mb_texto',fields:{T:'2'}},{type:'mb_pausa',fields:{MS:1000}},{type:'mb_texto',fields:{T:'1'}},{type:'mb_pausa',fields:{MS:1000}},{type:'mb_texto',fields:{T:'A RECOGER'}}]}]}
+  solucion:[{hat:'mb_pulsar',b:'A',in:[{type:'mb_texto',fields:{T:'3'}},{type:'mb_pausa',fields:{MS:1000}},{type:'mb_texto',fields:{T:'2'}},{type:'mb_pausa',fields:{MS:1000}},{type:'mb_texto',fields:{T:'1'}},{type:'mb_pausa',fields:{MS:1000}},{type:'mb_texto',fields:{T:'A RECOGER'}}]}]},
+ dado:{titulo:'¿Está trucado el dado?',agitar:true,tabla:true,variante:'Ahora inventa una variante: un dado del 1 al 10, o una moneda del 1 al 2. ¿Cómo cambia la tabla?',
+  reto:'La micro:bit se convierte en un dado: al agitarla, sale un número del 1 al 6. ¿Es un dado justo? Lo descubres tirando 30 veces y mirando la tabla.',
+  pasos:[
+   {cat:'entrada',t:'En la columna de la izquierda, pulsa <b class="ce">Entrada</b> (morado) y arrastra «al agitar» al espacio en blanco.',si:'Aparece un bloque morado con un hueco dentro.',ok:p=>!!p.agitar},
+   {cat:'basico',t:'En <b class="cb">Básico</b> (azul), coge «mostrar número» y encájalo dentro de «al agitar».',si:'El bloque azul queda dentro del morado.',ok:p=>(p.agitar||[]).some(s=>s.op==='numero')},
+   {cat:'mates',t:'En <b class="cm">Matemática</b> (lila), coge «elegir al azar de 0 a 10» y encájalo en el hueco de «mostrar número». Cambia los números: de 1 a 6.',si:'Dice «elegir al azar de 1 a 6», como un dado.',ok:p=>(p.agitar||[]).some(s=>s.op==='numero'&&s.azar&&Math.min(...s.azar)===1&&Math.max(...s.azar)===6)},
+   {t:'Pulsa «Agitar», debajo de la micro:bit simulada, unas cuantas veces. (En el teclado: la tecla S.)',si:'Cada vez sale un número del 1 al 6 y se apunta solo en la tabla.',ok:()=>tiradas.length>=5},
+   {t:'Antes de seguir, apuesta: si tiras 30 veces, ¿saldrá cada número 5 veces? Pulsa «Tirar 30 veces» y mira la tabla.',si:'Las barras no son iguales: el azar nunca reparte exacto.',ok:()=>tiradas.length>=30},
+   {t:'Pulsa «Comprobar». Si algo falla, el mensaje te dice qué revisar.',si:'Verás «¡Reto superado!».',ok:()=>superado}],
+  async comprobar(t,p){
+   if(!p.agitar) return 'Falta el bloque morado «al agitar» (en Entrada).';
+   const n=p.agitar.find(s=>s.op==='numero');
+   if(!n) return 'Falta «mostrar número» dentro de «al agitar».';
+   if(!n.azar) return 'Falta «elegir al azar» (en Matemática) dentro de «mostrar número».';
+   if(Math.min(...n.azar)!==1||Math.max(...n.azar)!==6) return 'Un dado va del 1 al 6: cambia los números de «elegir al azar».';
+   return null;},
+  solucion:[{hat:'mb_agitar',in:[{type:'mb_numero',fields:{},inputs:{N:{block:{type:'mb_azar',fields:{MIN:1,MAX:6}}}}}]}]}
 };
 const id=(location.hash||'#bienvenida').slice(1);
 addEventListener('hashchange',()=>location.reload());
@@ -242,12 +266,14 @@ function lista(b){const out=[];while(b){const o={op:b.type.slice(3),id:b.id};
   if(o.op==='icono'){o.n=b.getFieldValue('I');o.v=ICONOS[o.n];}
   if(o.op==='texto')o.v=String(b.getFieldValue('T'));
   if(o.op==='pausa')o.v=+b.getFieldValue('MS');
+  if(o.op==='numero'){const n=b.getInputTargetBlock('N');o.azar=n&&n.type==='mb_azar'?[+n.getFieldValue('MIN'),+n.getFieldValue('MAX')]:null;}
   out.push(o);b=b.getNextBlock();}return out;}
-function leer(){const p={inicio:[],siempre:[],bot:{},dup:{},sueltos:0,tieneInicio:false};
+function leer(){const p={inicio:[],siempre:[],bot:{},dup:{},sueltos:0,tieneInicio:false,agitar:null};
   for(const b of ws.getTopBlocks(false)){
     const d=b.getInputTargetBlock&&b.getInputTargetBlock('DO');
     if(b.type==='mb_inicio'){p.tieneInicio=true;p.inicio=p.inicio.concat(lista(d));}
     else if(b.type==='mb_siempre')p.siempre.push(lista(d));
+    else if(b.type==='mb_agitar')p.agitar=lista(d);
     else if(b.type==='mb_pulsar'){const k=b.getFieldValue('B');if(p.bot[k])p.dup[k]=true;p.bot[k]=lista(d);}
     else p.sueltos++;}
   return p;}
@@ -276,7 +302,8 @@ class Sim{
   if(s.op==='leds'||s.op==='icono'){this.poner(s.v);await this.espera(400);}
   else if(s.op==='texto')await this.texto(s.v);
   else if(s.op==='borrar'){this.poner('0'.repeat(25));await this.espera(0);}
-  else if(s.op==='pausa')await this.espera(s.v);}}
+  else if(s.op==='pausa')await this.espera(s.v);
+  else if(s.op==='numero'){let v=0;if(s.azar){const a=Math.min(...s.azar),b=Math.max(...s.azar);v=a+Math.floor(Math.random()*(b-a+1));}this.nums=(this.nums||[]);this.nums.push(v);if(this.alNumero)this.alNumero(v);await this.texto(String(v));}}}
 }
 const ledsEl=document.getElementById('leds');
 ledsEl.innerHTML='<i></i>'.repeat(25);
@@ -297,8 +324,14 @@ function pulsar(k,btn){
 }
 const $=x=>document.getElementById(x);
 $('sA').onclick=()=>pulsar('A',$('sA'));$('sB').onclick=()=>pulsar('B',$('sB'));$('sAB').onclick=()=>{pulsar('AB');$('sA').classList.add('press');$('sB').classList.add('press');setTimeout(()=>{$('sA').classList.remove('press');$('sB').classList.remove('press')},150)};
+let tiradas=[];
+const CARAS=[1,2,3,4,5,6];
+function pintarTabla(){if(!R.tabla)return;const c=CARAS.map(n=>tiradas.filter(v=>v===n).length),m=Math.max(4,...c);$('bars').innerHTML=CARAS.map((n,i)=>`<div class="bar"><span>${c[i]}</span><i style="height:${Math.round(c[i]/m*80)}%"></i><b>${n}</b></div>`).join('');$('tTot').textContent=tiradas.length+(tiradas.length===1?' tirada':' tiradas');}
+sim.alNumero=v=>{if(R.tabla){tiradas.push(v);pintarTabla();pintarPaso();}};
+function agitar(){const l=prog.agitar;const m=document.querySelector('.mb');if(m){m.classList.add('agita');setTimeout(()=>m.classList.remove('agita'),300);}if(!l||ocupado.ag)return;ocupado.ag=true;const g=sim.gen;seguro(sim.correr(l)).finally(()=>{if(g===sim.gen)ocupado.ag=false;});}
+$('sAg').onclick=agitar;
 $('sRe').onclick=()=>{reiniciado=true;arrancar();pintarPaso();};
-addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('#ws,input,textarea'))return;if(e.key==='a'||e.key==='A')pulsar('A',$('sA'));if(e.key==='b'||e.key==='B')pulsar('B',$('sB'));});
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('#ws,input,textarea'))return;if(e.key==='a'||e.key==='A')pulsar('A',$('sA'));if(e.key==='b'||e.key==='B')pulsar('B',$('sB'));if(e.key==='s'||e.key==='S')agitar();});
 
 /* ================= TUTORIAL ================= */
 let paso=0;
@@ -307,7 +340,7 @@ function pintarPaso(){
  const P=R.pasos[paso],ok=P.ok(prog);
  $('tnum').textContent=ok?'✓':(paso+1)+'/'+R.pasos.length;$('tnum').classList.toggle('ok',ok);
  $('ttxt').innerHTML=P.t;
- document.querySelectorAll('.cat-basico,.cat-entrada').forEach(c=>c.classList.toggle('pulso',!ok&&!!P.cat&&c.classList.contains('cat-'+P.cat)));
+ document.querySelectorAll('.cat-basico,.cat-entrada,.cat-mates').forEach(c=>c.classList.toggle('pulso',!ok&&!!P.cat&&c.classList.contains('cat-'+P.cat)));
  $('tsi').textContent=ok?'¡Hecho! '+P.si:'Si va bien: '+P.si;$('tsi').classList.toggle('ok',ok);
  $('bAnt').disabled=paso===0;$('bSig').disabled=paso===R.pasos.length-1;
 }
@@ -315,7 +348,7 @@ $('bAnt').onclick=()=>{paso--;pintarPaso();};
 $('bSig').onclick=()=>{paso++;pintarPaso();};
 $('bOir').onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(R.pasos[paso].t.replace(/<[^>]+>/g,''));u.lang='es-ES';speechSynthesis.speak(u);}catch(e){aviso('Este navegador no permite leer en voz alta.');}};
 
-const EXPLICA={"bienvenida": {"hecho": "Le has dado a la micro:bit una lista de órdenes para que las haga nada más encenderse.", "piezas": "«al iniciar» dice <b>cuándo</b> empieza: al encender la placa. Dentro, «mostrar cadena», «mostrar leds» y «pausa» dicen <b>qué</b> hace, una detrás de otra.", "idea": "<b>Secuencia</b>. El orden importa: si cambias los bloques de sitio, cambia lo que pasa.", "ves": "En una receta de cocina, al vestirte (primero los calcetines, luego los zapatos) o en una lavadora.", "pal": [["Programa", "las instrucciones que le damos a una máquina para que sepa qué hacer."], ["Secuencia", "una lista de pasos que se hacen uno detrás de otro, en orden."], ["Cadena", "un texto: letras y números que la placa enseña en sus luces."]]}, "respirar": {"hecho": "Has hecho una secuencia corta y la micro:bit la repite sin parar.", "piezas": "«para siempre» repite todo lo que tiene dentro, una y otra vez. La «pausa» marca el ritmo: cuánto dura cada cuadrado.", "idea": "<b>Bucle</b>. En vez de escribir lo mismo cien veces, lo escribes una vez y lo repites.", "ves": "En un semáforo, en el estribillo de una canción o en las agujas de un reloj.", "pal": [["Bucle", "algo que se repite una y otra vez."], ["Pausa", "esperar un rato sin hacer nada; 1000 ms es un segundo."], ["ms", "milisegundos: un segundo tiene 1000."]]}, "cuenta": {"hecho": "La micro:bit espera tranquila y solo actúa cuando alguien pulsa el botón A.", "piezas": "«al presionarse el botón A» es el <b>disparador</b>: lo que hay dentro solo pasa cuando pulsas. Dentro va una secuencia: 3, 2, 1 y el aviso.", "idea": "<b>Evento</b>. El programa no arranca solo: reacciona a algo que pasa.", "ves": "En el timbre de casa, en el botón del ascensor o al tocar la pantalla del móvil.", "pal": [["Evento", "algo que pasa y al que el programa responde, como pulsar un botón."], ["Disparador", "lo que pone en marcha una acción, como el timbre que hace sonar la campana."], ["Secuencia", "una lista de pasos que se hacen uno detrás de otro, en orden."]]}};
+const EXPLICA={"bienvenida": {"hecho": "Le has dado a la micro:bit una lista de órdenes para que las haga nada más encenderse.", "piezas": "«al iniciar» dice <b>cuándo</b> empieza: al encender la placa. Dentro, «mostrar cadena», «mostrar leds» y «pausa» dicen <b>qué</b> hace, una detrás de otra.", "idea": "<b>Secuencia</b>. El orden importa: si cambias los bloques de sitio, cambia lo que pasa.", "ves": "En una receta de cocina, al vestirte (primero los calcetines, luego los zapatos) o en una lavadora.", "pal": [["Programa", "las instrucciones que le damos a una máquina para que sepa qué hacer."], ["Secuencia", "una lista de pasos que se hacen uno detrás de otro, en orden."], ["Cadena", "un texto: letras y números que la placa enseña en sus luces."]]}, "respirar": {"hecho": "Has hecho una secuencia corta y la micro:bit la repite sin parar.", "piezas": "«para siempre» repite todo lo que tiene dentro, una y otra vez. La «pausa» marca el ritmo: cuánto dura cada cuadrado.", "idea": "<b>Bucle</b>. En vez de escribir lo mismo cien veces, lo escribes una vez y lo repites.", "ves": "En un semáforo, en el estribillo de una canción o en las agujas de un reloj.", "pal": [["Bucle", "algo que se repite una y otra vez."], ["Pausa", "esperar un rato sin hacer nada; 1000 ms es un segundo."], ["ms", "milisegundos: un segundo tiene 1000."]]}, "cuenta": {"hecho": "La micro:bit espera tranquila y solo actúa cuando alguien pulsa el botón A.", "piezas": "«al presionarse el botón A» es el <b>disparador</b>: lo que hay dentro solo pasa cuando pulsas. Dentro va una secuencia: 3, 2, 1 y el aviso.", "idea": "<b>Evento</b>. El programa no arranca solo: reacciona a algo que pasa.", "ves": "En el timbre de casa, en el botón del ascensor o al tocar la pantalla del móvil.", "pal": [["Evento", "algo que pasa y al que el programa responde, como pulsar un botón."], ["Disparador", "lo que pone en marcha una acción, como el timbre que hace sonar la campana."], ["Secuencia", "una lista de pasos que se hacen uno detrás de otro, en orden."]]}, "dado": {"hecho": "Has convertido la micro:bit en un dado: cuando la agitas, elige un número al azar y lo enseña.", "piezas": "«al agitar» dice <b>cuándo</b>: al moverla con fuerza. «mostrar número» dice <b>qué</b> hace, y «elegir al azar de 1 a 6» decide <b>qué número</b>, sin que nadie lo sepa antes.", "idea": "<b>Azar</b>. Cada tirada es imprevisible. Con pocas tiradas, el azar engaña; con muchas, cada número sale más o menos las mismas veces y los datos dicen la verdad.", "ves": "En los dados y sorteos, en los juegos que reparten cartas y en la previsión del tiempo («70 % de probabilidad de lluvia»).", "pal": [["Al azar", "sin que nadie pueda saber qué saldrá."], ["Agitar", "mover la placa con fuerza; la micro:bit lo nota con un sensor de movimiento llamado acelerómetro."], ["Frecuencia", "cuántas veces sale cada resultado."]]}};
 function abrirQue(){const x=EXPLICA[id]||EXPLICA.bienvenida;
  $('dQueC').innerHTML=`<div class="pal"><b class="et" style="display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#7a2fb8">Palabras nuevas</b>${x.pal.map(([a,b])=>`<p><b>${a}:</b> ${b}</p>`).join('')}</div><p class="fila"><b class="et">Qué has hecho</b>${x.hecho}</p><p class="fila"><b class="et">Las piezas</b>${x.piezas}</p><p class="fila"><b class="et">La idea</b>${x.idea}</p><p class="fila"><b class="et">Dónde la ves</b>${x.ves}</p>`;
  const d=$('dQue');if(d.showModal)d.showModal();else d.setAttribute('open','');}
@@ -326,13 +359,13 @@ $('bChk').onclick=async()=>{
  const p=leer();
  let fallo;try{fallo=await R.comprobar(new Sim(),p);}catch(e){fallo='No se ha podido comprobar el programa.';}
  if(fallo){superado=false;aviso(fallo,'bad');}
- else{superado=true;aviso('¡Reto superado! Ahora inventa una variante: cambia el dibujo, los tiempos o lo que hace cada botón.','ok');setTimeout(abrirQue,900);}
+ else{superado=true;aviso('¡Reto superado! '+(R.variante||'Ahora inventa una variante: cambia el dibujo, los tiempos o lo que hace cada botón.'),'ok');setTimeout(abrirQue,900);}
  pintarPaso();
 };
 function cargarSolucion(){
  ws.clear();
  const bloques=R.solucion.map((h,i)=>{
-  const hijos=h.in.map(c=>{const o={type:c.type,fields:Object.assign({},c.fields)};
+  const hijos=h.in.map(c=>{const o={type:c.type,fields:Object.assign({},c.fields)};if(c.inputs)o.inputs=c.inputs;
    if(c.leds)[...c.leds].forEach((v,j)=>o.fields['L'+j]=v==='1'?'TRUE':'FALSE');return o;});
   for(let j=hijos.length-2;j>=0;j--)hijos[j].next={block:hijos[j+1]};
   const o={type:h.hat,x:24,y:24+i*190,inputs:{DO:{block:hijos[0]}}};if(h.b)o.fields={B:h.b};return o;});
@@ -343,7 +376,9 @@ function cargarSolucion(){
 $('bSol').onclick=cargarSolucion;
 
 /* ================= ARRANQUE ================= */
-$('titulo').textContent=R.titulo;$('reto').textContent=R.reto;
+$('titulo').textContent=R.titulo;
+if(R.agitar)$('sAg').hidden=false;
+if(R.tabla){$('tabla').hidden=false;pintarTabla();$('t30').onclick=async()=>{if(!prog.agitar){aviso('Primero monta el dado: falta «al agitar».','bad');return;}const vs=[];for(let k=0;k<30;k++){const n=(prog.agitar||[]).find(s=>s.op==='numero');if(!n||!n.azar)break;const a=Math.min(...n.azar),b=Math.max(...n.azar);vs.push(a+Math.floor(Math.random()*(b-a+1)));}tiradas=tiradas.concat(vs);pintarTabla();pintarPaso();};$('t0').onclick=()=>{tiradas=[];pintarTabla();pintarPaso();};}$('reto').textContent=R.reto;
 $('volver').href='../index.html';
 let tmr;
 ws.addChangeListener(e=>{if(e.isUiEvent)return;clearTimeout(tmr);tmr=setTimeout(()=>{superado=false;arrancar();pintarPaso();},250);});
@@ -361,6 +396,7 @@ function mcLista(b,ind){let out='';while(b){
   else if(t==='mb_texto')l=ind+'basic.showString('+JSON.stringify(String(b.getFieldValue('T')))+')';
   else if(t==='mb_borrar')l=ind+'basic.clearScreen()';
   else if(t==='mb_pausa')l=ind+'basic.pause('+(+b.getFieldValue('MS'))+')';
+  else if(t==='mb_numero'){const n=b.getInputTargetBlock('N');l=ind+'basic.showNumber('+(n&&n.type==='mb_azar'?'randint('+(+n.getFieldValue('MIN'))+', '+(+n.getFieldValue('MAX'))+')':'0')+')';}
   if(l)out+=l+'\n';b=b.getNextBlock();}
   return out;}
 function aMakeCode(){
@@ -369,6 +405,7 @@ function aMakeCode(){
   for(const b of tops){const d=b.getInputTargetBlock&&b.getInputTargetBlock('DO');
     if(b.type==='mb_inicio')ini+=mcLista(d,'');
     else if(b.type==='mb_siempre')resto+='basic.forever(function () {\n'+mcLista(d,'    ')+'})\n';
+    else if(b.type==='mb_agitar')resto+='input.onGesture(Gesture.Shake, function () {\n'+mcLista(d,'    ')+'})\n';
     else if(b.type==='mb_pulsar')resto+='input.onButtonPressed(Button.'+b.getFieldValue('B')+', function () {\n'+mcLista(d,'    ')+'})\n';}
   return (resto+ini).trim()+'\n';}
 $('bMC').onclick=async()=>{
